@@ -324,3 +324,72 @@ th.num { text-align: right; }
 .status-resolved { border-color: #3aa655; } .status-invalidated { border-color: #c0392b; }
 .status-expired { border-color: #8ea0b3; } .status-developing { border-color: #b7791f; }
 .event-evidence { margin-top: 8px; }
+
+/* ---- V1.4 Cross-Asset Intelligence ---- */
+.v14-center { display: block; }
+.v14-section-head { margin-bottom: 10px; }
+.v14-section-head h3 { margin: 2px 0 4px; font-size: 17px; }
+.v14-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+.v14-nav-btn {
+  background: #101826; color: #9db2c8; border: 1px solid #263650; border-radius: 999px;
+  padding: 6px 14px; font-size: 13px; cursor: pointer;
+}
+.v14-nav-btn:hover { color: #e6eef7; }
+.v14-nav-btn.active { background: #4f7cac; color: #fff; border-color: #4f7cac; }
+.v14-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; margin-bottom: 16px; }
+.v14-selector { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #8ea0b3; }
+.v14-selector select {
+  padding: 6px 8px; border-radius: 6px; border: 1px solid #263650; background: #0d1522; color: #e6eef7;
+}
+.v14-button {
+  background: #14351f; color: #7ee2ae; border: 1px solid #2b5c3f; border-radius: 6px;
+  padding: 7px 12px; cursor: pointer; font-size: 13px;
+}
+.v14-button:disabled { opacity: 0.45; cursor: default; }
+.v14-metric-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.v14-metric-card {
+  background: #0e1826; border: 1px solid #1f2f47; border-radius: 10px; padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.v14-metric-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #8ea0b3; }
+.v14-metric-value { font-size: 20px; font-weight: 600; color: #eef4fb; word-break: break-word; }
+.v14-metric-sub { font-size: 12px; color: #7d90a6; }
+.v14-chart-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.v14-chart-card {
+  background: #0e1826; border: 1px solid #1f2f47; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+}
+.v14-chart-card h4 { margin: 0 0 10px; font-size: 14px; color: #c9d9ea; }
+.v14-chart-grid .v14-chart-card { margin-bottom: 0; }
+.v14-svg { width: 100%; height: auto; display: block; background: #0a1220; border-radius: 8px; }
+.v14-svg .grid-line { stroke: #1c2c42; stroke-width: 1; }
+.v14-svg .zero-line { stroke: #33507a; stroke-width: 1; stroke-dasharray: 3 3; }
+.v14-svg .svg-label { fill: #7d90a6; font-size: 10px; }
+.v14-heatmap-wrap { overflow-x: auto; }
+.v14-heatmap { border-collapse: separate; border-spacing: 4px; margin: 0 auto; }
+.v14-heatmap th { color: #8ea0b3; font-size: 12px; padding: 4px 8px; text-align: center; }
+.v14-heatmap td {
+  min-width: 64px; height: 48px; text-align: center; font-weight: 600; font-size: 14px;
+  border-radius: 8px; padding: 6px 10px;
+}
+.v14-heatmap td.clickable { cursor: pointer; }
+.v14-heatmap td.clickable:hover { outline: 2px solid #5aa9e6; }
+.v14-cluster-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.v14-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.v14-chip {
+  background: #101826; color: #c9d9ea; border: 1px solid #263650; border-radius: 999px;
+  padding: 5px 12px; cursor: pointer; font-size: 13px;
+}
+.v14-chip.selected { background: #4f7cac; color: #fff; }
+.v14-state { padding: 18px; font-size: 14px; }
+.v14-error { color: #f3a49e; }
+.v14-event-row { width: 100%; text-align: left; display: flex; gap: 14px; align-items: baseline; }
+.v14-events-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; align-items: start; }
+.v14-json { background: #0a1220; padding: 10px; border-radius: 8px; overflow-x: auto; font-size: 11px; }
+.regime-row { display: grid; grid-template-columns: 170px 1fr 150px; gap: 10px; align-items: center; padding: 3px 0; font-size: 13px; }
+.regime-bar { background: #13203a; border-radius: 4px; height: 14px; overflow: hidden; }
+.regime-fill { display: block; height: 100%; }
+@media (max-width: 900px) {
+  .v14-events-layout { grid-template-columns: 1fr; }
+  .v14-metric-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .regime-row { grid-template-columns: 120px 1fr 110px; }
+}

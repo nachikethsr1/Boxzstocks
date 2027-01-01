@@ -16,6 +16,7 @@ import ReplayControls from "./components/ReplayControls";
 import AiPanel from "./components/AiPanel";
 import IntelligenceCenter from "./components/IntelligenceCenter";
 import V13Center from "./components/v13/V13Center";
+import V14Center from "./components/v14/V14Center";
 import PortfolioPanel from "./components/PortfolioPanel";
 import ModePanel from "./components/ModePanel";
 import TradesTable from "./components/TradesTable";
@@ -347,6 +348,7 @@ export default function App() {
               <TradesTable trades={state.trades} />
               <IntelligenceCenter />
               <V13Center />
+              <V14Center />
             </section>
           </main>
         </>

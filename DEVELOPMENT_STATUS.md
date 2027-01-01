@@ -255,6 +255,31 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 | Dashboard build (V1.3 center) | **passed** (tsc + vite); live `/api/v13/assets` via Vite proxy verified |
 | Dashboard build (V1.1 candlestick/replay UI) | **passed**; live-debug against REST API via Vite proxy (health/candles/quality/replay configure+step) verified |
 | ASan/UBSan engine run on pipeline input | clean |
+| V1.4 tests (`tests/v14`: alignment/correlation hand-checks, similarity+clustering invariants, market/regime/events, append-only store, REST+MCP integration, 34-tool registration) | **36/36 passed** |
+| V1.4 experiments (`scripts/run_cross_asset_experiments.py`) | **completed** — 153 events stored (idempotent), EXPX_001–007 recorded; EXPX_007 cross-features do not beat own-only |
+| V1.4 benchmarks (`scripts/bench_cross_asset.py`) | measured — pearson matrix 0.006s, spearman 0.533s, rolling 0.178s, similarity 0.0004s, clustering 0.0009s, overview 4.048s |
+
+## V1.4 Cross-Asset Intelligence (2027-01-01)
+
+- New engine `cross_asset_intelligence/` (alignment, correlation, similarity,
+  Ward clustering, market aggregates, rule-defined regimes, descriptive
+  cross-asset events, append-only SQLite store, EXPX_001–007 experiments,
+  shared service). 12 new read-only MCP tools (**34 total**), REST
+  `/api/v14/*`, dashboard Cross-Asset Intelligence Center (7 pages).
+- Stored universe: 19,404 aligned 5m observations, universe hash
+  `d130155e2c0768f029e7bcb4b128038bcb4b090d9730a1763a94ac2c7b4cebad`.
+  153 cross-asset events stored (idempotent deterministic IDs).
+- Honest results: pairwise correlations ≈ 0.00–0.01 (generator independence);
+  EXPX_007 cross-features dir-acc 0.5888 vs own-only 0.5902 — **no improvement
+  claimed**. Regime macro-F1 0.179 vs majority-vote reference (circularity
+  caveat recorded). §20 investigations documented in `docs/V1.4_EVALUATION.md`
+  (NVDA −94.22% intra-path drawdown is generator behaviour — datasets not
+  rewritten; V1.2 regime head collapsed 100% to TRENDING_DOWN and is not
+  reused; parameter discrepancy = stale `state.json` vs registry).
+- Tests: `tests/v14` 36/36 (36), plus full regression C++ 69/69,
+  intelligence 45/45, data 27/27, integration 3/3, v13 33/33, dashboard
+  build OK. Benchmarks measured (`scripts/bench_cross_asset.py`): pearson
+  matrix 0.006 s, spearman 0.533 s, overview 4.05 s — no C++ kernel justified.
 
 ## Next development milestone
 

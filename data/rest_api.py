@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService, asset_service=None):
+def make_handler(service: MarketDataService, asset_service=None, cross_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService, asset_service=None):
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v14/"):
+                    if cross_service is None:
+                        raise ValueError("V1.4 cross-asset service not configured")
+                    self._send_json(_v14_payload(cross_service, path, query))
                 elif path.startswith("/api/v13/"):
                     if asset_service is None:
                         raise ValueError("V1.3 asset intelligence service not configured")
@@ -215,8 +219,60 @@ def _v13_payload(asset_service, path: str, query: dict) -> dict:
     raise ValueError(f"unknown V1.3 route {'/'.join(rest)!r}")
 
 
-def make_server(service: MarketDataService, host: str, port: int, asset_service=None) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service))
+def _v14_payload(cross_service, path: str, query: dict) -> dict:
+    """Route /api/v14/... calls to the shared CrossAssetService."""
+    parts = [p for p in path.split("/") if p]  # ['api', 'v14', ...]
+    rest = parts[2:]
+
+    def q(name, default=None):
+        values = query.get(name)
+        return values[0] if values else default
+
+    def qi(name, default=None):
+        return _int_param(query, name) or default
+
+    if rest == ["correlation", "matrix"]:
+        return cross_service.get_correlation_matrix(
+            method=q("method", "pearson"), timeframe=q("timeframe", "5m"),
+            start_ts=qi("start_ts"), end_ts=qi("end_ts"))
+    if rest == ["correlation", "pair"]:
+        a, b = q("asset_a"), q("asset_b")
+        if not a or not b:
+            raise ValueError("asset_a and asset_b query parameters are required")
+        return cross_service.get_pairwise_correlation(a, b, method=q("method", "pearson"),
+                                                      timeframe=q("timeframe", "5m"))
+    if rest == ["correlation", "rolling"]:
+        a, b = q("asset_a"), q("asset_b")
+        if not a or not b:
+            raise ValueError("asset_a and asset_b query parameters are required")
+        return cross_service.get_rolling_correlation(
+            a, b, window=qi("window", 50), method=q("method", "pearson"), timeframe=q("timeframe", "5m"))
+    if rest == ["similarity"]:
+        return cross_service.get_asset_similarity(asset_id=q("asset_id"), timeframe=q("timeframe", "5m"))
+    if rest == ["similarity", "neighbours"]:
+        asset_id = q("asset_id")
+        if not asset_id:
+            raise ValueError("asset_id query parameter is required")
+        return cross_service.get_asset_neighbours(asset_id, k=qi("k", 3), timeframe=q("timeframe", "5m"))
+    if rest == ["clusters"]:
+        return cross_service.get_asset_clusters(k=qi("k", 2), timeframe=q("timeframe", "5m"))
+    if len(rest) == 2 and rest[0] == "clusters":
+        return cross_service.get_cluster_details(rest[1], k=qi("k", 2), timeframe=q("timeframe", "5m"))
+    if rest == ["market", "overview"]:
+        return cross_service.get_market_overview(timeframe=q("timeframe", "5m"))
+    if rest == ["market", "regime"]:
+        return cross_service.get_market_regime(timeframe=q("timeframe", "5m"))
+    if rest == ["events"]:
+        return cross_service.get_cross_asset_events(category=q("category"), limit=qi("limit", 100))
+    if len(rest) == 2 and rest[0] == "events":
+        return cross_service.get_cross_asset_event_details(rest[1])
+    if rest == ["experiments"]:
+        return cross_service.get_cross_asset_experiment_results(kind=q("kind"), limit=qi("limit", 100))
+    raise ValueError(f"unknown V1.4 route {'/'.join(rest)!r}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -239,7 +295,10 @@ def main() -> int:
     from asset_intelligence.service import AssetIntelligenceService
 
     asset_service = AssetIntelligenceService(db_path=args.db)
-    server = make_server(service, args.host, args.port, asset_service=asset_service)
+    from cross_asset_intelligence.service import CrossAssetService
+
+    cross_service = CrossAssetService(db_path=args.db)
+    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()

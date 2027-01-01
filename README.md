@@ -142,6 +142,36 @@ Event Radar and Forecast History under a visible
 with `python3 scripts/generate_v13_data.py`. Details:
 [docs/V1.3_ARCHITECTURE.md](docs/V1.3_ARCHITECTURE.md).
 
+## V1.4 Cross-Asset Intelligence (synthetic demo assets)
+
+V1.4 adds a multi-asset research layer over the five stored synthetic assets
+(`cross_asset_intelligence/`): timestamp-aligned Pearson/Spearman correlation
+(matrices, pairwise, rolling — missing bars are absent, never zero-filled,
+paired counts reported), z-standardized asset similarity with ranked
+neighbours and feature contributions, deterministic Ward clustering with
+silhouette quality, equal-weighted market-wide aggregates, a rule-defined
+market-regime monitor (the collapsed V1.2 regime head is not reused), and
+descriptive cross-asset events (153 stored append-only; no probabilities).
+
+- **MCP**: 12 new read-only cross-asset tools — **34 total**. **REST**:
+  `/api/v14/*` over the same `CrossAssetService` backend.
+- **Experiments** EXPX_001–007 are recorded with dataset hashes and
+  limitations; EXPX_007 measures that cross-asset features do **not** improve
+  direction prediction over own-asset features — reported honestly.
+- **Dashboard**: Cross-Asset Intelligence Center (7 pages) with synthetic
+  watermark and loading/empty/error/insufficient states.
+- Measured on the stored universe: NVDA×AMD Pearson ≈ 0.0036 (n=19,404) —
+  the generator's assets are near-independent, and V1.4 reports that rather
+  than inventing coupling. See `docs/V1.4_EVALUATION.md` (incl. §20
+  investigations: NVDA −94.22% intra-path drawdown, V1.2 regime collapse,
+  parameter-count discrepancy — all documented, history unchanged).
+
+```bash
+python3 scripts/run_cross_asset_experiments.py   # events + EXPX_001-007
+python3 scripts/bench_cross_asset.py             # measured benchmarks
+python3 -m unittest discover -s tests/v14 -t .   # 36 tests
+```
+
 ## Status
 
 See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for what is implemented,

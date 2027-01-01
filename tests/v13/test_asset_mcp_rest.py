@@ -108,13 +108,13 @@ class TestAssetBackend(unittest.TestCase):
             server.shutdown()
 
     def test_mcp_server_registers_all_tools(self):
-        from mcp_server.server import ASSET_TOOL_NAMES, INTELLIGENCE_TOOL_NAMES, TOOL_NAMES, build_server
+        from mcp_server.server import ASSET_TOOL_NAMES, CROSS_ASSET_TOOL_NAMES, INTELLIGENCE_TOOL_NAMES, TOOL_NAMES, build_server
 
         server, _ = build_server(self.db)
         names = [t.name for t in server._tool_manager.list_tools()]
-        expected = sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES)
+        expected = sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES + CROSS_ASSET_TOOL_NAMES)
         self.assertEqual(sorted(names), expected)
-        self.assertEqual(len(names), 22)
+        self.assertEqual(len(names), 34)
 
 
 if __name__ == "__main__":

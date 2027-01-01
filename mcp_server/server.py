@@ -25,9 +25,11 @@ import argparse
 import os
 
 from asset_intelligence.service import AssetIntelligenceService
+from cross_asset_intelligence.service import CrossAssetService
 from data.service import MarketDataService
 from intelligence.registry import ModelRegistry
 from mcp_server.asset_tools import AssetIntelligenceTools
+from mcp_server.cross_tools import CrossAssetTools
 from mcp_server.intelligence_tools import IntelligenceTools
 from mcp_server.tools import MarketDataTools
 
@@ -67,6 +69,21 @@ ASSET_TOOL_NAMES = (
     "get_synthetic_dataset_info",
 )
 
+CROSS_ASSET_TOOL_NAMES = (
+    "get_correlation_matrix",
+    "get_pairwise_correlation",
+    "get_rolling_correlation",
+    "get_asset_similarity",
+    "get_asset_neighbours",
+    "get_asset_clusters",
+    "get_cluster_details",
+    "get_market_overview",
+    "get_market_regime",
+    "get_cross_asset_events",
+    "get_cross_asset_event_details",
+    "get_cross_asset_experiment_results",
+)
+
 
 def build_server(
     db_path: str,
@@ -81,6 +98,8 @@ def build_server(
     intelligence = IntelligenceTools(ModelRegistry(registry_path) if registry_path else ModelRegistry())
     asset_service = AssetIntelligenceService(db_path=db_path)
     asset_tools = AssetIntelligenceTools(asset_service)
+    cross_service = CrossAssetService(db_path=db_path)
+    cross_tools = CrossAssetTools(cross_service)
     server = _ServerBase(
         "stockmind-market-data",
         instructions=(
@@ -116,6 +135,18 @@ def build_server(
     register(asset_tools.get_forecast_history)
     register(asset_tools.get_event_evaluation)
     register(asset_tools.get_synthetic_dataset_info)
+    register(cross_tools.get_correlation_matrix)
+    register(cross_tools.get_pairwise_correlation)
+    register(cross_tools.get_rolling_correlation)
+    register(cross_tools.get_asset_similarity)
+    register(cross_tools.get_asset_neighbours)
+    register(cross_tools.get_asset_clusters)
+    register(cross_tools.get_cluster_details)
+    register(cross_tools.get_market_overview)
+    register(cross_tools.get_market_regime)
+    register(cross_tools.get_cross_asset_events)
+    register(cross_tools.get_cross_asset_event_details)
+    register(cross_tools.get_cross_asset_experiment_results)
     return server, tools
 
 
