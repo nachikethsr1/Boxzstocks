@@ -1,6 +1,9 @@
 # STOCKMIND AI — Development Status
 
 Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzstocks`).
+CI run `53130656002` on commit `b3bccfd`: **all four jobs passed**
+(C++ make+CMake, Rust cargo test+smoke, Python train/ONNX/eval/integration,
+dashboard build).
 
 ## Completed features
 
@@ -70,11 +73,11 @@ Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzsto
 
 ## In progress
 
-- First CI run on push has not happened yet at the time of writing —
-  especially the Rust job, which could not be executed in the dev sandbox
-  (see Known issues). Treat the first CI result as the Rust compile gate.
 - Longer model training (beyond the 2-epoch quick smoke) and a fuller
   evaluation report.
+- First CI run is complete and green (see header). Remaining known
+  sandbox limitation: Rust could not be compiled *locally* (network
+  allowlist); it is verified by the CI Rust job instead.
 
 ## Missing features (intentional, documented)
 
@@ -90,12 +93,11 @@ Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzsto
 
 ## Known bugs / limitations
 
-- **Rust not compiled in the dev sandbox.** The sandbox network allowlist
-  blocks rustup/apt/Cargo registries, so `cargo test` could only be
-  grammar-checked locally (tree-sitter parse: all 6 source files OK) and
-  is gated by CI. If CI finds a type/borrow error, fix-forward. Python
-  mirrors implement identical rules and are tested, so the pipeline does
-  not depend on the Rust binary locally.
+- **Rust not compiled in the dev sandbox** (network allowlist blocks
+  rustup/apt), so local verification was grammar-level (tree-sitter parse:
+  all 6 files OK). The CI Rust job compiled the crate and ran `cargo test`
+  plus a feed→validate smoke — **passed** in run `53130656002`. Python
+  mirrors implement identical rules and are tested locally.
 - **Model quality after quick training is near baseline.** 2-epoch quick
   run (seed 42, fictional test split, n=528 windows): directional accuracy
   51.5% / 55.3% / 58.0% at horizons 5/20/60; return MAE ≈ naive
@@ -123,12 +125,14 @@ Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzsto
 | Evaluation CLI (fictional test split) | ran; numbers above |
 | Dashboard (`npm run build`) | **passed** (tsc + vite; 161 kB JS / 51.6 kB gzip) |
 | End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
-| Rust `cargo test` | **not run locally** (no toolchain obtainable in sandbox); grammar-parse clean; CI pending |
+| Rust `cargo test` + feed/validate smoke | **passed in CI** (run `53130656002`, 17 s job); not run locally (no toolchain obtainable in sandbox); grammar-parse clean locally |
+| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 jobs passed** |
 | ASan/UBSan engine run on pipeline input | clean |
 
 ## Next development milestone
 
-1. Push → watch CI; fix any Rust compile issues surfaced by the Rust job.
+1. ~~Push → watch CI; fix any Rust compile issues surfaced by the Rust job.~~
+   Done: run `53130656002` green across all jobs.
 2. Longer training run (10+ epochs, larger fictional universe) + publish
    the evaluation table with the same honest framing; ablate feature set.
 3. Implement the ONNX Runtime C++ provider behind
