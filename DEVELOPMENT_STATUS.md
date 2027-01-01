@@ -2,6 +2,8 @@
 
 Last updated: 2027-01-01 (V1.1 data intelligence layer, branch `arena/fe1acb3d-boxzstocks`, PR #1).
 V1.0 CI run `53130656002` on commit `b3bccfd`: **all four jobs passed**.
+V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
+(incl. new data-layer tests + seed smoke + MCP SDK install) — PR #1 updated.
 
 ## Completed features
 
