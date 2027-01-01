@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService, asset_service=None, cross_service=None):
+def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v15/"):
+                    if research_service is None:
+                        raise ValueError("V1.5 research service not configured")
+                    self._send_json(_v15_payload(research_service, path, query))
                 elif path.startswith("/api/v14/"):
                     if cross_service is None:
                         raise ValueError("V1.4 cross-asset service not configured")
@@ -154,7 +158,11 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                 length = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(length) if length else b"{}"
                 payload = json.loads(raw.decode("utf-8") or "{}")
-                if path == "/api/replay/control":
+                if path.startswith("/api/v15/"):
+                    if research_service is None:
+                        raise ValueError("V1.5 research service not configured")
+                    self._send_json(_v15_post(research_service, path, payload))
+                elif path == "/api/replay/control":
                     result = service.replay_control(
                         action=str(payload.get("action", "")),
                         value=payload.get("value"),
@@ -271,8 +279,127 @@ def _v14_payload(cross_service, path: str, query: dict) -> dict:
     raise ValueError(f"unknown V1.4 route {'/'.join(rest)!r}")
 
 
-def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service))
+
+def _v15_payload(research_service, path: str, query: dict) -> dict:
+    """Route /api/v15/... GET calls to the shared ResearchService."""
+    parts = [p for p in path.split("/") if p]  # ['api', 'v15', ...]
+    rest = parts[2:]
+
+    def q(name, default=None):
+        values = query.get(name)
+        return values[0] if values else default
+
+    def qi(name, default=None):
+        return _int_param(query, name) or default
+
+    if rest == ["overview"]:
+        return research_service.overview()
+    if rest == ["system"]:
+        return research_service.system_status()
+    if rest == ["providers"]:
+        return research_service.list_providers()
+    if rest == ["instruments"]:
+        return research_service.list_instruments()
+    if len(rest) == 2 and rest[0] == "instruments":
+        return research_service.get_instrument(rest[1])
+    if len(rest) == 3 and rest[0] == "instruments" and rest[2] == "availability":
+        return research_service.data_availability(rest[1])
+    if rest == ["candles"]:
+        symbol = q("symbol")
+        if not symbol:
+            raise ValueError("symbol query parameter is required")
+        return research_service.get_candles_page(
+            symbol, timeframe=q("timeframe", "5m"), limit=qi("limit", 1000),
+            start_ts=qi("start_ts"), end_ts=qi("end_ts"))
+    if rest == ["features"]:
+        symbol = q("symbol")
+        if not symbol:
+            raise ValueError("symbol query parameter is required")
+        names_raw = q("names")
+        names = [n.strip() for n in names_raw.split(",")] if names_raw else None
+        return research_service.get_feature_series(
+            symbol, timeframe=q("timeframe", "5m"), names=names, limit=qi("limit", 1000))
+    if rest == ["quality"]:
+        symbol = q("symbol")
+        if not symbol:
+            raise ValueError("symbol query parameter is required")
+        return research_service.get_data_quality(symbol, timeframe=q("timeframe", "5m"))
+    if rest == ["strategies"]:
+        return research_service.list_strategies()
+    if len(rest) == 2 and rest[0] == "strategies":
+        return research_service.get_strategy(rest[1])
+    if rest == ["backtests"]:
+        return research_service.list_backtests(
+            strategy_id=q("strategy_id"), symbol=q("symbol"), limit=qi("limit", 50))
+    if rest == ["backtests", "compare"]:
+        ids_raw = q("ids", "")
+        ids = [i.strip() for i in ids_raw.split(",") if i.strip()]
+        return research_service.compare_backtests(ids)
+    if len(rest) == 2 and rest[0] == "backtests":
+        return research_service.get_backtest(rest[1])
+    if len(rest) == 3 and rest[0] == "backtests" and rest[2] == "risk":
+        return research_service.get_risk_report(rest[1])
+    if len(rest) == 3 and rest[0] == "backtests" and rest[2] == "portfolio":
+        return research_service.virtual_portfolio_summary(rest[1])
+    if rest == ["experiments"]:
+        return {"experiments": research_service.research_store.list_experiments(limit=qi("limit", 50))}
+    if len(rest) == 2 and rest[0] == "experiments":
+        exp = research_service.research_store.get_experiment(rest[1])
+        if exp is None:
+            raise ValueError(f"unknown experiment {rest[1]!r}")
+        return exp
+    if rest == ["model-evaluations"]:
+        return research_service.list_model_evaluations(limit=qi("limit", 10))
+    if len(rest) == 2 and rest[0] == "reports":
+        return research_service.get_research_report(rest[1])
+    raise ValueError(f"unknown V1.5 route {'/'.join(rest)!r}")
+
+
+def _v15_post(research_service, path: str, payload: dict) -> dict:
+    """POST /api/v15/* simulation/research actions (no real trading exists)."""
+    parts = [p for p in path.split("/") if p]
+    rest = parts[2:]
+    if rest == ["backtests", "run"]:
+        return research_service.run_backtest_experiment(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "5m")),
+            strategy_id=str(payload.get("strategy_id", "ma_crossover")),
+            params=payload.get("params") or {},
+            config=payload.get("config") or {},
+        )
+    if rest == ["robustness", "run"]:
+        return research_service.run_robustness(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "1h")),
+            strategy_id=str(payload.get("strategy_id", "ma_crossover")),
+            params=payload.get("params") or {},
+            config=payload.get("config") or {},
+        )
+    if rest == ["ml", "run"]:
+        return research_service.run_ml_comparison(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "5m")),
+            horizon=int(payload.get("horizon", 12)),
+        )
+    if rest == ["analyst", "ask"]:
+        return research_service.ask_analyst(
+            str(payload.get("question", "")),
+            timeframe=str(payload.get("timeframe", "5m")),
+        )
+    if rest == ["imports", "csv"]:
+        file_path = str(payload.get("path", ""))
+        if not file_path:
+            raise ValueError("path is required")
+        return research_service.import_csv(
+            file_path,
+            timeframe=str(payload.get("timeframe", "1d")),
+            symbol=payload.get("symbol"),
+        )
+    raise ValueError(f"unknown V1.5 POST route {'/'.join(rest)!r}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -298,7 +425,10 @@ def main() -> int:
     from cross_asset_intelligence.service import CrossAssetService
 
     cross_service = CrossAssetService(db_path=args.db)
-    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service)
+    from research_engine.service import ResearchService
+
+    research_service = ResearchService(db_path=args.db, cross_service=cross_service)
+    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()

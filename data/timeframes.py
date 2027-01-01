@@ -12,6 +12,7 @@ TIMEFRAMES: dict[str, int] = {
     "1m": 60,
     "5m": 300,
     "15m": 900,
+    "30m": 1800,
     "1h": 3600,
     "1d": 86400,
 }
@@ -21,6 +22,7 @@ NEXT_FINER: dict[str, str | None] = {
     "1d": "1h",
     "1h": "15m",
     "15m": "5m",
+    "30m": "15m",
     "5m": "1m",
     "1m": None,
 }

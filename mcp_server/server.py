@@ -28,9 +28,11 @@ from asset_intelligence.service import AssetIntelligenceService
 from cross_asset_intelligence.service import CrossAssetService
 from data.service import MarketDataService
 from intelligence.registry import ModelRegistry
+from research_engine.service import ResearchService
 from mcp_server.asset_tools import AssetIntelligenceTools
 from mcp_server.cross_tools import CrossAssetTools
 from mcp_server.intelligence_tools import IntelligenceTools
+from mcp_server.research_tools import ResearchTools
 from mcp_server.tools import MarketDataTools
 
 try:  # mcp >= 2 renamed FastMCP to MCPServer
@@ -84,6 +86,21 @@ CROSS_ASSET_TOOL_NAMES = (
     "get_cross_asset_experiment_results",
 )
 
+RESEARCH_TOOL_NAMES = (
+    "list_research_instruments",
+    "get_instrument_profile",
+    "get_data_availability",
+    "get_historical_candles",
+    "get_feature_series",
+    "get_research_data_quality",
+    "list_research_strategies",
+    "get_backtest_results",
+    "compare_backtests",
+    "get_risk_report",
+    "get_model_evaluation",
+    "ask_research_analyst",
+    "get_virtual_portfolio",
+)
 
 def build_server(
     db_path: str,
@@ -100,6 +117,8 @@ def build_server(
     asset_tools = AssetIntelligenceTools(asset_service)
     cross_service = CrossAssetService(db_path=db_path)
     cross_tools = CrossAssetTools(cross_service)
+    research_service = ResearchService(db_path=db_path, cross_service=cross_service)
+    research_tools = ResearchTools(research_service)
     server = _ServerBase(
         "stockmind-market-data",
         instructions=(
@@ -147,6 +166,19 @@ def build_server(
     register(cross_tools.get_cross_asset_events)
     register(cross_tools.get_cross_asset_event_details)
     register(cross_tools.get_cross_asset_experiment_results)
+    register(research_tools.list_research_instruments)
+    register(research_tools.get_instrument_profile)
+    register(research_tools.get_data_availability)
+    register(research_tools.get_historical_candles)
+    register(research_tools.get_feature_series)
+    register(research_tools.get_research_data_quality)
+    register(research_tools.list_research_strategies)
+    register(research_tools.get_backtest_results)
+    register(research_tools.compare_backtests)
+    register(research_tools.get_risk_report)
+    register(research_tools.get_model_evaluation)
+    register(research_tools.ask_research_analyst)
+    register(research_tools.get_virtual_portfolio)
     return server, tools
 
 

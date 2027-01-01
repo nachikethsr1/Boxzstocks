@@ -89,3 +89,31 @@ is documented in each `json_min` module.
   Python training and dashboard rendering.
 - Measured: see `benchmarks/README.md` (numbers recorded from actual runs;
   no latency claims beyond them).
+
+---
+
+## V1.5 Research Foundation (added 2027-01-01)
+
+V1.5 adds a historical-research layer (`research_engine/`) on top of the
+canonical SQLite store — no competing source of truth, no changes to the
+Rust/C++ boundaries above:
+
+```
+providers (synthetic generator / user CSV / fictional feed / licensed=not configured)
+  → CandleStore (canonical, provenance-labelled)
+  → quality engine + instrument registry
+  → causal feature engineering (25 documented features, leakage-tested)
+  → strategy library (9 rules, target weights)
+  → backtesting (signal@t → execute open@t+delay, costs/slippage/delay/band)
+  → risk metrics + robustness (sensitivity, cost stress, walk-forward folds, bootstrap)
+  → ML comparison (persistence/ridge/logistic/MLP, purged chronological splits)
+  → evidence-based analyst (stored records only, cited) + append-only experiment store
+  → REST /api/v15/*  +  MCP research tools (13, read-only; 47 total)
+  → dashboard V1.5 Center (8 pages)
+```
+
+Language roles are unchanged: Rust infrastructure/validation, C++20
+simulation engine + indicators/portfolio/risk, Python research/models,
+TypeScript dashboard, SQLite canonical store. V1.5 Python research code is
+dependency-light (numpy; torch only for the optional MLP comparison).
+See `V1_5_RELEASE_NOTES.md` and `V1.5_INSPECTION.md`.

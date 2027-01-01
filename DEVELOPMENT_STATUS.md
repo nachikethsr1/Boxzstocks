@@ -281,6 +281,30 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
   build OK. Benchmarks measured (`scripts/bench_cross_asset.py`): pearson
   matrix 0.006 s, spearman 0.533 s, overview 4.05 s — no C++ kernel justified.
 
+## V1.5 Research & Product Foundation (2027-01-01)
+
+- New `research_engine/` (providers, quality, instruments, features,
+  strategies, backtest, risk, robustness, ML comparison, analyst, store,
+  service) over the canonical store; `30m` timeframe added additively.
+  REST `/api/v15/*`, 13 read-only MCP tools (**47 total**), 8-page
+  dashboard center. Licensed provider recorded `not_configured` — no
+  real-market data is fetched or fabricated; user CSV import via
+  `scripts/import_historical_csv.py`.
+- Stored records: 21 deterministic backtests, robustness runs
+  (sensitivity/cost-stress/walk-forward), 2 ML comparisons, analyst reports.
+  Bug found & fixed: per-bar micro-rebalancing → documented no-trade band;
+  affected records regenerated.
+- Honest results: NVDA trend returns are generator-excursion artifacts
+  (137→1580→collapse) and fail walk-forward consistency (0.5 positive
+  folds); mean reversion −99.65% on NVDA; ridge/logistic beat persistence
+  on synthetic test splits (0.62–0.64 vs 0.51–0.55) with caveats recorded
+  in `docs/MODEL_EVALUATION.md`. V1.2 findings stand (Transformer < baselines,
+  regime collapse, param-count reconciled).
+- Tests: `tests/v15` 34/34; full regression C++ 69/69, intelligence 45/45,
+  data 27/27, integration 3/3, v13 33/33, v14 36/36, dashboard build OK.
+  Benchmarks measured (`scripts/bench_v15.py`): features 1.23s (19,656 bars),
+  backtest 0.013s (1h), sensitivity 7 variants 0.044s.
+
 ## Next development milestone
 
 0. ~~V1.1 data intelligence layer (schemas, store, replay, REST, MCP,

@@ -127,6 +127,7 @@ class TestMcpServerRegistration(ServiceFixture):
             ASSET_TOOL_NAMES,
             CROSS_ASSET_TOOL_NAMES,
             INTELLIGENCE_TOOL_NAMES,
+            RESEARCH_TOOL_NAMES,
             TOOL_NAMES,
             build_server,
         )
@@ -136,8 +137,8 @@ class TestMcpServerRegistration(ServiceFixture):
             names = [t.name for t in server._tool_manager.list_tools()]
         except AttributeError:
             self.skipTest("tool-manager introspection not available in this SDK version")
-        # V1.1 market tools preserved; V1.2 + V1.3 + V1.4 tools added (34 total).
-        self.assertEqual(sorted(names), sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES + CROSS_ASSET_TOOL_NAMES))
+        # V1.1 market tools preserved; V1.2 + V1.3 + V1.4 + V1.5 tools added (47 total).
+        self.assertEqual(sorted(names), sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES + CROSS_ASSET_TOOL_NAMES + RESEARCH_TOOL_NAMES))
 
 
 class TestRestApi(ServiceFixture):

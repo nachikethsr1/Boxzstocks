@@ -172,6 +172,31 @@ python3 scripts/bench_cross_asset.py             # measured benchmarks
 python3 -m unittest discover -s tests/v14 -t .   # 36 tests
 ```
 
+## V1.5 Research & Product Foundation
+
+Historical research on stored data: provider registry (synthetic/user-CSV/
+fictional configured; **licensed real-market provider explicitly not
+configured** — nothing is fetched or fabricated), instrument registry,
+data-quality engine, 25 causal features, 9-strategy library, chronological
+backtesting with explicit costs/slippage/delay, risk + robustness analytics
+(parameter sensitivity, cost stress, walk-forward folds), honest ML
+comparison vs baselines, and an evidence-based AI analyst that cites stored
+experiment IDs. 13 new read-only MCP tools (**47 total**), REST `/api/v15/*`,
+and an 8-page dashboard center. All outputs are labelled simulated/
+hypothetical — no brokerage or real-money functionality exists.
+
+```bash
+python3 scripts/run_v15_research.py        # backtests + robustness + ML on stored universe
+python3 scripts/bench_v15.py               # measured benchmarks
+python3 scripts/import_historical_csv.py --file daily.csv --timeframe 1d --symbol AAPL
+python3 -m unittest discover -s tests/v15 -t .   # 34 tests
+```
+
+Headline honesty: trend-rule returns on SYNTH_NVDA are inflated by the
+generator's 137→1580→collapse excursion (V1.4 §20) and do **not** survive
+walk-forward partitioning (0.5 positive folds); mean reversion loses
+−99.65%. See `docs/V1_5_RELEASE_NOTES.md` and `docs/MODEL_EVALUATION.md`.
+
 ## Status
 
 See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md) for what is implemented,
