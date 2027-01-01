@@ -150,8 +150,9 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 
 - V1.2 Intelligence & Model Evaluation (this milestone): walk-forward
   evaluation, baseline competition, calibration, regime metrics, registry,
-  MCP intelligence tools, dashboard Intelligence Center — implemented and
-  tested locally; CI verification pending for this commit.
+  MCP intelligence tools, dashboard Intelligence Center — implemented,
+  tested locally, and CI-verified (run 53139657104, commit `721b5d7`:
+  4/4 jobs passed).
 - Longer model training (beyond 2 epochs) to see whether measured rankings
   vs baselines change; V1.2 makes no superiority claim from the current run.
 - Remaining known sandbox limitation: Rust could not be compiled *locally*
@@ -207,7 +208,7 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 | Dashboard (`npm run build`) | **passed** (tsc + vite; 161 kB JS / 51.6 kB gzip) |
 | End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
 | Rust `cargo test` + feed/validate smoke | **passed in CI** (run `53130656002`, 17 s job); not run locally (no toolchain obtainable in sandbox); grammar-parse clean locally |
-| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 jobs passed; run 53135651933 (V1.1): 4/4 passed** |
+| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 passed; run 53135651933 (V1.1): 4/4 passed; run 53139657104 (V1.2): 4/4 passed** |
 | V1.1 data tests (`tests/data`: store, aggregation, resampling, gaps, CSV, replay determinism, service, MCP tools+registration, REST) | **27/27 passed** |
 | MCP protocol smoke (SDK client over stdio) | **passed** — 6 tools listed, `call_tool` returns structured content |
 | Dashboard build (V1.1 candlestick/replay UI) | **passed**; live-debug against REST API via Vite proxy (health/candles/quality/replay configure+step) verified |
