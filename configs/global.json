@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Global simulation risk envelope. Per-mode configs in configs/modes/ may tighten (never loosen) these bounds.",
+  "initial_cash": 100000.0,
+  "fee_bps": 2.0,
+  "flat_fee": 0.0,
+  "slippage_bps": 3.0,
+  "max_position_value_fraction": 0.25,
+  "max_positions": 8,
+  "session_max_loss_fraction": 0.10,
+  "allow_fractional_shares": true,
+  "min_trade_value": 10.0
+}

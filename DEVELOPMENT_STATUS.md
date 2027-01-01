@@ -1,0 +1,138 @@
+# STOCKMIND AI — Development Status
+
+Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzstocks`).
+
+## Completed features
+
+### Rust infrastructure (`core/rust-infrastructure/`)
+- Zero-external-crate stable Rust crate: fictional feed generator (seeded,
+  regime-switching GBM-style ticks, Tick v1 JSONL), stateful validator
+  (schema rules, seq monotonicity, per-symbol timestamps, crossed-market /
+  non-finite / out-of-spread rejection with structured errors), minimal
+  JSON parser, CLI with `generate` / `validate` / `check` subcommands and
+  documented exit codes. Unit tests included (see Testing caveat below).
+
+### C++20 engine (`core/cpp-engine/`)
+- Streaming indicators (SMA10/30, EMA12/26, Wilder RSI14, realized vol,
+  momentum, volume ratio) with bounded ring buffers.
+- Simulation: spread-crossing execution with slippage (bps) + fees
+  (bps + flat), fractional/whole-share modes, long-only portfolio with
+  fee-inclusive average cost and realized/unrealized P&L.
+- Risk manager enforcing the global envelope independent of mode
+  (position-value fraction cap, max concurrent positions, session max-loss
+  halt + liquidation, per-symbol caps/cooldowns).
+- Four modes (LOW/BALANCED/HIGH/PRIME) from `configs/modes/*.json`;
+  PRIME adds bounded `[0.5, 1.5]×` adaptation from rolling closed-trade
+  outcomes, clamped so it cannot loosen global limits.
+- `IPredictionProvider` interface + JSON-bundle provider (shipped path);
+  ONNX Runtime in-process provider behind a CMake option (documented, off
+  by default). State v1 snapshot includes positions, trades, symbol
+  indicators, series, risk, stats, predictions, model metadata.
+- Makefile (g++ 12) and CMake builds; ASan/UBSan clean on the full
+  6,000-tick pipeline input.
+
+### Python intelligence (`intelligence/`)
+- Custom multi-task Transformer: **10,977,806 trainable parameters**
+  (default config: d_model 384, 6 layers, 8 heads, seq 64, 12 causal
+  features) with heads for multi-horizon expected returns (5/20/60 ticks)
+  + Gaussian log-variance (uncertainty), volatility, 4-class regime, and
+  BUY/SELL/HOLD signal.
+- Deterministic fictional OHLCV universe generator (6 invented symbols,
+  regime-switching), chronological 70/15/15 splits with max-horizon purge
+  gaps (leakage-safe), reproducible training (seeded, AdamW + cosine,
+  Gaussian-NLL + CE + Huber losses), checkpoint + metrics JSON.
+- Common inference interface: PyTorch and ONNX Runtime predictors emitting
+  the same predictions bundle v1. ONNX export (opset 17) verified with
+  measured parity (max abs diff ~1e-6 torch vs ORT; prediction records
+  agree to ~1e-7 on expected returns).
+- Held-out evaluation CLI (directional accuracy, MAE vs naive zero-return
+  baseline, regime/signal accuracy, confidence ECE).
+
+### Dashboard (`apps/dashboard/`)
+- Vite + React + TypeScript terminal: system/mode status, watchlist,
+  SVG price chart with SMA overlays, AI prediction cards (confidence +
+  uncertainty meters, regime, per-horizon returns), portfolio & risk
+  panels, trade history, mode selector + risk sliders with draft-config
+  JSON export. Fetches the real engine `state.json`; shows an explicit
+  empty state (never fabricated data) when absent. Dark responsive theme.
+
+### Platform
+- `scripts/run_pipeline.py` vertical slice: feed → validate → train →
+  ONNX export (best-effort, reported) → predict → C++ simulate →
+  dashboard state. Python mirrors of feed/validator for toolchain-free
+  environments (same rules/schema).
+- Schemas in `data/schemas/`; configs in `configs/`; docs in `docs/`.
+- GitHub Actions CI: C++ (make + CMake/ctest + bench smoke), Rust
+  (cargo test/build + feed/validate smoke), Python (unit tests, quick
+  train, ONNX parity, evaluation, integration test), dashboard (npm ci +
+  build).
+- `scripts/build_all.sh` runs whatever toolchains exist and reports skips.
+
+## In progress
+
+- First CI run on push has not happened yet at the time of writing —
+  especially the Rust job, which could not be executed in the dev sandbox
+  (see Known issues). Treat the first CI result as the Rust compile gate.
+- Longer model training (beyond the 2-epoch quick smoke) and a fuller
+  evaluation report.
+
+## Missing features (intentional, documented)
+
+- In-process ONNX Runtime C++ provider implementation (interface + CMake
+  option exist; SDK not vendored). JSON-bundle provider is the shipped path.
+- LibTorch provider (deliberately not forced; see docs/ARCHITECTURE.md).
+- True streaming mode: engine CLI reads all stdin before processing;
+  tick-at-a-time streaming over stdin/websocket is a future milestone.
+- Historical CSV replay importer (any Tick-v1-conforming file already
+  works; a dedicated OHLCV→ticks importer is future work).
+- Live market-data connectors and any broker integration — **out of scope
+  by design** (research/paper-trading only).
+
+## Known bugs / limitations
+
+- **Rust not compiled in the dev sandbox.** The sandbox network allowlist
+  blocks rustup/apt/Cargo registries, so `cargo test` could only be
+  grammar-checked locally (tree-sitter parse: all 6 source files OK) and
+  is gated by CI. If CI finds a type/borrow error, fix-forward. Python
+  mirrors implement identical rules and are tested, so the pipeline does
+  not depend on the Rust binary locally.
+- **Model quality after quick training is near baseline.** 2-epoch quick
+  run (seed 42, fictional test split, n=528 windows): directional accuracy
+  51.5% / 55.3% / 58.0% at horizons 5/20/60; return MAE ≈ naive
+  zero-return baseline (marginally worse at 5/20, marginally better at
+  60); regime accuracy 19.5% (heuristic labels are hard); signal accuracy
+  49.4%, ECE 0.02. These are smoke-pipeline numbers on fictional data —
+  **not** evidence of market skill. Longer training is required before
+  drawing any conclusion, and conclusions would still only concern the
+  fictional generator.
+- Training the default model is slow on CPU (2-epoch quick run on
+  1,500×6 fictional bars took several minutes on 2 cores).
+- Benchmark workload (pure random walk) produces 0 fills, so the recorded
+  ~1.05–1.22M ticks/s covers the indicator/strategy/risk path, not
+  fill-heavy paths. See `benchmarks/README.md`.
+
+## Test results (actual runs, dev sandbox)
+
+| Suite | Result |
+| --- | --- |
+| C++ unit tests (`make -C core/cpp-engine test`) | **69/69 checks passed** |
+| C++ benchmark (1M ticks) | 0.82–0.95 s (~1.05–1.22M ticks/s) |
+| Python unit tests (`unittest discover intelligence/tests`) | **17/17 passed** (incl. ~10M-param budget, shapes, leakage-safe splits, 1-epoch training smoke + checkpoint round-trip) |
+| Integration test (`tests.integration.test_vertical_slice`) | **3/3 passed** (state schema, accounting identities, HIGH ≥ LOW fills on trend, validator agreement) |
+| ONNX export + parity | exported; max abs diff ≈ 9.5e-07 |
+| Evaluation CLI (fictional test split) | ran; numbers above |
+| Dashboard (`npm run build`) | **passed** (tsc + vite; 161 kB JS / 51.6 kB gzip) |
+| End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
+| Rust `cargo test` | **not run locally** (no toolchain obtainable in sandbox); grammar-parse clean; CI pending |
+| ASan/UBSan engine run on pipeline input | clean |
+
+## Next development milestone
+
+1. Push → watch CI; fix any Rust compile issues surfaced by the Rust job.
+2. Longer training run (10+ epochs, larger fictional universe) + publish
+   the evaluation table with the same honest framing; ablate feature set.
+3. Implement the ONNX Runtime C++ provider behind
+   `STOCKMIND_WITH_ONNXRUNTIME` and benchmark JSON-bundle vs in-process
+   inference latency *with measurements* before choosing defaults.
+4. Streaming engine mode (incremental stdin) + fill-heavy benchmark.
+5. Historical-replay OHLCV→Tick importer with provenance labelling.

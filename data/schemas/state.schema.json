@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockMind Simulation State v1",
+  "description": "Engine output consumed by the dashboard. Produced by the C++ simulation engine from fictional ticks.",
+  "type": "object",
+  "required": ["schema_version", "generated_by", "mode", "cash", "equity", "positions", "trades", "symbols", "risk", "stats"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_by": { "type": "string" },
+    "mode": { "type": "string", "enum": ["LOW", "BALANCED", "HIGH", "PRIME"] },
+    "ticks_processed": { "type": "integer" },
+    "cash": { "type": "number" },
+    "equity": { "type": "number" },
+    "realized_pnl": { "type": "number" },
+    "unrealized_pnl": { "type": "number" },
+    "positions": { "type": "array" },
+    "trades": { "type": "array" },
+    "symbols": { "type": "array" },
+    "risk": { "type": "object" },
+    "stats": { "type": "object" },
+    "predictions": { "type": "array" },
+    "series": { "type": "object", "description": "Per-symbol close-price series for charting (fictional feed)" }
+  }
+}

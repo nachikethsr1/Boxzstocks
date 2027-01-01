@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp-engine:
+    name: C++ engine (make + CMake)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests via Makefile
+        run: make -C core/cpp-engine test
+      - name: Unit tests via CMake/CTest
+        run: |
+          cmake -S core/cpp-engine -B core/cpp-engine/build-cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build core/cpp-engine/build-cmake -j
+          ctest --test-dir core/cpp-engine/build-cmake --output-on-failure
+      - name: Short benchmark smoke
+        run: make -C core/cpp-engine bench
+
+  rust-infrastructure:
+    name: Rust infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo test + build
+        run: |
+          cargo test --manifest-path core/rust-infrastructure/Cargo.toml
+          cargo build --release --manifest-path core/rust-infrastructure/Cargo.toml
+      - name: Feed -> validate smoke
+        run: |
+          BIN=core/rust-infrastructure/target/release/stockmind-infra
+          $BIN generate --ticks 500 --seed 123 > /tmp/ticks.jsonl
+          $BIN check /tmp/ticks.jsonl
+          head -50 /tmp/ticks.jsonl > /tmp/bad.jsonl
+          sed -i 's/"bid":[0-9.]*/"bid":999999/' /tmp/bad.jsonl || true
+          $BIN check /tmp/bad.jsonl && exit 1 || echo "rejection path OK (exit $?)"
+
+  python-intelligence:
+    name: Python intelligence + integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies (CPU torch)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install numpy onnx onnxruntime
+      - name: Unit tests
+        run: python3 -m unittest discover -s intelligence/tests -t . -v
+      - name: Quick training smoke (fictional data, 2 epochs)
+        run: python3 -m intelligence.training.train --quick --seed 42
+      - name: ONNX export + parity
+        run: >-
+          python3 -m intelligence.inference.export_onnx
+          --checkpoint intelligence/artifacts/stockmind_transformer.pt
+          --out intelligence/artifacts/stockmind_transformer.onnx
+      - name: Held-out evaluation on fictional test split
+        run: >-
+          python3 -m intelligence.evaluation.evaluate
+          --checkpoint intelligence/artifacts/stockmind_transformer.pt
+          --seed 42 --n-bars 1200
+      - name: Vertical-slice integration test (builds C++ engine)
+        run: python3 -m unittest tests.integration.test_vertical_slice -v
+
+  dashboard:
+    name: TypeScript dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - name: Install and build
+        working-directory: apps/dashboard
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build

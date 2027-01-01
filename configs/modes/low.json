@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "LOW",
+  "description": "Conservative simulated strategy: stronger confirmation, lower risk tolerance, fewer trades.",
+  "min_signal_strength": 0.65,
+  "min_prediction_confidence": 0.60,
+  "max_uncertainty": 0.60,
+  "target_position_fraction": 0.05,
+  "trade_cooldown_ticks": 25,
+  "require_trend_agreement": true,
+  "allow_mean_reversion_trades": false,
+  "max_trades_per_symbol": 20,
+  "prime_adaptation_enabled": false
+}
