@@ -96,6 +96,44 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
   resampled 5m/15m/1h/1d ladder with incomplete buckets dropped+counted.
   Database is gitignored and regenerable via `scripts/seed_market_data.py`.
 
+### V1.2 Intelligence & Model Evaluation (`intelligence/evaluation/`, `intelligence/registry.py`)
+- Chronological walk-forward protocol: expanding train → validation →
+  60-window purge → unseen future test, with structural leakage invariants
+  (`assert_fold_integrity`) and a seeded, reproducible experiment runner
+  (`python3 -m intelligence.evaluation.run_experiment`). See
+  `docs/INTELLIGENCE.md` for the full methodology and measured results.
+- Baseline competition scored identically (directional accuracy, MAE, RMSE,
+  bias; overall + per horizon): Transformer vs persistence (zero-return) vs
+  trailing-drift moving average vs ridge linear regression. Reference run
+  (3 folds, 1500 bars/symbol, fictional data): Transformer dir-acc 0.5212 /
+  MAE 0.06769 / RMSE 0.10731; persistence MAE 0.06593 (dir-acc 0 by
+  construction); moving average dir-acc 0.5357 / MAE 0.09981; linear
+  regression MAE 0.06579 / RMSE 0.10567. **The Transformer does not beat the
+  baselines in this run — no improvement is claimed.**
+- Uncertainty calibration: coverage vs nominal (50/80/90/95%), interval
+  widths, calibration error (final fold 0.0402), and error-vs-predicted-σ
+  bins with Spearman correlation.
+- Regime intelligence: 5-class head (added `LOW_VOLATILITY`; legacy 4-class
+  checkpoints still load). Labels are a documented synthetic heuristic —
+  reference-run macro F1 0.0781 (near chance), reported honestly with
+  confusion matrices and per-class P/R/F1.
+- Model registry (`intelligence/registry/registry.json`, committed):
+  version, parameters (10,978,191 for v1.0.0), dataset id + SHA-256
+  fingerprint, training config, seed, duration, validation/test metrics,
+  feature schema version, timestamp, checkpoint path (artifacts gitignored).
+- Six new read-only MCP intelligence tools (`get_model_info`,
+  `get_prediction_report`, `get_evaluation_metrics`,
+  `compare_model_versions`, `get_uncertainty_report`,
+  `get_regime_analysis`) over the shared registry/evaluation backend; the
+  six V1.1 market tools are unchanged (12 tools total, verified over stdio).
+- Dashboard Intelligence Center: baseline table with honest per-metric
+  winners, walk-forward fold chart (train/val/test + purge gaps), per-horizon
+  errors, calibration + error-vs-σ charts, regime performance, version
+  history; empty state when no report exists.
+- Tests: 45/45 intelligence tests pass (incl. walk-forward invariants,
+  hand-checked metrics/calibration, registry persistence, intelligence MCP
+  tools, tiny-experiment reproducibility).
+
 ### Platform
 - `scripts/run_pipeline.py` vertical slice: feed → validate → train →
   ONNX export (best-effort, reported) → predict → C++ simulate →
@@ -110,11 +148,14 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 
 ## In progress
 
-- Longer model training (beyond the 2-epoch quick smoke) and a fuller
-  evaluation report.
-- First CI run is complete and green (see header). Remaining known
-  sandbox limitation: Rust could not be compiled *locally* (network
-  allowlist); it is verified by the CI Rust job instead.
+- V1.2 Intelligence & Model Evaluation (this milestone): walk-forward
+  evaluation, baseline competition, calibration, regime metrics, registry,
+  MCP intelligence tools, dashboard Intelligence Center — implemented and
+  tested locally; CI verification pending for this commit.
+- Longer model training (beyond 2 epochs) to see whether measured rankings
+  vs baselines change; V1.2 makes no superiority claim from the current run.
+- Remaining known sandbox limitation: Rust could not be compiled *locally*
+  (network allowlist); it is verified by the CI Rust job instead.
 
 ## Missing features (intentional, documented)
 
@@ -159,14 +200,14 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 | --- | --- |
 | C++ unit tests (`make -C core/cpp-engine test`) | **69/69 checks passed** |
 | C++ benchmark (1M ticks) | 0.82–0.95 s (~1.05–1.22M ticks/s) |
-| Python unit tests (`unittest discover intelligence/tests`) | **17/17 passed** (incl. ~10M-param budget, shapes, leakage-safe splits, 1-epoch training smoke + checkpoint round-trip) |
+| Python unit tests (`unittest discover intelligence/tests`) | **45/45 passed** (V1.0/V1.1 core incl. ~10M-param budget, shapes, leakage-safe splits, training smoke + checkpoint round-trip; V1.2: walk-forward invariants, baselines/metrics, calibration/regime, registry, intelligence MCP tools) |
 | Integration test (`tests.integration.test_vertical_slice`) | **3/3 passed** (state schema, accounting identities, HIGH ≥ LOW fills on trend, validator agreement) |
 | ONNX export + parity | exported; max abs diff ≈ 9.5e-07 |
 | Evaluation CLI (fictional test split) | ran; numbers above |
 | Dashboard (`npm run build`) | **passed** (tsc + vite; 161 kB JS / 51.6 kB gzip) |
 | End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
 | Rust `cargo test` + feed/validate smoke | **passed in CI** (run `53130656002`, 17 s job); not run locally (no toolchain obtainable in sandbox); grammar-parse clean locally |
-| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 jobs passed** |
+| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 jobs passed; run 53135651933 (V1.1): 4/4 passed** |
 | V1.1 data tests (`tests/data`: store, aggregation, resampling, gaps, CSV, replay determinism, service, MCP tools+registration, REST) | **27/27 passed** |
 | MCP protocol smoke (SDK client over stdio) | **passed** — 6 tools listed, `call_tool` returns structured content |
 | Dashboard build (V1.1 candlestick/replay UI) | **passed**; live-debug against REST API via Vite proxy (health/candles/quality/replay configure+step) verified |

@@ -91,3 +91,20 @@ def generate_universe(
     """Generate bars for every fictional symbol (deterministic given seed)."""
     generator = FictionalMarketGenerator(seed=seed)
     return {symbol: generator.generate_bars(symbol, n_bars=n_bars) for symbol in symbols}
+
+
+def dataset_fingerprint(bars_by_symbol: dict[str, dict[str, np.ndarray]]) -> str:
+    """Stable SHA-256 fingerprint of a generated universe (for the registry).
+
+    Hashes every OHLCV array in symbol order; identical generation inputs
+    produce identical fingerprints across runs/platforms (float64 bytes).
+    """
+    import hashlib
+
+    hasher = hashlib.sha256()
+    for symbol in sorted(bars_by_symbol):
+        hasher.update(symbol.encode("utf-8"))
+        bars = bars_by_symbol[symbol]
+        for field in ("open", "high", "low", "close", "volume"):
+            hasher.update(np.ascontiguousarray(bars[field], dtype=np.float64).tobytes())
+    return hasher.hexdigest()

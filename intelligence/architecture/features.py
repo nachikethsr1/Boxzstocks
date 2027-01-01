@@ -26,6 +26,10 @@ import numpy as np
 
 FEATURE_DIM = 12
 
+# Version of the feature definitions above. Recorded in the model registry
+# and checkpoints; bump when any feature's definition changes.
+FEATURE_SCHEMA_VERSION = 1
+
 _SMA_FAST = 10
 _SMA_SLOW = 30
 _EMA_FAST_SPAN = 12

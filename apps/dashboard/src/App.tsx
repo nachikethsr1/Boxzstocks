@@ -14,6 +14,7 @@ import PriceChart from "./components/PriceChart";
 import CandlestickChart from "./components/CandlestickChart";
 import ReplayControls from "./components/ReplayControls";
 import AiPanel from "./components/AiPanel";
+import IntelligenceCenter from "./components/IntelligenceCenter";
 import PortfolioPanel from "./components/PortfolioPanel";
 import ModePanel from "./components/ModePanel";
 import TradesTable from "./components/TradesTable";
@@ -343,6 +344,7 @@ export default function App() {
               </div>
 
               <TradesTable trades={state.trades} />
+              <IntelligenceCenter />
             </section>
           </main>
         </>

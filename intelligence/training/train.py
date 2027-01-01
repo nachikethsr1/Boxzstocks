@@ -158,6 +158,7 @@ def save_checkpoint(model, path: str, meta: dict, metrics: dict) -> None:
                 "seq_len": config.seq_len,
                 "horizons": list(config.horizons),
                 "dropout": config.dropout,
+                "num_regimes": config.num_regimes,
             },
             "parameters": count_parameters(model),
             "meta": meta,
@@ -171,6 +172,11 @@ def load_checkpoint(path: str, device: torch.device | None = None):
     device = device or torch.device("cpu")
     payload = torch.load(path, map_location=device, weights_only=True)
     cfg = payload["config"]
+    # Backward compatibility: pre-V1.2 checkpoints have no num_regimes;
+    # infer it from the regime head weight shape (4-class legacy models).
+    num_regimes = cfg.get("num_regimes")
+    if num_regimes is None:
+        num_regimes = int(payload["state_dict"]["regime_head.weight"].shape[0])
     config = ModelConfig(
         input_dim=cfg["input_dim"],
         d_model=cfg["d_model"],
@@ -180,6 +186,7 @@ def load_checkpoint(path: str, device: torch.device | None = None):
         seq_len=cfg["seq_len"],
         horizons=tuple(cfg["horizons"]),
         dropout=cfg["dropout"],
+        num_regimes=int(num_regimes),
     )
     model = StockMindTransformer(config)
     model.load_state_dict(payload["state_dict"])

@@ -26,16 +26,18 @@ import torch.nn as nn
 REGIME_CLASSES: tuple[str, ...] = (
     "TRENDING_UP",
     "TRENDING_DOWN",
-    "MEAN_REVERTING",
+    "MEAN_REVERTING",  # sideways / range-bound conditions
     "HIGH_VOLATILITY",
+    "LOW_VOLATILITY",
 )
 SIGNAL_CLASSES: tuple[str, ...] = ("BUY", "SELL", "HOLD")
 
 # Width of the flat vector produced by PredictionVectorWrapper (ONNX path):
-# [expected_returns (H)] [volatility (1)] [regime_logits (4)]
+# [expected_returns (H)] [volatility (1)] [regime_logits (R)]
 # [signal_logits (3)] [log_variance (H)]
-def prediction_vector_size(num_horizons: int) -> int:
-    return 2 * num_horizons + 1 + len(REGIME_CLASSES) + len(SIGNAL_CLASSES)
+def prediction_vector_size(num_horizons: int, num_regimes: int | None = None) -> int:
+    regimes = len(REGIME_CLASSES) if num_regimes is None else int(num_regimes)
+    return 2 * num_horizons + 1 + regimes + len(SIGNAL_CLASSES)
 
 
 @dataclass(frozen=True)
@@ -48,6 +50,9 @@ class ModelConfig:
     seq_len: int = 64
     horizons: tuple[int, ...] = (5, 20, 60)
     dropout: float = 0.10
+    # Regime head width. V1.2 default is 5 (adds LOW_VOLATILITY); older
+    # 4-class checkpoints load with num_regimes inferred from their weights.
+    num_regimes: int = len(REGIME_CLASSES)
 
     @property
     def num_horizons(self) -> int:
@@ -91,7 +96,7 @@ class StockMindTransformer(nn.Module):
         self.return_head = nn.Linear(config.d_model, h)
         self.logvar_head = nn.Linear(config.d_model, h)
         self.volatility_head = nn.Linear(config.d_model, 1)
-        self.regime_head = nn.Linear(config.d_model, len(REGIME_CLASSES))
+        self.regime_head = nn.Linear(config.d_model, config.num_regimes)
         self.signal_head = nn.Linear(config.d_model, len(SIGNAL_CLASSES))
         self._init_heads()
 
@@ -155,11 +160,12 @@ def decode_prediction_vector(
 ) -> dict[str, torch.Tensor]:
     """Inverse of PredictionVectorWrapper for a (..., V) tensor."""
     h = config.num_horizons
+    r = config.num_regimes
     expected = vector[..., :h]
     volatility = vector[..., h]
-    regime_logits = vector[..., h + 1 : h + 1 + len(REGIME_CLASSES)]
-    signal_logits = vector[..., h + 1 + len(REGIME_CLASSES) : h + 1 + len(REGIME_CLASSES) + len(SIGNAL_CLASSES)]
-    log_variance = vector[..., h + 1 + len(REGIME_CLASSES) + len(SIGNAL_CLASSES) : 2 * h + 1 + len(REGIME_CLASSES) + len(SIGNAL_CLASSES)]
+    regime_logits = vector[..., h + 1 : h + 1 + r]
+    signal_logits = vector[..., h + 1 + r : h + 1 + r + len(SIGNAL_CLASSES)]
+    log_variance = vector[..., h + 1 + r + len(SIGNAL_CLASSES) : 2 * h + 1 + r + len(SIGNAL_CLASSES)]
     return {
         "expected_returns": expected,
         "volatility": volatility,

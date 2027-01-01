@@ -64,6 +64,8 @@ def evaluate_model(model, test_datasets, batch_size: int = 256, device=None) -> 
         for i, h in enumerate(config.horizons)
     }
     mae = {str(h): float(np.mean(np.abs(mu[:, i] - y[:, i]))) for i, h in enumerate(config.horizons)}
+    rmse = {str(h): float(np.sqrt(np.mean((mu[:, i] - y[:, i]) ** 2))) for i, h in enumerate(config.horizons)}
+    bias = {str(h): float(np.mean(mu[:, i] - y[:, i])) for i, h in enumerate(config.horizons)}
     # Naive reference: predict zero return -> MAE equals mean |y|.
     naive_mae = {str(h): float(np.mean(np.abs(y[:, i]))) for i, h in enumerate(config.horizons)}
 
@@ -76,6 +78,8 @@ def evaluate_model(model, test_datasets, batch_size: int = 256, device=None) -> 
         "n_test_windows": int(len(y)),
         "directional_accuracy_by_horizon": directional,
         "return_mae_by_horizon": mae,
+        "return_rmse_by_horizon": rmse,
+        "return_bias_by_horizon": bias,
         "naive_zero_return_mae_by_horizon": naive_mae,
         "regime_accuracy": float(np.mean(np.concatenate(regime_true) == np.concatenate(regime_pred))),
         "signal_accuracy": float(np.mean(signal_correct)),

@@ -25,6 +25,8 @@ import argparse
 import os
 
 from data.service import MarketDataService
+from intelligence.registry import ModelRegistry
+from mcp_server.intelligence_tools import IntelligenceTools
 from mcp_server.tools import MarketDataTools
 
 try:  # mcp >= 2 renamed FastMCP to MCPServer
@@ -41,12 +43,27 @@ TOOL_NAMES = (
     "get_data_quality_report",
 )
 
+INTELLIGENCE_TOOL_NAMES = (
+    "get_model_info",
+    "get_prediction_report",
+    "get_evaluation_metrics",
+    "compare_model_versions",
+    "get_uncertainty_report",
+    "get_regime_analysis",
+)
 
-def build_server(db_path: str, replay_state_path: str | None = None):
-    """Construct the MCP server with all read-only tools registered."""
+
+def build_server(
+    db_path: str,
+    replay_state_path: str | None = None,
+    registry_path: str | None = None,
+):
+    """Construct the MCP server with all read-only tools registered
+    (6 market-data tools from V1.1 + 6 intelligence tools from V1.2)."""
     readonly = os.path.isfile(db_path)
     service = MarketDataService(db_path, replay_state_path=replay_state_path, readonly=readonly)
     tools = MarketDataTools(service)
+    intelligence = IntelligenceTools(ModelRegistry(registry_path) if registry_path else ModelRegistry())
     server = _ServerBase(
         "stockmind-market-data",
         instructions=(
@@ -66,19 +83,26 @@ def build_server(db_path: str, replay_state_path: str | None = None):
     register(tools.get_indicator_values)
     register(tools.get_replay_status)
     register(tools.get_data_quality_report)
+    register(intelligence.get_model_info)
+    register(intelligence.get_prediction_report)
+    register(intelligence.get_evaluation_metrics)
+    register(intelligence.compare_model_versions)
+    register(intelligence.get_uncertainty_report)
+    register(intelligence.get_regime_analysis)
     return server, tools
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="STOCKMIND read-only MCP server")
     parser.add_argument("--db", default=os.environ.get("STOCKMIND_MARKET_DB", "data/store/market.db"))
+    parser.add_argument("--registry", default=os.environ.get("STOCKMIND_REGISTRY", None))
     parser.add_argument("--replay-state", default=None)
     parser.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8788)
     args = parser.parse_args()
 
-    server, _ = build_server(args.db, replay_state_path=args.replay_state)
+    server, _ = build_server(args.db, replay_state_path=args.replay_state, registry_path=args.registry)
     if args.transport == "stdio":
         server.run(transport="stdio")
     else:

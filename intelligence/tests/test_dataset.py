@@ -77,7 +77,7 @@ class TestSequenceDataset(unittest.TestCase):
             item = ds[i]
             self.assertTrue(bool(np.all(np.isfinite(item["y_returns"].numpy()))))
             self.assertGreaterEqual(float(item["y_volatility"]), 0.0)
-            self.assertIn(int(item["y_regime"]), range(4))
+            self.assertIn(int(item["y_regime"]), range(5))  # V1.2 adds LOW_VOLATILITY
             self.assertIn(int(item["y_signal"]), range(3))
 
 

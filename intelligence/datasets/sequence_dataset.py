@@ -20,16 +20,29 @@ DEFAULT_HORIZONS: tuple[int, ...] = (5, 20, 60)
 _TREND_THRESHOLD = 0.02  # |20-bar log-return| for trending labels
 _SIGNAL_THRESHOLD = 0.01  # |20-bar log-return| for BUY/SELL labels
 _HIGH_VOL_THRESHOLD = 0.025  # future per-bar vol for HIGH_VOLATILITY labels
+_LOW_VOL_THRESHOLD = 0.0095  # future per-bar vol at/below for LOW_VOLATILITY (quiet sideways)
+_LOW_VOL_MAX_TREND = 0.01  # |20-bar log-return| ceiling for LOW_VOLATILITY
 
 
 def regime_label(future_log_ret_20: float, future_vol: float) -> int:
-    """Heuristic regime label on fictional data (documented, not ground truth)."""
+    """Heuristic *synthetic* regime label (V1.2 rules, documented — these
+    are labelling heuristics over the future window used only to create
+    training targets; they do NOT represent verified real-world market
+    regimes):
+
+    - HIGH_VOLATILITY: future per-bar vol >= 0.025 (checked first)
+    - TRENDING_UP / TRENDING_DOWN: |20-bar log-return| >= 0.02
+    - LOW_VOLATILITY: quiet sideways — vol <= 0.0095 and |ret20| < 0.01
+    - MEAN_REVERTING: remaining sideways/range-bound conditions
+    """
     if future_vol >= _HIGH_VOL_THRESHOLD:
         return REGIME_CLASSES.index("HIGH_VOLATILITY")
     if future_log_ret_20 >= _TREND_THRESHOLD:
         return REGIME_CLASSES.index("TRENDING_UP")
     if future_log_ret_20 <= -_TREND_THRESHOLD:
         return REGIME_CLASSES.index("TRENDING_DOWN")
+    if future_vol <= _LOW_VOL_THRESHOLD and abs(future_log_ret_20) < _LOW_VOL_MAX_TREND:
+        return REGIME_CLASSES.index("LOW_VOLATILITY")
     return REGIME_CLASSES.index("MEAN_REVERTING")
 
 

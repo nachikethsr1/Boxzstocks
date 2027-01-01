@@ -58,7 +58,7 @@ A normalized candle/tick data platform (`docs/DATA_LAYER.md`):
 | `intelligence/` | Python ML: custom Transformer (`architecture/`), training (`training/`), ONNX/PyTorch inference (`inference/`), evaluation (`evaluation/`), fictional dataset generation (`datasets/`) |
 | `simulation/` | Shared simulation-mode specifications and the live mode configs used by the engine |
 | `data/` | Normalized candle/tick schemas, SQLite store, ingestion + validation, deterministic replay, REST backend (`docs/DATA_LAYER.md`) |
-| `mcp_server/` | Read-only MCP server for AI agents (6 structured-JSON market-data tools) |
+| `mcp_server/` | Read-only MCP server for AI agents (6 market-data + 6 intelligence tools, structured JSON) |
 | `tests/` | End-to-end integration test for the vertical slice |
 | `benchmarks/` | Benchmarks (C++ engine throughput) and measured results |
 | `configs/` | Global + per-mode risk configuration |
@@ -104,6 +104,21 @@ consumed by the dashboard. The C++ engine defines an `IPredictionProvider`
 interface: the shipped provider reads a Python-produced `predictions.json`;
 an ONNX Runtime provider can be compiled in with `-DSTOCKMIND_WITH_ONNXRUNTIME=ON`
 when the ONNX Runtime C++ SDK is available (see `docs/ARCHITECTURE.md`).
+
+## V1.2 Intelligence & Model Evaluation
+
+The model is evaluated with leakage-safe chronological walk-forward splits
+(train earlier → validation → 60-window purge → unseen future test),
+competed against persistence, moving-average and linear-regression baselines,
+checked for uncertainty calibration and regime classification quality, and
+tracked in an append-only model registry (dataset hash, seed, config, metrics).
+The dashboard Intelligence Center and six new MCP tools
+(`get_model_info`, `get_prediction_report`, `get_evaluation_metrics`,
+`compare_model_versions`, `get_uncertainty_report`, `get_regime_analysis`)
+surface the same measured results. In the reference run the Transformer does
+**not** beat the simple baselines — see [docs/INTELLIGENCE.md](docs/INTELLIGENCE.md)
+for the honest numbers, protocol, and limitations. Reproduce with
+`python3 -m intelligence.evaluation.run_experiment`.
 
 ## Status
 
