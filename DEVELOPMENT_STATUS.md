@@ -185,10 +185,10 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 
 ## In progress
 
-- V1.3 Asset & Event Intelligence (this milestone): synthetic datasets,
-  per-asset profiles, event detector/forecaster/tracker/evaluation, MCP +
-  REST + dashboard integration — implemented and tested locally
-  (33/33 new tests); CI verification pending for this commit.
+- V1.3 Asset & Event Intelligence: synthetic datasets, per-asset profiles,
+  event detector/forecaster/tracker/evaluation, MCP + REST + dashboard
+  integration — implemented, tested locally (33/33 new tests), and
+  CI-verified (run 53167950024, commit `b03bd5f`: 4/4 jobs passed).
 - V1.2 Intelligence & Model Evaluation: CI-verified (run 53139657104,
   commit `721b5d7`: 4/4 jobs passed).
 - Longer model training (beyond 2 epochs) to see whether measured rankings
@@ -246,7 +246,7 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 | Dashboard (`npm run build`) | **passed** (tsc + vite; 161 kB JS / 51.6 kB gzip) |
 | End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
 | Rust `cargo test` + feed/validate smoke | **passed in CI** (run `53130656002`, 17 s job); not run locally (no toolchain obtainable in sandbox); grammar-parse clean locally |
-| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 passed; run 53135651933 (V1.1): 4/4 passed; run 53139657104 (V1.2): 4/4 passed** |
+| GitHub Actions CI (all jobs) | **run 53130656002: 4/4 passed; run 53135651933 (V1.1): 4/4 passed; run 53139657104 (V1.2): 4/4 passed; run 53167950024 (V1.3): 4/4 passed** |
 | V1.1 data tests (`tests/data`: store, aggregation, resampling, gaps, CSV, replay determinism, service, MCP tools+registration, REST) | **27/27 passed** |
 | MCP protocol smoke (SDK client over stdio) | **passed** — 6 tools listed, `call_tool` returns structured content |
 | V1.3 tests (`tests/v13`: synthetic generation, profiles+cache, events lifecycle, leakage invariance, MCP/REST) | **33/33 passed** |
