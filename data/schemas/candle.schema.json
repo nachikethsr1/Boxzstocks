@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockMind Candle v1",
+  "description": "Normalized OHLCV bar. One row per (symbol, timeframe, bar start). Missing bars are ABSENT rows (reported by the quality endpoint), never fabricated or forward-filled.",
+  "type": "object",
+  "required": ["symbol", "ts", "timeframe", "open", "high", "low", "close", "volume", "source", "quality"],
+  "properties": {
+    "symbol": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9.\\-]{0,11}$" },
+    "ts": { "type": "integer", "minimum": 0, "description": "Bar start, epoch seconds, aligned to the timeframe grid" },
+    "timeframe": { "type": "string", "enum": ["1m", "5m", "15m", "1h", "1d"], "description": "Bar width; see data/timeframes.py" },
+    "open": { "type": "number", "exclusiveMinimum": 0 },
+    "high": { "type": "number", "exclusiveMinimum": 0 },
+    "low": { "type": "number", "exclusiveMinimum": 0 },
+    "close": { "type": "number", "exclusiveMinimum": 0 },
+    "volume": { "type": "number", "minimum": 0 },
+    "source": {
+      "type": "string",
+      "enum": ["fictional", "historical", "simulated"],
+      "description": "Provenance. fictional = generated invented feed; historical = user-supplied educational replay file; simulated = produced by the simulation engine/feed aggregation in this system."
+    },
+    "quality": {
+      "type": "string",
+      "enum": ["observed", "resampled", "partial", "simulated"],
+      "description": "observed = native bars present in source; resampled = aggregated from a finer timeframe present in the store; partial = bucket present but incomplete (e.g. edge buckets, or fewer source bars than the finer grid expects); simulated = synthesized value. The ingestion layer never creates simulated bars to fill gaps."
+    }
+  },
+  "additionalProperties": false
+}

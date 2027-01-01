@@ -25,6 +25,29 @@ fictional market feed (Rust generator / Python fallback)
   → TypeScript dashboard (apps/dashboard)
 ```
 
+### V1.1 — Data Intelligence Layer
+
+A normalized candle/tick data platform (`docs/DATA_LAYER.md`):
+
+- **Candle schema v1** with timestamps, OHLCV, multiple timeframes
+  (1m/5m/15m/1h/1d), `source` (fictional/historical/simulated) and
+  `quality` (observed/resampled/partial/simulated) labelling. Missing bars
+  are reported as gaps — **never fabricated**.
+- **SQLite store** (`data/store.py`) fed by tick aggregation, complete-only
+  resampling, and educational historical-CSV ingest; seeded via
+  `scripts/seed_market_data.py`.
+- **Deterministic historical replay** (`data/replay.py`): play/pause/speed/
+  step/seek/reset with identical outputs for identical inputs (hash-verified).
+- **One shared backend**: a stdlib REST API (`python3 -m data.rest_api`,
+  proxied by Vite) powers the upgraded dashboard — candlestick + volume
+  charts, SMA/EMA/RSI overlays, timeframe tabs, zoom/pan, replay controls,
+  and a strict visual separation between observed candles and dashed AI
+  prediction estimates.
+- **Read-only MCP server** (`mcp_server/`, stdio or streamable-http) with
+  structured-JSON tools: `get_market_snapshot`, `get_candles`,
+  `get_historical_range`, `get_indicator_values`, `get_replay_status`,
+  `get_data_quality_report`.
+
 ## Repository layout
 
 | Path | Contents |
@@ -34,7 +57,8 @@ fictional market feed (Rust generator / Python fallback)
 | `core/rust-infrastructure/` | Rust infrastructure: fictional feed generator + tick validation pipeline (zero external crates) |
 | `intelligence/` | Python ML: custom Transformer (`architecture/`), training (`training/`), ONNX/PyTorch inference (`inference/`), evaluation (`evaluation/`), fictional dataset generation (`datasets/`) |
 | `simulation/` | Shared simulation-mode specifications and the live mode configs used by the engine |
-| `data/` | Ingestion/validation/processing notes, JSON schemas, Python fallback feed |
+| `data/` | Normalized candle/tick schemas, SQLite store, ingestion + validation, deterministic replay, REST backend (`docs/DATA_LAYER.md`) |
+| `mcp_server/` | Read-only MCP server for AI agents (6 structured-JSON market-data tools) |
 | `tests/` | End-to-end integration test for the vertical slice |
 | `benchmarks/` | Benchmarks (C++ engine throughput) and measured results |
 | `configs/` | Global + per-mode risk configuration |
@@ -64,6 +88,12 @@ cd apps/dashboard && npm install && npm run dev
 
 # Full vertical slice (feed → validate → infer → simulate → dashboard state)
 python3 scripts/run_pipeline.py
+
+# V1.1 data layer: seed candles, serve the shared backend, talk MCP
+python3 scripts/seed_market_data.py --ticks 36000 --seed 42 --clear
+python3 -m data.rest_api            # :8787 — dashboard backend (Vite proxies /api here)
+python3 -m mcp_server.server        # read-only MCP server over stdio
+python3 -m unittest discover -s tests/data -t .   # data-layer tests
 ```
 
 ## Communication contract

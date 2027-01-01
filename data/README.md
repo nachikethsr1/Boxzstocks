@@ -1,5 +1,15 @@
 # Data layer
 
+**V1.1 normalized platform** — see `docs/DATA_LAYER.md` for the full
+reference: candle schema v1 (`schemas/candle.schema.json`) with
+source/quality provenance and multi-timeframe support, the SQLite store
+(`store.py`), tick aggregation + complete-only resampling + historical CSV
+ingest (`ingestion/candles.py`), deterministic replay (`replay.py`), the
+shared `MarketDataService` (`service.py`) behind both the REST API
+(`rest_api.py`) and the MCP server (`../mcp_server/`). Missing bars are
+reported as gaps and never fabricated. Regenerate the store with
+`python3 scripts/seed_market_data.py`.
+
 | Stage | Implementation |
 | --- | --- |
 | Ingestion (fictional feed) | Rust generator in `core/rust-infrastructure/` (`generate` subcommand); Python fallback `data/ingestion/feed_generator.py` implementing the same wire format and deterministic seeding |

@@ -1,9 +1,7 @@
 # STOCKMIND AI — Development Status
 
-Last updated: 2027-01-01 (initial platform build, branch `arena/fe1acb3d-boxzstocks`).
-CI run `53130656002` on commit `b3bccfd`: **all four jobs passed**
-(C++ make+CMake, Rust cargo test+smoke, Python train/ONNX/eval/integration,
-dashboard build).
+Last updated: 2027-01-01 (V1.1 data intelligence layer, branch `arena/fe1acb3d-boxzstocks`, PR #1).
+V1.0 CI run `53130656002` on commit `b3bccfd`: **all four jobs passed**.
 
 ## Completed features
 
@@ -59,6 +57,43 @@ dashboard build).
   JSON export. Fetches the real engine `state.json`; shows an explicit
   empty state (never fabricated data) when absent. Dark responsive theme.
 
+### V1.1 Data Intelligence Layer (`data/`, `mcp_server/`)
+- Normalized **candle schema v1**: timestamps, symbol, OHLCV, `source`
+  (fictional/historical/simulated) and `quality`
+  (observed/resampled/partial/simulated) on every bar; timeframes
+  1m/5m/15m/1h/1d (epoch-aligned). Missing bars are absent rows reported
+  by the quality layer — never fabricated or forward-filled.
+- **SQLite store** (`data/store.py`): validated candle/tick tables,
+  duplicate-safe inserts with ingest reports, tick→candle aggregation
+  (partial edge buckets flagged), complete-buckets-only resampling ladder,
+  per-symbol quality reports (expected-grid gaps, coverage, breakdowns).
+- **Historical ingest**: educational CSV parser (epoch or ISO timestamps)
+  with reject/out-of-order accounting, labelled `source=historical`.
+- **Deterministic replay** (`data/replay.py`): play/pause/speed/step/seek/
+  reset over candles or ticks; identical control scripts produce identical
+  emission sequences (SHA-256 emission hash). State mirrored to a JSON
+  sidecar so the separate-process MCP server reads the same status.
+- **Shared backend**: `MarketDataService` + stdlib REST API
+  (`data/rest_api.py`: snapshot/candles/range/indicators/quality/replay
+  endpoints + ticker-driven replay advancement). Dashboard (via Vite
+  `/api` proxy) and MCP server read the same database.
+- **Read-only MCP server** (`mcp_server/`): six structured-JSON tools —
+  `get_market_snapshot`, `get_candles`, `get_historical_range`,
+  `get_indicator_values`, `get_replay_status`, `get_data_quality_report`.
+  Works on mcp SDK 1.x (FastMCP) and 2.x (MCPServer); verified live over
+  the stdio protocol with the SDK client (structured content returned).
+  Errors are `{"error": ...}` payloads, never exceptions/screenshots.
+- **Dashboard upgrade**: candlestick + volume charts, SMA/EMA overlays,
+  RSI subplot, timeframe tabs, drag-pan/wheel-zoom/button zoom controls,
+  replay transport controls (load/play/pause/step/speed/reset) with
+  emitted-prefix reveal, gap markers, source/quality/coverage provenance
+  line, and a dashed-amber AI-estimate annotation visually distinct from
+  observed candles. Falls back to the V1.0 snapshot line chart (labelled)
+  when the REST backend is offline.
+- Seeded store: 36,000 fictional ticks → 601 1m bars/symbol (6 symbols),
+  resampled 5m/15m/1h/1d ladder with incomplete buckets dropped+counted.
+  Database is gitignored and regenerable via `scripts/seed_market_data.py`.
+
 ### Platform
 - `scripts/run_pipeline.py` vertical slice: feed → validate → train →
   ONNX export (best-effort, reported) → predict → C++ simulate →
@@ -80,6 +115,9 @@ dashboard build).
   allowlist); it is verified by the CI Rust job instead.
 
 ## Missing features (intentional, documented)
+
+- Tick-mode replay is exposed via the service/API (`timeframe="ticks"`)
+  but the dashboard chart replays candles (the useful educational view).
 
 - In-process ONNX Runtime C++ provider implementation (interface + CMake
   option exist; SDK not vendored). JSON-bundle provider is the shipped path.
@@ -127,10 +165,15 @@ dashboard build).
 | End-to-end pipeline (BALANCED, 6,000 ticks) | completed: 4 fills, equity $101,697.98 on $100,000 virtual cash (fictional; 0 open positions at end) |
 | Rust `cargo test` + feed/validate smoke | **passed in CI** (run `53130656002`, 17 s job); not run locally (no toolchain obtainable in sandbox); grammar-parse clean locally |
 | GitHub Actions CI (all jobs) | **run 53130656002: 4/4 jobs passed** |
+| V1.1 data tests (`tests/data`: store, aggregation, resampling, gaps, CSV, replay determinism, service, MCP tools+registration, REST) | **27/27 passed** |
+| MCP protocol smoke (SDK client over stdio) | **passed** — 6 tools listed, `call_tool` returns structured content |
+| Dashboard build (V1.1 candlestick/replay UI) | **passed**; live-debug against REST API via Vite proxy (health/candles/quality/replay configure+step) verified |
 | ASan/UBSan engine run on pipeline input | clean |
 
 ## Next development milestone
 
+0. ~~V1.1 data intelligence layer (schemas, store, replay, REST, MCP,
+   candlestick dashboard).~~ Done in this change set.
 1. ~~Push → watch CI; fix any Rust compile issues surfaced by the Rust job.~~
    Done: run `53130656002` green across all jobs.
 2. Longer training run (10+ epochs, larger fictional universe) + publish

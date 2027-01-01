@@ -53,6 +53,7 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python3 -m pip install numpy onnx onnxruntime
+          python3 -m pip install -r mcp_server/requirements.txt
       - name: Unit tests
         run: python3 -m unittest discover -s intelligence/tests -t . -v
       - name: Quick training smoke (fictional data, 2 epochs)
@@ -67,6 +68,20 @@ jobs:
           python3 -m intelligence.evaluation.evaluate
           --checkpoint intelligence/artifacts/stockmind_transformer.pt
           --seed 42 --n-bars 1200
+      - name: Data layer tests (store, aggregation, replay determinism, service/MCP/REST)
+        run: python3 -m unittest discover -s tests/data -t . -v
+      - name: Seed market-data smoke (60k fictional ticks -> candles -> ladder)
+        run: |
+          python3 scripts/seed_market_data.py --ticks 6000 --seed 7 --db /tmp/market.db --clear > /tmp/seed.json
+          python3 -c "
+          from data.service import MarketDataService
+          svc = MarketDataService('/tmp/market.db')
+          snap = svc.snapshot('ACME', '1m')
+          assert snap['snapshots'][0]['candle'] is not None
+          q = svc.quality_report('ACME', '1m')['reports'][0]
+          assert q['bar_count'] > 0 and q['by_source'].get('fictional'), q
+          print('seed smoke OK:', q['bar_count'], '1m bars, coverage', q['coverage'])
+          "
       - name: Vertical-slice integration test (builds C++ engine)
         run: python3 -m unittest tests.integration.test_vertical_slice -v
 

@@ -1,0 +1,95 @@
+"""Read-only MCP server for STOCKMIND AI market data.
+
+Tools (all read-only, structured JSON — never screenshots):
+
+  get_market_snapshot(symbol?, timeframe?)
+  get_candles(symbol, timeframe?, limit?)
+  get_historical_range(symbol, timeframe, start_ts, end_ts)
+  get_indicator_values(symbol, timeframe?, indicators?, at_ts?)
+  get_replay_status()
+  get_data_quality_report(symbol?, timeframe?)
+
+Transport: stdio by default (standard MCP client usage), or
+``--transport streamable-http --port 8788``. The server shares the exact
+backend of the dashboard REST API: same SQLite store, same service layer,
+same replay sidecar status file.
+
+Run:
+  python3 -m mcp_server.server [--db data/store/market.db]
+      [--transport stdio|streamable-http] [--host 0.0.0.0] [--port 8788]
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+
+from data.service import MarketDataService
+from mcp_server.tools import MarketDataTools
+
+try:  # mcp >= 2 renamed FastMCP to MCPServer
+    from mcp.server.mcpserver import MCPServer as _ServerBase
+except ImportError:  # mcp 1.x
+    from mcp.server.fastmcp import FastMCP as _ServerBase  # type: ignore[no-redef]
+
+TOOL_NAMES = (
+    "get_market_snapshot",
+    "get_candles",
+    "get_historical_range",
+    "get_indicator_values",
+    "get_replay_status",
+    "get_data_quality_report",
+)
+
+
+def build_server(db_path: str, replay_state_path: str | None = None):
+    """Construct the MCP server with all read-only tools registered."""
+    readonly = os.path.isfile(db_path)
+    service = MarketDataService(db_path, replay_state_path=replay_state_path, readonly=readonly)
+    tools = MarketDataTools(service)
+    server = _ServerBase(
+        "stockmind-market-data",
+        instructions=(
+            "Read-only access to STOCKMIND AI fictional/historical educational "
+            "market data (candles, ticks-derived bars, indicators, replay status, "
+            "data-quality reports). All symbols in the default dataset are "
+            "fictional. Data is never fabricated to fill gaps."
+        ),
+    )
+    try:
+        register = server.tool(structured_output=True)
+    except TypeError:  # mcp 1.x FastMCP tool(): dicts are returned as JSON content
+        register = server.tool()
+    register(tools.get_market_snapshot)
+    register(tools.get_candles)
+    register(tools.get_historical_range)
+    register(tools.get_indicator_values)
+    register(tools.get_replay_status)
+    register(tools.get_data_quality_report)
+    return server, tools
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="STOCKMIND read-only MCP server")
+    parser.add_argument("--db", default=os.environ.get("STOCKMIND_MARKET_DB", "data/store/market.db"))
+    parser.add_argument("--replay-state", default=None)
+    parser.add_argument("--transport", choices=("stdio", "streamable-http"), default="stdio")
+    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument("--port", type=int, default=8788)
+    args = parser.parse_args()
+
+    server, _ = build_server(args.db, replay_state_path=args.replay_state)
+    if args.transport == "stdio":
+        server.run(transport="stdio")
+    else:
+        try:
+            server.run(transport="streamable-http", host=args.host, port=args.port)
+        except TypeError:
+            server.settings.host = args.host  # mcp 1.x FastMCP
+            server.settings.port = args.port
+            server.run(transport="streamable-http")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
