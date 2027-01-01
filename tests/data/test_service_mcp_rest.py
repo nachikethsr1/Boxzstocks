@@ -123,15 +123,20 @@ class TestMcpTools(ServiceFixture):
 @unittest.skipUnless(importlib.util.find_spec("mcp") is not None, "mcp SDK not installed")
 class TestMcpServerRegistration(ServiceFixture):
     def test_server_registers_six_readonly_tools(self):
-        from mcp_server.server import INTELLIGENCE_TOOL_NAMES, TOOL_NAMES, build_server
+        from mcp_server.server import (
+            ASSET_TOOL_NAMES,
+            INTELLIGENCE_TOOL_NAMES,
+            TOOL_NAMES,
+            build_server,
+        )
 
         server, _tools = build_server(self.db)
         try:
             names = [t.name for t in server._tool_manager.list_tools()]
         except AttributeError:
             self.skipTest("tool-manager introspection not available in this SDK version")
-        # V1.1 market tools preserved; V1.2 intelligence tools added.
-        self.assertEqual(sorted(names), sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES))
+        # V1.1 market tools preserved; V1.2 intelligence + V1.3 asset tools added (22 total).
+        self.assertEqual(sorted(names), sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES))
 
 
 class TestRestApi(ServiceFixture):

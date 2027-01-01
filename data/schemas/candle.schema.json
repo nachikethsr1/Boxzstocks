@@ -5,7 +5,7 @@
   "type": "object",
   "required": ["symbol", "ts", "timeframe", "open", "high", "low", "close", "volume", "source", "quality"],
   "properties": {
-    "symbol": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9.\\-]{0,11}$" },
+    "symbol": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9._\\-]{0,11}$" },
     "ts": { "type": "integer", "minimum": 0, "description": "Bar start, epoch seconds, aligned to the timeframe grid" },
     "timeframe": { "type": "string", "enum": ["1m", "5m", "15m", "1h", "1d"], "description": "Bar width; see data/timeframes.py" },
     "open": { "type": "number", "exclusiveMinimum": 0 },

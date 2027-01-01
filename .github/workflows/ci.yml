@@ -70,6 +70,8 @@ jobs:
           --seed 42 --n-bars 1200
       - name: Data layer tests (store, aggregation, replay determinism, service/MCP/REST)
         run: python3 -m unittest discover -s tests/data -t . -v
+      - name: V1.3 tests (synthetic generation, asset profiles, events, leakage, MCP/REST)
+        run: python3 -m unittest discover -s tests/v13 -t . -v
       - name: Seed market-data smoke (60k fictional ticks -> candles -> ladder)
         run: |
           python3 scripts/seed_market_data.py --ticks 6000 --seed 7 --db /tmp/market.db --clear > /tmp/seed.json

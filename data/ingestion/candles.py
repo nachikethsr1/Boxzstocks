@@ -21,7 +21,9 @@ from data.timeframes import (
     timeframe_seconds,
 )
 
-_SYMBOL_RE = re.compile(r"^[A-Z][A-Z0-9.\-]{0,11}$")
+# V1.3: underscore allowed so synthetic asset ids (e.g. SYNTH_NVDA) can be
+# stored as candle symbols without breaking the existing schema shape.
+_SYMBOL_RE = re.compile(r"^[A-Z][A-Z0-9._\-]{0,11}$")
 SOURCES = ("fictional", "historical", "simulated")
 QUALITIES = ("observed", "resampled", "partial", "simulated")
 

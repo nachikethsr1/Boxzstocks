@@ -291,3 +291,36 @@ th.num { text-align: right; }
 .coverage-dot { fill: #4f7cac; }
 .error-line { stroke: #b7791f; stroke-width: 2; }
 .error-dot { fill: #b7791f; }
+
+/* V1.3 Advanced Intelligence Center */
+.v13-center { margin-top: 16px; position: relative; }
+.synthetic-watermark {
+  background: repeating-linear-gradient(45deg, #7c2d12, #7c2d12 14px, #9a3412 14px, #9a3412 28px);
+  color: #fff7ed; font-weight: 800; letter-spacing: 0.08em; text-align: center;
+  padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; font-size: 0.9rem;
+}
+.asset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.asset-card {
+  text-align: left; background: #10161f; border: 1px solid #26303c; border-radius: 8px;
+  color: inherit; padding: 12px; display: flex; flex-direction: column; gap: 3px; cursor: pointer;
+}
+.asset-card:hover { border-color: #4f7cac; }
+.asset-card.selected { border-color: #3aa655; box-shadow: 0 0 0 1px #3aa655 inset; }
+.asset-name { font-weight: 700; font-size: 1rem; }
+.asset-meta { font-size: 0.8rem; color: #9db2c8; }
+.asset-meta.dim { font-family: monospace; font-size: 0.72rem; }
+.intel-list { margin: 4px 0 10px 18px; font-size: 0.86rem; }
+.regime-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; margin: 3px 0; }
+.regime-name { width: 150px; flex: none; }
+.regime-bar { flex: 1; height: 10px; background: #1b2431; border-radius: 5px; overflow: hidden; }
+.regime-fill { display: block; height: 100%; background: #4f7cac; }
+.prob-fill { display: block; height: 100%; }
+.prob-up { background: #3aa655; } .prob-down { background: #c0392b; } .prob-side { background: #b7791f; }
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin: 10px 0 18px; }
+.event-card { background: #10161f; border: 1px solid #26303c; border-radius: 8px; padding: 12px; font-size: 0.85rem; }
+.event-card header { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.event-type { text-transform: capitalize; color: #9db2c8; }
+.status-chip { font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; border: 1px solid #4f7cac; margin-left: auto; }
+.status-resolved { border-color: #3aa655; } .status-invalidated { border-color: #c0392b; }
+.status-expired { border-color: #8ea0b3; } .status-developing { border-color: #b7791f; }
+.event-evidence { margin-top: 8px; }

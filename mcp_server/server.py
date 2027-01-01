@@ -24,8 +24,10 @@ from __future__ import annotations
 import argparse
 import os
 
+from asset_intelligence.service import AssetIntelligenceService
 from data.service import MarketDataService
 from intelligence.registry import ModelRegistry
+from mcp_server.asset_tools import AssetIntelligenceTools
 from mcp_server.intelligence_tools import IntelligenceTools
 from mcp_server.tools import MarketDataTools
 
@@ -52,6 +54,19 @@ INTELLIGENCE_TOOL_NAMES = (
     "get_regime_analysis",
 )
 
+ASSET_TOOL_NAMES = (
+    "list_supported_assets",
+    "get_asset_profile",
+    "get_asset_statistics",
+    "get_asset_patterns",
+    "get_asset_research",
+    "get_active_events",
+    "get_event_details",
+    "get_forecast_history",
+    "get_event_evaluation",
+    "get_synthetic_dataset_info",
+)
+
 
 def build_server(
     db_path: str,
@@ -64,6 +79,8 @@ def build_server(
     service = MarketDataService(db_path, replay_state_path=replay_state_path, readonly=readonly)
     tools = MarketDataTools(service)
     intelligence = IntelligenceTools(ModelRegistry(registry_path) if registry_path else ModelRegistry())
+    asset_service = AssetIntelligenceService(db_path=db_path)
+    asset_tools = AssetIntelligenceTools(asset_service)
     server = _ServerBase(
         "stockmind-market-data",
         instructions=(
@@ -89,6 +106,16 @@ def build_server(
     register(intelligence.compare_model_versions)
     register(intelligence.get_uncertainty_report)
     register(intelligence.get_regime_analysis)
+    register(asset_tools.list_supported_assets)
+    register(asset_tools.get_asset_profile)
+    register(asset_tools.get_asset_statistics)
+    register(asset_tools.get_asset_patterns)
+    register(asset_tools.get_asset_research)
+    register(asset_tools.get_active_events)
+    register(asset_tools.get_event_details)
+    register(asset_tools.get_forecast_history)
+    register(asset_tools.get_event_evaluation)
+    register(asset_tools.get_synthetic_dataset_info)
     return server, tools
 
 

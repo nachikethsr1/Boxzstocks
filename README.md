@@ -58,7 +58,10 @@ A normalized candle/tick data platform (`docs/DATA_LAYER.md`):
 | `intelligence/` | Python ML: custom Transformer (`architecture/`), training (`training/`), ONNX/PyTorch inference (`inference/`), evaluation (`evaluation/`), fictional dataset generation (`datasets/`) |
 | `simulation/` | Shared simulation-mode specifications and the live mode configs used by the engine |
 | `data/` | Normalized candle/tick schemas, SQLite store, ingestion + validation, deterministic replay, REST backend (`docs/DATA_LAYER.md`) |
-| `mcp_server/` | Read-only MCP server for AI agents (6 market-data + 6 intelligence tools, structured JSON) |
+| `mcp_server/` | Read-only MCP server for AI agents (6 market-data + 6 intelligence + 10 asset/event tools, structured JSON) |
+| `data_generation/` | Deterministic synthetic dataset generation for the 5 demo assets (V1.3) |
+| `asset_intelligence/` | Per-asset historical profiles: statistics, patterns, research, limitations (V1.3) |
+| `event_intelligence/` | Causal event detector, empirical probabilities, immutable event memory, lifecycle tracker (V1.3) |
 | `tests/` | End-to-end integration test for the vertical slice |
 | `benchmarks/` | Benchmarks (C++ engine throughput) and measured results |
 | `configs/` | Global + per-mode risk configuration |
@@ -119,6 +122,25 @@ surface the same measured results. In the reference run the Transformer does
 **not** beat the simple baselines — see [docs/INTELLIGENCE.md](docs/INTELLIGENCE.md)
 for the honest numbers, protocol, and limitations. Reproduce with
 `python3 -m intelligence.evaluation.run_experiment`.
+
+## V1.3 Asset + Event Intelligence (synthetic demo assets)
+
+STOCKMIND now generates five deterministic synthetic demo datasets
+(NVIDIA / AMD / Apple / Microsoft / BSE Sensex — educational labels only,
+prices are fictional) at `data/synthetic/<ASSET>/`, loads them into the
+canonical SQLite store, and builds a permanent per-asset intelligence
+profile (statistics, holdout-tested patterns, baseline experiments,
+limitations) that is cached and invalidated by dataset hash. A separate
+causal event-intelligence system watches observations, issues timestamped
+multi-horizon forecasts (1h/4h/24h/1w in trading bars) with volatility-scaled
+outcome definitions fixed at forecast time, resolves them later, and reports
+measured calibration (reference run: accuracy 0.43–0.50, Brier ≈ climatology
+— no skill claimed). Ten new MCP tools and `/api/v13/*` REST routes expose
+the same backend; the dashboard shows an Asset Explorer, profile panels,
+Event Radar and Forecast History under a visible
+`SYNTHETIC EDUCATIONAL DATA — NOT REAL MARKET PRICES` watermark. Bootstrap
+with `python3 scripts/generate_v13_data.py`. Details:
+[docs/V1.3_ARCHITECTURE.md](docs/V1.3_ARCHITECTURE.md).
 
 ## Status
 

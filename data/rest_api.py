@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService):
+def make_handler(service: MarketDataService, asset_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService):
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v13/"):
+                    if asset_service is None:
+                        raise ValueError("V1.3 asset intelligence service not configured")
+                    self._send_json(_v13_payload(asset_service, path, query))
                 elif path == "/api/replay/status":
                     self._send_json(service.replay_status())
                 elif path == "/api/replay/candles":
@@ -164,8 +168,55 @@ def make_handler(service: MarketDataService):
     return Handler
 
 
-def make_server(service: MarketDataService, host: str, port: int) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service))
+def _v13_payload(asset_service, path: str, query: dict) -> dict:
+    """Route /api/v13/... calls to the shared AssetIntelligenceService."""
+    parts = [p for p in path.split("/") if p]  # ['api', 'v13', ...]
+    rest = parts[2:]
+
+    def q(name, default=None):
+        values = query.get(name)
+        return values[0] if values else default
+
+    if rest == ["assets"]:
+        return asset_service.list_assets()
+    if len(rest) >= 2 and rest[0] == "assets":
+        asset_id = rest[1]
+        if len(rest) == 2:
+            return asset_service.get_profile(asset_id)
+        sub = rest[2]
+        if sub == "statistics":
+            return asset_service.get_statistics(asset_id)
+        if sub == "patterns":
+            return asset_service.get_patterns(asset_id)
+        if sub == "research":
+            return asset_service.get_research(asset_id)
+        if sub == "limitations":
+            return asset_service.get_limitations(asset_id)
+        if sub == "dataset":
+            return asset_service.get_dataset_info(asset_id)
+        raise ValueError(f"unknown asset sub-resource {sub!r}")
+    if rest == ["events"]:
+        status = q("status")
+        if status in ("monitoring", "developing"):
+            return asset_service.get_active_events(asset_id=q("asset_id"), limit=_int_param(query, "limit") or 100)
+        return asset_service.get_forecast_history(
+            asset_id=q("asset_id"), horizon=q("horizon"), status=status,
+            limit=_int_param(query, "limit") or 100,
+        )
+    if rest == ["events", "history"]:
+        return asset_service.get_forecast_history(
+            asset_id=q("asset_id"), horizon=q("horizon"), status=q("status"),
+            limit=_int_param(query, "limit") or 100,
+        )
+    if len(rest) == 2 and rest[0] == "events":
+        return asset_service.get_event_details(rest[1])
+    if rest == ["evaluation"]:
+        return asset_service.get_event_evaluation(asset_id=q("asset_id"), horizon=q("horizon"))
+    raise ValueError(f"unknown V1.3 route {'/'.join(rest)!r}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -185,7 +236,10 @@ def main() -> int:
     args = parser.parse_args()
 
     service = MarketDataService(args.db)
-    server = make_server(service, args.host, args.port)
+    from asset_intelligence.service import AssetIntelligenceService
+
+    asset_service = AssetIntelligenceService(db_path=args.db)
+    server = make_server(service, args.host, args.port, asset_service=asset_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()

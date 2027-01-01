@@ -15,6 +15,7 @@ import CandlestickChart from "./components/CandlestickChart";
 import ReplayControls from "./components/ReplayControls";
 import AiPanel from "./components/AiPanel";
 import IntelligenceCenter from "./components/IntelligenceCenter";
+import V13Center from "./components/v13/V13Center";
 import PortfolioPanel from "./components/PortfolioPanel";
 import ModePanel from "./components/ModePanel";
 import TradesTable from "./components/TradesTable";
@@ -345,6 +346,7 @@ export default function App() {
 
               <TradesTable trades={state.trades} />
               <IntelligenceCenter />
+              <V13Center />
             </section>
           </main>
         </>

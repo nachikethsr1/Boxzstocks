@@ -1,0 +1,271 @@
+{
+  "asset_id": "SYNTH_SENSEX",
+  "statistics_version": 1,
+  "timeframes": {
+    "5m": {
+      "sample_count": 19656,
+      "mean_return": 7.437419676744773e-06,
+      "median_return": 4.4110323749180225e-07,
+      "return_std": 0.002612808917972128,
+      "historical_volatility_annualized_note": "per-bar std; annualization intentionally omitted (synthetic sessions are not exchange calendars)",
+      "average_volume": 55949416.772608355,
+      "median_volume": 49958671.485,
+      "volume_std": 28287143.203598786,
+      "volume_cv": 0.5055842372506655,
+      "average_candle_range": 217.71942068041372,
+      "average_range_pct": 0.0038277613508759458,
+      "max_drawdown": -0.5407030847923078,
+      "current_drawdown": -0.17052910617196515,
+      "return_skewness": -0.22808771651719964,
+      "return_kurtosis_excess": 7.648748846003205,
+      "rolling_volatility_mean": 0.002091510549830298,
+      "rolling_volatility_max": 0.009191709075768365,
+      "rolling_volatility_latest": 0.0010420628034414467,
+      "trend_statistics": {
+        "fraction_positive_returns": 0.5001780717374714,
+        "longest_up_run_bars": 16,
+        "longest_down_run_bars": 16,
+        "mean_20bar_log_return": 0.00013884615561202132,
+        "std_20bar_log_return": 0.01309466624171309
+      },
+      "momentum_statistics": {
+        "mean_1bar_return": 7.437419676744773e-06,
+        "autocorrelation_1lag": 0.01292290390204785
+      },
+      "return_distribution": {
+        "p01": -0.007871387624569515,
+        "p05": -0.0039512525619613825,
+        "p25": -0.0011248673659940422,
+        "p50": 4.4110323749180225e-07,
+        "p75": 0.0011422054917602509,
+        "p95": 0.004004766503045684,
+        "p99": 0.007760319317822835,
+        "min": -0.035811793276991466,
+        "max": 0.020580601273460175
+      },
+      "start_ts": 1704117600,
+      "end_ts": 1734467100,
+      "first_close": 61497.1263116514,
+      "last_close": 71177.2276460418,
+      "total_log_return": 0.14618248374641868,
+      "regime_distribution": {
+        "TRENDING_UP": {
+          "count": 195,
+          "fraction": 0.04969418960244648
+        },
+        "TRENDING_DOWN": {
+          "count": 172,
+          "fraction": 0.04383282364933741
+        },
+        "MEAN_REVERTING": {
+          "count": 1513,
+          "fraction": 0.38557594291539243
+        },
+        "HIGH_VOLATILITY": {
+          "count": 211,
+          "fraction": 0.053771661569826705
+        },
+        "LOW_VOLATILITY": {
+          "count": 1833,
+          "fraction": 0.46712538226299694
+        }
+      }
+    },
+    "15m": {
+      "sample_count": 6552,
+      "mean_return": 2.2788965667106682e-05,
+      "median_return": 3.077559547648434e-05,
+      "return_std": 0.004634923928016867,
+      "historical_volatility_annualized_note": "per-bar std; annualization intentionally omitted (synthetic sessions are not exchange calendars)",
+      "average_volume": 167848250.3178251,
+      "median_volume": 158816132.16000003,
+      "volume_std": 54037887.067754656,
+      "volume_cv": 0.32194489347033695,
+      "average_candle_range": 377.70943068737756,
+      "average_range_pct": 0.006644367026987289,
+      "max_drawdown": -0.5393778869102646,
+      "current_drawdown": -0.17052910617196515,
+      "return_skewness": -0.47543699087169833,
+      "return_kurtosis_excess": 9.084742086807976,
+      "rolling_volatility_mean": 0.0037478875320791994,
+      "rolling_volatility_max": 0.013380555878815965,
+      "rolling_volatility_latest": 0.0029892680484685115,
+      "trend_statistics": {
+        "fraction_positive_returns": 0.5034345901389101,
+        "longest_up_run_bars": 18,
+        "longest_down_run_bars": 21,
+        "mean_20bar_log_return": 0.0005582192394633443,
+        "std_20bar_log_return": 0.026309196465215928
+      },
+      "momentum_statistics": {
+        "mean_1bar_return": 2.2788965667106682e-05,
+        "autocorrelation_1lag": 0.04575245458179519
+      },
+      "return_distribution": {
+        "p01": -0.013988852178719036,
+        "p05": -0.006899049770485277,
+        "p25": -0.0019802212499744343,
+        "p50": 3.077559547648434e-05,
+        "p75": 0.002042077142789367,
+        "p95": 0.007161102309082956,
+        "p99": 0.013338548456587773,
+        "min": -0.05607947524210033,
+        "max": 0.03596654483112616
+      },
+      "start_ts": 1704117600,
+      "end_ts": 1734466500,
+      "first_close": 61306.2880964297,
+      "last_close": 71177.2276460418,
+      "total_log_return": 0.1492905140852158
+    },
+    "1h": {
+      "sample_count": 1512,
+      "mean_return": 8.8062588946105e-05,
+      "median_return": 0.00015113382522002894,
+      "return_std": 0.010285862759894095,
+      "historical_volatility_annualized_note": "per-bar std; annualization intentionally omitted (synthetic sessions are not exchange calendars)",
+      "average_volume": 657017476.8922751,
+      "median_volume": 638791575.09,
+      "volume_std": 131746579.61982423,
+      "volume_cv": 0.200522184345829,
+      "average_candle_range": 759.751300415357,
+      "average_range_pct": 0.013391307471743533,
+      "max_drawdown": -0.5374002541402876,
+      "current_drawdown": -0.17255765075327767,
+      "return_skewness": -0.5200116944985969,
+      "return_kurtosis_excess": 4.201043256376285,
+      "rolling_volatility_mean": 0.008762947337063001,
+      "rolling_volatility_max": 0.02096899717797266,
+      "rolling_volatility_latest": 0.005156671457567827,
+      "trend_statistics": {
+        "fraction_positive_returns": 0.5082726671078756,
+        "longest_up_run_bars": 26,
+        "longest_down_run_bars": 16,
+        "mean_20bar_log_return": 0.00273556982442865,
+        "std_20bar_log_return": 0.06869792789648643
+      },
+      "momentum_statistics": {
+        "mean_1bar_return": 8.8062588946105e-05,
+        "autocorrelation_1lag": 0.12626264325597458
+      },
+      "return_distribution": {
+        "p01": -0.030503118469822434,
+        "p05": -0.016545515181597636,
+        "p25": -0.004613456929901005,
+        "p50": 0.00015113382522002894,
+        "p75": 0.005391516504010596,
+        "p95": 0.016158270068834746,
+        "p99": 0.02616770363567817,
+        "min": -0.06747530194260065,
+        "max": 0.042263061331761165
+      },
+      "start_ts": 1704117600,
+      "end_ts": 1734462000,
+      "first_close": 62156.8963609712,
+      "last_close": 71003.1574278719,
+      "total_log_return": 0.13306257189756504
+    },
+    "1d": {
+      "sample_count": 252,
+      "mean_return": 0.0008764371707509118,
+      "median_return": 0.0009728545193858906,
+      "return_std": 0.030842691829044453,
+      "historical_volatility_annualized_note": "per-bar std; annualization intentionally omitted (synthetic sessions are not exchange calendars)",
+      "average_volume": 4364054508.263453,
+      "median_volume": 4313436589.379999,
+      "volume_std": 333572188.30404645,
+      "volume_cv": 0.07643630199219985,
+      "average_candle_range": 2256.754759735144,
+      "average_range_pct": 0.03969741864519459,
+      "max_drawdown": -0.5248833779089584,
+      "current_drawdown": -0.15914562440484725,
+      "return_skewness": -0.09120600701363288,
+      "return_kurtosis_excess": -0.07275168278636679,
+      "rolling_volatility_mean": 0.02943421195214941,
+      "rolling_volatility_max": 0.04314003137123277,
+      "rolling_volatility_latest": 0.02424548581559881,
+      "trend_statistics": {
+        "fraction_positive_returns": 0.5219123505976095,
+        "longest_up_run_bars": 10,
+        "longest_down_run_bars": 9,
+        "mean_20bar_log_return": 0.007348572190298237,
+        "std_20bar_log_return": 0.1661071447598465
+      },
+      "momentum_statistics": {
+        "mean_1bar_return": 0.0008764371707509118,
+        "autocorrelation_1lag": 0.2968261427574735
+      },
+      "return_distribution": {
+        "p01": -0.07038516470089018,
+        "p05": -0.05227923170755133,
+        "p25": -0.01714369461359233,
+        "p50": 0.0009728545193858906,
+        "p75": 0.022792066078442197,
+        "p95": 0.047413244026129675,
+        "p99": 0.06981614584681228,
+        "min": -0.07856588231961403,
+        "max": 0.08663769829617785
+      },
+      "start_ts": 1704117600,
+      "end_ts": 1734444000,
+      "first_close": 57121.8783042745,
+      "last_close": 71177.2276460418,
+      "total_log_return": 0.21998572985847864
+    },
+    "1w": {
+      "sample_count": 50,
+      "mean_return": 0.0027912293052661055,
+      "median_return": -0.0018073281030392963,
+      "return_std": 0.08494067035528538,
+      "historical_volatility_annualized_note": "per-bar std; annualization intentionally omitted (synthetic sessions are not exchange calendars)",
+      "average_volume": 21816439509.527397,
+      "median_volume": 21808712137.155003,
+      "volume_std": 932181509.1284703,
+      "volume_cv": 0.04272839794602506,
+      "average_candle_range": 6380.422457989163,
+      "average_range_pct": 0.11186707478999136,
+      "max_drawdown": -0.4947550803540698,
+      "current_drawdown": -0.107566169945852,
+      "return_skewness": 0.00630441988187711,
+      "return_kurtosis_excess": -0.9300057511115609,
+      "rolling_volatility_mean": 0.0805513535145666,
+      "rolling_volatility_max": 0.09334491698236035,
+      "rolling_volatility_latest": 0.07832281080837601,
+      "trend_statistics": {
+        "fraction_positive_returns": 0.4897959183673469,
+        "longest_up_run_bars": 4,
+        "longest_down_run_bars": 5,
+        "mean_20bar_log_return": -0.10751300132210627,
+        "std_20bar_log_return": 0.31131082065227184
+      },
+      "momentum_statistics": {
+        "mean_1bar_return": 0.0027912293052661055,
+        "autocorrelation_1lag": 0.11969337486817667
+      },
+      "return_distribution": {
+        "p01": -0.15735421874454075,
+        "p05": -0.12794724799523643,
+        "p25": -0.05892111686102908,
+        "p50": -0.0018073281030392963,
+        "p75": 0.05428096955317763,
+        "p95": 0.13551993675419424,
+        "p99": 0.14948175390812343,
+        "min": -0.16076613247360783,
+        "max": 0.1505514101114418
+      },
+      "start_ts": 1704117600,
+      "end_ts": 1733752800,
+      "first_close": 62332.3478159786,
+      "last_close": 71468.0683598724,
+      "total_log_return": 0.1367702359580385
+    }
+  },
+  "calculation_metadata": {
+    "dataset_hash": "88ded1c29980284115ee5c91702002b36f9952d98a7ae9545616f7dfb9540933",
+    "calculated_at": "2027-01-01T16:42:19.177383+00:00",
+    "sample_count": 19656,
+    "feature_schema_version": "1.0",
+    "analysis_version": "1.3",
+    "notice": "All statistics, patterns and experiments in this profile were calculated from SYNTHETIC educational data. They describe the simulation generator, not any real company or index."
+  }
+}
