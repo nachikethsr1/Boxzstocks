@@ -121,6 +121,29 @@ CREATE TABLE IF NOT EXISTS adjustment_audit (
     method TEXT NOT NULL,
     detail TEXT NOT NULL DEFAULT ''
 );
+CREATE TABLE IF NOT EXISTS conflict_resolutions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    instrument_id TEXT NOT NULL,
+    engine_symbol TEXT NOT NULL DEFAULT '',
+    timeframe TEXT NOT NULL,
+    ts INTEGER NOT NULL,
+    winner_provider TEXT NOT NULL,
+    loser_providers TEXT NOT NULL DEFAULT '',
+    policy TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '',
+    ingestion_run_id TEXT NOT NULL DEFAULT '',
+    decided_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS validation_runs (
+    run_id TEXT PRIMARY KEY,
+    started_at INTEGER NOT NULL,
+    finished_at INTEGER,
+    status TEXT NOT NULL,
+    summary_json TEXT NOT NULL DEFAULT '{}',
+    results_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_provenance_inst_tf ON record_provenance(instrument_id, timeframe);
+CREATE INDEX IF NOT EXISTS idx_provenance_inst_tf_ts ON record_provenance(instrument_id, timeframe, ts);
 """
 
 
@@ -203,6 +226,93 @@ class ProvenanceStore:
                 (instrument_id, timeframe, int(limit)),
             ).fetchall()
         return [dict(r) for r in rows]
+
+    # -- V1.9 D5/D6 helpers ----------------------------------------------------
+
+    def adjustment_statuses(self, instrument_id: str, timeframe: str) -> set[str]:
+        """Distinct *known* adjustment bases already stored for one
+        instrument/timeframe ('unknown' excluded — it asserts nothing)."""
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT DISTINCT adjustment_status FROM record_provenance "
+                "WHERE instrument_id=? AND timeframe=? AND adjustment_status != 'unknown' "
+                "AND adjustment_status != ''",
+                (instrument_id, timeframe),
+            ).fetchall()
+        return {r[0] for r in rows}
+
+    def provenance_at(self, instrument_id: str, timeframe: str, ts: int) -> list[dict]:
+        """All providers' provenance rows for one bar (any provider). Used to
+        identify the stored bar's author(s) during conflict resolution."""
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM record_provenance WHERE instrument_id=? AND timeframe=? AND ts=?",
+                (instrument_id, timeframe, int(ts)),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # -- conflict resolutions (V1.9 D6) -----------------------------------------
+
+    def add_conflict_resolution(self, instrument_id: str, engine_symbol: str,
+                                timeframe: str, ts: int, winner_provider: str,
+                                loser_providers: str, policy: str, detail: str = "",
+                                ingestion_run_id: str = "", now_ts: int | None = None) -> int:
+        with self._lock, self._connect() as conn:
+            cur = conn.execute(
+                "INSERT INTO conflict_resolutions (instrument_id, engine_symbol, timeframe, "
+                "ts, winner_provider, loser_providers, policy, detail, ingestion_run_id, "
+                "decided_at) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (instrument_id, engine_symbol, timeframe, int(ts), winner_provider,
+                 loser_providers, policy, detail, ingestion_run_id, _now(now_ts)),
+            )
+            conn.commit()
+            return int(cur.lastrowid)
+
+    def conflict_resolutions(self, limit: int = 50) -> list[dict]:
+        with self._lock, self._connect() as conn:
+            rows = conn.execute(
+                "SELECT * FROM conflict_resolutions ORDER BY id DESC LIMIT ?", (int(limit),)
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    # -- validation runs (V1.9 Stage 9 persistence) ------------------------------
+
+    def start_validation_run(self, now_ts: int | None = None) -> str:
+        run_id = "VAL_" + uuid.uuid4().hex[:16].upper()
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "INSERT INTO validation_runs (run_id, started_at, status) VALUES (?,?,?)",
+                (run_id, _now(now_ts), "running"),
+            )
+            conn.commit()
+        return run_id
+
+    def finish_validation_run(self, run_id: str, status: str, summary: dict,
+                              results: dict, now_ts: int | None = None) -> None:
+        with self._lock, self._connect() as conn:
+            conn.execute(
+                "UPDATE validation_runs SET finished_at=?, status=?, summary_json=?, "
+                "results_json=? WHERE run_id=?",
+                (_now(now_ts), status, json.dumps(summary, sort_keys=True, default=str),
+                 json.dumps(results, sort_keys=True, default=str), run_id),
+            )
+            conn.commit()
+
+    def latest_validation_run(self) -> dict | None:
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT * FROM validation_runs WHERE status != 'running' "
+                "ORDER BY started_at DESC LIMIT 1"
+            ).fetchone()
+        if row is None:
+            return None
+        out = dict(row)
+        for key in ("summary_json", "results_json"):
+            try:
+                out[key[:-5]] = json.loads(out.pop(key) or "{}")
+            except (TypeError, json.JSONDecodeError):
+                out[key[:-5]] = {}
+        return out
 
     # -- quarantine ------------------------------------------------------------
 
@@ -469,12 +579,16 @@ class ProvenanceStore:
             by_provider = conn.execute(
                 "SELECT provider_id, COUNT(*) AS n FROM record_provenance GROUP BY provider_id"
             ).fetchall()
+            resolutions = conn.execute(
+                "SELECT COUNT(*) FROM conflict_resolutions"
+            ).fetchone()[0]
         return {
             "provenance_records": int(prov),
             "runs_by_status": {r["status"]: int(r["n"]) for r in runs},
             "adjusted_candles": int(adjusted),
             "licensing_approvals": int(approvals),
             "records_by_provider": {r["provider_id"]: int(r["n"]) for r in by_provider},
+            "conflict_resolutions": int(resolutions),
             "quarantine": self.quarantine_summary(),
         }
 

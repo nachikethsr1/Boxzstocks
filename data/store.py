@@ -105,6 +105,29 @@ class CandleStore:
             conn.commit()
         return {"accepted": accepted, "duplicates_ignored": duplicates, "rejected": rejected}
 
+    def replace_candle(self, candle: dict) -> bool:
+        """Insert or replace ONE candle (V1.9 provider-priority resolution).
+
+        ``add_candles`` is deliberately first-wins; this exists solely so an
+        explicit, logged conflict-resolution policy can supersede a stored
+        bar. Callers must preserve the displaced record (provenance +
+        resolution log) — the pipeline does. Returns False if invalid."""
+        if validate_candle(candle) is not None:
+            return False
+        with self._lock, self._connect() as conn:
+            conn.execute(_SCHEMA)
+            conn.execute(
+                f"INSERT OR REPLACE INTO candles ({_COLUMNS}) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (
+                    candle["symbol"], candle["timeframe"], int(candle["ts"]),
+                    float(candle["open"]), float(candle["high"]), float(candle["low"]),
+                    float(candle["close"]), float(candle["volume"]),
+                    candle["source"], candle["quality"],
+                ),
+            )
+            conn.commit()
+        return True
+
     def resample_to(self, symbol: str, coarser_tf: str) -> dict:
         """Build ``coarser_tf`` bars for one symbol from the next finer timeframe."""
         finer_tf = NEXT_FINER.get(coarser_tf)

@@ -3,10 +3,19 @@
 Protocol (expanding window): the final ``n_folds * test_frac`` of windows
 are carved into consecutive test folds. For each fold, training uses all
 windows before the fold's validation segment, validation is the segment
-immediately before the test fold, and a **purge gap** of ``max(horizons)``
-window positions separates train→val and val→test. Because window ``i``'s
-targets reach ``max_horizons`` bars into the future, the purge guarantees
-no training/validation target overlaps a later split's inputs.
+immediately before the test fold, and a **purge gap** separates train→val
+and val→test.
+
+V1.9 D7 — correct disjointness bound: window ``i``'s INPUT spans bars
+``[i, i + seq_len - 1]`` (window-index space = bar space for consecutive
+windows) and its LABELS reach ``max_horizons`` bars past its end. The
+previous claim that a purge of ``max(horizons)`` "guarantees no target
+overlaps a later split's inputs" is FALSE: with seq_len=64 and horizon=60
+the last train window's label period extends 63 bars into the first
+validation window's input period. Disjointness requires
+``purge >= seq_len + max_horizons - 1`` window positions, which is now the
+computed default (``purge=None``). Passing an explicit smaller purge is
+possible for experimentation but voids the disjointness guarantee.
 
 All indices are positions in a symbol's window-end array (see
 ``datasets.sequence_dataset``), so the invariants are directly testable:
@@ -53,10 +62,19 @@ def make_walk_forward_folds(
     n_folds: int = 3,
     val_frac: float = 0.12,
     test_frac: float = 0.15,
-    purge: int = 60,
+    purge: int | None = None,
     min_train_windows: int = 100,
+    seq_len: int = 64,
+    max_horizon: int = 60,
 ) -> list[FoldSpec]:
-    """Build expanding-window fold specs over ``n_windows`` window positions."""
+    """Build expanding-window fold specs over ``n_windows`` window positions.
+
+    ``purge=None`` (default) computes the V1.9 D7 disjointness bound
+    ``seq_len + max_horizon - 1``. Defaults match ``ModelConfig``
+    (seq_len=64, horizons up to 60); pass the experiment's actual values.
+    """
+    if purge is None:
+        purge = seq_len + max_horizon - 1
     if n_folds < 1:
         raise ValueError("n_folds must be >= 1")
     if purge < 0:

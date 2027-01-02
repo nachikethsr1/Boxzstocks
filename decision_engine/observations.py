@@ -128,7 +128,13 @@ class ObservationProcessor:
         out["previous_price"] = float(prev["price"]) if prev else None
         out["price_change"] = (float(obs["price"]) - float(prev["price"])) if prev else None
         out["evaluate"] = classification in self.config["evaluate_on"]
-        self._last[inst] = obs
+        # V1.9 D10: per-instrument state advances MONOTONICALLY in event time.
+        # A stale/out-of-order/duplicate delivery is classified (above) but
+        # must not regress _last — otherwise the NEXT in-order observation
+        # computes its gap against the late bar and freshness() reports the
+        # late bar as the most recent information.
+        if prev is None or int(obs["event_ts"]) > int(prev["event_ts"]):
+            self._last[inst] = obs
         return out
 
     def ingest(self, observations: list[dict]) -> list[dict]:

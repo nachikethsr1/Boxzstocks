@@ -36,15 +36,37 @@ EXCHANGE_DEFAULT_SESSIONS: dict[str, tuple[str, str, str]] = {
     "XNYS": ("09:30", "16:00", "America/New_York"),
 }
 
-_TRADING_HINTS = {"TRADING_DAY", "TRADING", "OPEN", "REGULAR"}
-_CLOSED_HINTS = {"HOLIDAY", "WEEKEND", "CLOSED", "EARLY_CLOSE"}
+_TRADING_HINTS = {"TRADING_DAY", "TRADING", "OPEN", "REGULAR", "SCHEDULED_OPEN"}
+_CLOSED_HINTS = {"HOLIDAY", "WEEKEND", "CLOSED"}
+# V1.9 (D1): an early-close day IS a trading day with shorter hours; it must
+# never be classified as a closure (Dataset C: XNYS 2027-11-26 09:30-13:00).
+_EARLY_CLOSE_HINT = "EARLY_CLOSE"
+
+
+def _normalize_session_status(status_raw: str) -> str:
+    """Map a raw calendar ``session_status`` to TRADING | EARLY_CLOSE |
+    HOLIDAY | WEEKEND | CLOSED | UNKNOWN.
+
+    V1.9 D1: Dataset C writes trading days as ``SCHEDULED_OPEN``; the V1.8
+    exact-match hint set missed it, so all 1,002 real sessions loaded as
+    UNKNOWN. Matching is now explicit-table plus documented suffix rules;
+    anything unrecognised (e.g. HOLIDAY_SPECIAL_SESSION_TBA) stays UNKNOWN
+    — never assumed open."""
+    text = (status_raw or "").strip().upper()
+    if _EARLY_CLOSE_HINT in text:
+        return "EARLY_CLOSE"
+    if text in _TRADING_HINTS or text.endswith("_OPEN"):
+        return "TRADING"
+    if text in _CLOSED_HINTS:
+        return text
+    return "UNKNOWN"
 
 
 @dataclass(frozen=True)
 class SessionInfo:
     exchange_code: str
     session_date: date | None
-    status: str  # TRADING | HOLIDAY | WEEKEND | UNKNOWN
+    status: str  # TRADING | EARLY_CLOSE | HOLIDAY | WEEKEND | CLOSED | UNKNOWN
     open_local: str | None = None  # "HH:MM"
     close_local: str | None = None
     timezone: str = "UTC"
@@ -93,12 +115,7 @@ class CalendarStore:
         if path.is_file():
             with open(path, newline="", encoding="utf-8") as fh:
                 for row in csv.DictReader(fh):
-                    status_raw = (row.get("session_status") or "").strip().upper()
-                    status = (
-                        "TRADING" if status_raw in _TRADING_HINTS
-                        else status_raw if status_raw in _CLOSED_HINTS
-                        else "UNKNOWN"
-                    )
+                    status = _normalize_session_status(row.get("session_status") or "")
                     exchange = (row.get("exchange_code") or "").strip().upper()
                     day = date.fromisoformat(row["session_date"].strip())
                     tz = (row.get("timezone") or "").strip() or cls._default_tz(exchange)
@@ -108,8 +125,9 @@ class CalendarStore:
                         exchange_code=exchange,
                         session_date=day,
                         status=status,
-                        open_local=open_local if status == "TRADING" else None,
-                        close_local=close_local if status == "TRADING" else None,
+                        # V1.9 D1: EARLY_CLOSE keeps its (shorter) session hours.
+                        open_local=open_local if status in ("TRADING", "EARLY_CLOSE") else None,
+                        close_local=close_local if status in ("TRADING", "EARLY_CLOSE") else None,
                         timezone=tz,
                         source="dataset_c_calendar",
                     )
@@ -159,9 +177,10 @@ class CalendarStore:
         )
 
     def is_trading_day(self, exchange_code: str, day: date) -> bool | None:
-        """True/False when the calendar knows; None when UNKNOWN."""
+        """True/False when the calendar knows; None when UNKNOWN.
+        V1.9 D1: EARLY_CLOSE is a trading day (shorter session)."""
         status = self.session_for(exchange_code, day).status
-        if status == "TRADING":
+        if status in ("TRADING", "EARLY_CLOSE"):
             return True
         if status in _CLOSED_HINTS:
             return False
@@ -220,7 +239,15 @@ class TimestampEngine:
                 ))
             return issues
         tz_name = self.calendar.timezone_of(exchange_code)
-        local_dt = datetime.fromtimestamp(ts, tz=ZoneInfo(tz_name))
+        # V1.9 D2: daily bars anchor at 00:00 UTC; in western-hemisphere
+        # zones that instant is still the *previous* local evening, which
+        # mis-dated the session (Mon 00:00 UTC -> Sunday local ->
+        # NON_TRADING_DAY) and disagreed with expected_bar_starts (which
+        # emits 00:00 UTC of the session date). For 1d bars the session date
+        # is therefore taken at midday UTC (12:00 UTC is the same local date
+        # as the trading day in both hemispheres for our exchanges).
+        probe_ts = ts + 43200 if timeframe == "1d" else ts
+        local_dt = datetime.fromtimestamp(probe_ts, tz=ZoneInfo(tz_name))
         session = self.calendar.session_for(exchange_code, local_dt.date())
         severity = "error" if self.session_mode == "strict" else "warning"
         if session.status == "UNKNOWN":
@@ -301,7 +328,7 @@ class TimestampEngine:
                 if not session.open_local:
                     open_local, close_local = CalendarStore._default_hours(exchange_code)
                     session = SessionInfo(session.exchange_code, day, "TRADING", open_local, close_local, session.timezone, "weekday_fallback")
-            if status == "TRADING":
+            if status in ("TRADING", "EARLY_CLOSE"):
                 saw_calendar = saw_calendar or session.source == "dataset_c_calendar"
                 if timeframe == "1d":
                     starts.append(int(datetime(day.year, day.month, day.day, tzinfo=timezone.utc).timestamp()))

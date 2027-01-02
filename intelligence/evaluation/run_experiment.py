@@ -69,8 +69,12 @@ def run_experiment(
     dataset_id = f"fictional-synthetic-v1-seed{seed}-bars{n_bars}"
     max_horizon = max(config.horizons)
     n_windows = n_bars - 1 - max_horizon - (config.seq_len - 1)
-    purge = max_horizon
-    specs = make_walk_forward_folds(n_windows, n_folds=n_folds, purge=purge)
+    # V1.9 D7: label/input disjointness bound (see walk_forward docstring).
+    purge = config.seq_len + max_horizon - 1
+    specs = make_walk_forward_folds(
+        n_windows, n_folds=n_folds, purge=purge,
+        seq_len=config.seq_len, max_horizon=max_horizon,
+    )
     for spec in specs:
         assert_fold_integrity(spec)
 
@@ -194,7 +198,7 @@ def register_experiment_model(registry: ModelRegistry, report: dict, meta: dict,
             "n_folds": meta["folds"],
             "n_bars_per_symbol": meta["n_bars_per_symbol"],
             "model_config": report["model"]["config"],
-            "protocol": "walk-forward expanding window with purge=max_horizon",
+            "protocol": "walk-forward expanding window with purge=seq_len+max_horizon-1 (V1.9 D7 label/input disjointness)",
         },
         "seed": meta["seed"],
         "training_duration_s": meta["final_fold_duration_s"],

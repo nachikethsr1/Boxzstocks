@@ -117,12 +117,73 @@ def _wilder_rsi(closes: np.ndarray, period: int = 14) -> np.ndarray:
     return out
 
 
-def compute_features(candles: list[dict], timeframe: str = "5m") -> dict:
+def _gap_records(sorted_ts: list[int], timeframe: str) -> list[dict]:
+    """V1.9 D9: enumerate grid gaps in a sorted ts list. Each record marks
+    the first bar AFTER a discontinuity. Default feature computation is
+    row-wise (documented in the catalog), so a return spanning a gap uses
+    the previous PRESENT bar — the payload now always says where that
+    happens instead of leaving it silent."""
+    from data.timeframes import timeframe_seconds
+
+    step = timeframe_seconds(timeframe)
+    gaps: list[dict] = []
+    for i in range(1, len(sorted_ts)):
+        diff = int(sorted_ts[i]) - int(sorted_ts[i - 1])
+        if diff == step:
+            continue
+        if diff <= 0:
+            kind, missing = "duplicate_or_out_of_order_ts", 0
+        elif diff % step == 0:
+            kind, missing = "missing_bars", diff // step - 1
+        else:
+            kind, missing = "misaligned_gap", 0
+        gaps.append({
+            "index": i,
+            "from_ts": int(sorted_ts[i - 1]),
+            "to_ts": int(sorted_ts[i]),
+            "missing_bars": int(missing),
+            "kind": kind,
+        })
+    return gaps
+
+
+def compute_features(candles: list[dict], timeframe: str = "5m",
+                     strict_gaps: bool = False) -> dict:
     """Compute the full causal feature set for ``candles`` (sorted by ts
     internally). Returns {features: {name: [float|None,...]}, catalog,
-    bar_count, timeframe, sorted_ts}. Warm-up = None (never filled)."""
+    bar_count, timeframe, sorted_ts}. Warm-up = None (never filled).
+
+    V1.9 D9: the payload always carries ``gaps`` (grid discontinuities with
+    missing-bar counts). With ``strict_gaps=True`` the series is split at
+    every gap and features are computed per contiguous segment (state such
+    as EMA/RSI resets at each gap — no feature ever uses bars from before an
+    unobserved gap). Default ``strict_gaps=False`` preserves the V1.5
+    row-wise semantics; the ``gaps`` metadata makes bridging explicit."""
     rows = sorted(candles, key=lambda c: int(c["ts"]))
     n = len(rows)
+    if strict_gaps and n:
+        gaps_pre = _gap_records([int(r["ts"]) for r in rows], timeframe)
+        if gaps_pre:
+            bounds = [0] + [g["index"] for g in gaps_pre] + [n]
+            merged: dict[str, list] = {}
+            catalog: dict = {}
+            for s, e in zip(bounds[:-1], bounds[1:]):
+                part = compute_features(rows[s:e], timeframe=timeframe, strict_gaps=False)
+                catalog = part["catalog"]
+                for fname, series in part["features"].items():
+                    merged.setdefault(fname, []).extend(series)
+            return {
+                "features": merged,
+                "catalog": catalog,
+                "bar_count": n,
+                "timeframe": timeframe,
+                "ts": [int(r["ts"]) for r in rows],
+                "gaps": gaps_pre,
+                "gap_count": len(gaps_pre),
+                "strict_gaps": True,
+                "note": "strict_gaps: features computed per contiguous segment; "
+                        "no feature uses bars from before a gap.",
+            }
     ts = np.array([int(r["ts"]) for r in rows], dtype=np.int64)
     close = np.array([float(r["close"]) for r in rows])
     open_ = np.array([float(r["open"]) for r in rows])
@@ -298,12 +359,19 @@ def compute_features(candles: list[dict], timeframe: str = "5m") -> dict:
         return [None if (v is None or (isinstance(v, float) and not math.isfinite(v))) else float(v)
                 for v in arr.tolist()]
 
+    gaps = _gap_records([int(r["ts"]) for r in rows], timeframe)
     return {
         "features": {name: clean(arr) for name, arr in feats.items()},
         "catalog": {name: FEATURE_CATALOG[name] for name in feats},
         "bar_count": n,
         "timeframe": timeframe,
         "ts": [int(t) for t in ts.tolist()],
+        "gaps": gaps,
+        "gap_count": len(gaps),
+        "strict_gaps": False,
         "note": "All features causal (trailing windows only, current bar included). "
-                "Warm-up values are None, never back-filled.",
+                "Warm-up values are None, never back-filled. "
+                + ("Row-wise computation bridges the listed gaps (previous present bar "
+                   "is used); pass strict_gaps=True to forbid cross-gap features."
+                   if gaps else "No grid gaps in this series."),
     }

@@ -39,6 +39,10 @@ class CorporateActionEvent:
     symbol: str = ""  # engine/prepared symbol when known
     effective_ts: int | None = None  # epoch seconds (first adjusted trading instant)
     effective_date: str = ""  # ISO date fallback
+    # V1.9 D4: when the action became public. Point-in-time (as-of) adjustment
+    # must never apply an event before its announcement — otherwise a
+    # not-yet-announced split/dividend leaks into earlier decisions.
+    announcement_ts: int | None = None
     price_factor: float | None = None  # precomputed for splits/bonus; computed for dividend/rights
     share_factor: float | None = None  # volume multiplier (splits only)
     cash_amount: float | None = None  # dividend per share
@@ -164,15 +168,61 @@ class AdjustmentEngine:
             return 1.0, 1.0, "symbol_change_no_price_adjustment", f"{event.old_symbol or '?'}->{event.new_symbol or '?'}; prices unchanged"
         return 1.0, 1.0, "no_price_adjustment", f"{etype} recorded for audit; no price factor applied"
 
-    def apply(self, candles: list[dict], events: list[CorporateActionEvent]):
+    def apply(self, candles: list[dict], events: list[CorporateActionEvent],
+              as_of_ts: int | None = None):
         """Return (adjusted_candles, audit). Inputs are never mutated;
-        output candles are new dicts in the same ascending ts order."""
+        output candles are new dicts in the same ascending ts order.
+
+        V1.9 D3: duplicate deliveries of the same event (same non-empty
+        ``event_id``) are applied ONCE; later copies are audited as
+        ``duplicate_event_skipped`` instead of compounding the factor.
+
+        V1.9 D4: with ``as_of_ts`` set (point-in-time adjustment for
+        decisions/features computed at that instant), events whose
+        announcement is after ``as_of_ts`` are excluded and audited as
+        ``not_announced_as_of``. Events with unknown announcement time are
+        treated as announced at their effective time (documented
+        limitation — vendor files without announcement dates cannot do
+        better)."""
         ordered = sorted((dict(c) for c in candles), key=lambda c: int(c["ts"]))
         prepared: list[tuple[int, CorporateActionEvent, float, float, str, str]] = []
         audit: list[AdjustmentAuditEntry] = []
         pending_notes: list[tuple[CorporateActionEvent, int | None, str, str]] = []
+        seen_event_keys: dict = {}
         for event in events:
             ex_ts = event.ex_ts()
+            # -- V1.9 D3: duplicate event delivery --------------------------
+            terms = (
+                event.event_type.upper(), ex_ts, event.price_factor,
+                event.cash_amount, event.rights_ratio, event.subscription_price,
+                event.old_symbol, event.new_symbol,
+            )
+            dup_key = event.event_id if event.event_id else terms
+            if dup_key in seen_event_keys:
+                if seen_event_keys[dup_key] == terms:
+                    pending_notes.append((
+                        event, ex_ts, "duplicate_event_skipped",
+                        f"duplicate delivery of event {event.event_id or dup_key!r}; factor applied once only",
+                    ))
+                else:
+                    pending_notes.append((
+                        event, ex_ts, "duplicate_event_conflict_skipped",
+                        f"event {event.event_id!r} redelivered with DIFFERENT terms "
+                        f"(first: {seen_event_keys[dup_key]!r}, duplicate: {terms!r}); "
+                        "first delivery applied, conflicting copy skipped and audited",
+                    ))
+                continue
+            seen_event_keys[dup_key] = terms
+            # -- V1.9 D4: point-in-time announcement gate -------------------
+            if as_of_ts is not None:
+                announced = event.announcement_ts if event.announcement_ts is not None else ex_ts
+                if announced is not None and announced > as_of_ts:
+                    pending_notes.append((
+                        event, ex_ts, "not_announced_as_of",
+                        f"event announced at {announced} is after as_of {as_of_ts}; "
+                        "excluded from point-in-time adjustment (no future leakage)",
+                    ))
+                    continue
             if ex_ts is None:
                 pending_notes.append((event, None, "missing_effective_date", "event has no usable effective date; skipped"))
                 continue
@@ -257,12 +307,22 @@ def load_dataset_c_events(root: str | Path = DEFAULT_DATASET_C_ROOT) -> list[Cor
             desc = row.get("event_description") or ""
             price_factor = parse_split_factor(desc) if etype in _SPLIT_TYPES else None
             cash = parse_cash_amount(desc) if etype in _CASH_TYPES else None
+            # V1.9 D4: Dataset C carries announcement_date — preserve it so
+            # point-in-time adjustment can gate on announcement time.
+            announcement_ts = None
+            announced_raw = (row.get("announcement_date") or "").strip()
+            if announced_raw:
+                try:
+                    announcement_ts = int(datetime.fromisoformat(announced_raw[:10]).replace(tzinfo=timezone.utc).timestamp())
+                except ValueError:
+                    announcement_ts = None
             events.append(CorporateActionEvent(
                 event_id=row["event_id"].strip(),
                 event_type=etype,
                 instrument_id=row.get("instrument_id", "").strip(),
                 effective_ts=None,
                 effective_date=row.get("effective_date", "").strip(),
+                announcement_ts=announcement_ts,
                 price_factor=price_factor,
                 cash_amount=cash,
                 source_ref=row.get("official_source_url", "").strip(),

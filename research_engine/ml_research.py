@@ -18,6 +18,13 @@ import math
 
 import numpy as np
 
+from research_engine.features import FEATURE_CATALOG
+
+# Features excluded from the default model matrix even though they are
+# causal: the two raw 1-bar returns (the prediction target family) and the
+# UTC-day VWAP (session semantics differ per instrument/timeframe).
+_DEFAULT_EXCLUDED_FEATURES = ("log_return", "simple_return", "vwap_session")
+
 
 def class_balance_report(labels: list[str]) -> dict:
     """Diagnostic used to detect one-class collapse in classifiers."""
@@ -88,8 +95,21 @@ def compare_models(candles: list[dict], feature_payload: dict, horizon: int = 12
     n = len(rows)
     close = np.array([float(r["close"]) for r in rows])
     feats = feature_payload.get("features", {})
-    names = feature_names or [k for k in feats.keys()
-                              if k not in ("log_return", "simple_return", "vwap_session")]
+    # V1.9 D8a: the default feature set is a WHITELIST of the causal feature
+    # catalog — never "whatever keys the payload happens to carry". A label,
+    # regime id, or future-derived column smuggled into the payload can no
+    # longer silently become a predictive feature. Explicit feature_names
+    # remain the caller's responsibility but are intersected with the
+    # payload (unknown names are dropped, never invented).
+    if feature_names:
+        names = [nm for nm in feature_names if nm in feats]
+        if not names:
+            return {"status": "insufficient_data",
+                    "reason": "none of the requested feature_names are present in the payload",
+                    "feature_names": list(feature_names)}
+    else:
+        names = [k for k in FEATURE_CATALOG
+                 if k in feats and k not in _DEFAULT_EXCLUDED_FEATURES]
     X = []
     y = []
     keep_idx = []
@@ -110,11 +130,29 @@ def compare_models(candles: list[dict], feature_payload: dict, horizon: int = 12
     # standardisation stats from TRAIN ONLY (no leakage)
     split1 = int(0.60 * len(X))
     split2 = int(0.80 * len(X))
-    # purge = horizon rows around split boundaries (in row space keep_idx gap
-    # is at least horizon bars because targets reach horizon ahead)
-    tr = slice(0, split1 - horizon)
-    va = slice(split1 + horizon, split2 - horizon)
-    te = slice(split2 + horizon, None)
+    # V1.9 D8b: purge must cover BOTH the label horizon AND the features'
+    # lookback. A sample at row i "contains" bars [i - lookback, i + horizon]
+    # (features reach back `lookback`, the target reaches forward `horizon`
+    # bars). Disjointness between train samples and later-split feature
+    # windows requires the row gap between splits to exceed
+    # horizon + max_lookback; purging only `horizon` rows (the previous
+    # behaviour) left train-label bars inside validation/test feature
+    # windows whenever lookback > horizon (e.g. momentum_50 with horizon=12).
+    max_lookback = 0
+    for nm in names:
+        lb = FEATURE_CATALOG.get(nm, {}).get("lookback", 0)
+        if isinstance(lb, int):
+            max_lookback = max(max_lookback, lb)
+    purge_rows = int(horizon) + int(max_lookback)
+    tr = slice(0, split1 - purge_rows)
+    va = slice(split1 + purge_rows, split2 - purge_rows)
+    te = slice(split2 + purge_rows, None)
+    if tr.stop <= 0 or va.stop - va.start <= 0 or len(X) - te.start <= 0:
+        return {"status": "insufficient_data",
+                "reason": (f"purge of {purge_rows} rows (horizon {horizon} + max feature "
+                           f"lookback {max_lookback}) leaves an empty split on {len(X)} usable rows"),
+                "feature_names": names, "purge_rows": purge_rows,
+                "max_lookback_bars": max_lookback}
     mu = X[tr].mean(axis=0)
     sd = X[tr].std(axis=0)
     sd = np.where(sd > 0, sd, 1.0)
@@ -207,8 +245,11 @@ def compare_models(candles: list[dict], feature_payload: dict, horizon: int = 12
         "feature_names": names,
         "n_rows_total": int(len(X)),
         "split_counts": {"train": int(len(ytr)), "validation": int(len(yva)), "test": int(len(yte))},
-        "method": "chronological 60/20/20 with purge=horizon at both boundaries; standardisation fit on train only; "
-                  "final test split never used for selection",
+        "method": "chronological 60/20/20 with purge=horizon+max_feature_lookback rows at both boundaries "
+                  "(label/feature-window disjointness, V1.9 D8); features whitelisted to the causal catalog; "
+                  "standardisation fit on train only; final test split never used for selection",
+        "purge_rows": purge_rows,
+        "max_lookback_bars": max_lookback,
         "results": results,
         "notes": notes,
         "limitations": [

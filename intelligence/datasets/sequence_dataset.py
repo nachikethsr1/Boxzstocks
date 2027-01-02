@@ -3,8 +3,12 @@
 Windows end at bar ``t``; inputs are features ``[t-seq_len+1 .. t]`` and
 targets are derived from bars after ``t``. Splits are chronological per
 symbol (70% train / 15% validation / 15% test by window-end position)
-with a purge gap of ``max(horizons)`` bars between splits so no training
-window's target horizon overlaps validation/test inputs.
+with a purge gap of ``seq_len + max(horizons) - 1`` window positions
+between splits (V1.9 D7) so no training window's *label period* overlaps
+any later split's *input period* — the disjointness condition for
+sequence data (a purge of ``max(horizons)`` alone is insufficient when
+``seq_len > 1`` because later input windows reach back ``seq_len - 1``
+bars before their end).
 """
 
 from __future__ import annotations
@@ -62,17 +66,35 @@ def chronological_window_split(
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Split window indices [0, n_windows) chronologically with purge gaps.
 
-    Window ``i`` ends at bar ``i + seq_len - 1`` and reaches ``max_horizon``
-    bars into the future, so ``purge`` window-indices are dropped between
-    splits (default: ``max_horizon``).
+    Window ``i`` ends at bar ``i + seq_len - 1``; its INPUT window spans
+    ``[i, i + seq_len - 1]`` and its LABELS reach ``max_horizon`` bars past
+    its end. Disjointness therefore requires the purge (in window-index
+    space) to satisfy ``purge >= seq_len + max_horizon - 1``: only then does
+    the last train window's label period end strictly before the first
+    validation window's input period begins (and likewise val -> test).
+
+    V1.9 D7: the previous default (``purge = max_horizon``) left a
+    63-bar overlap at the defaults seq_len=64/max_horizon=60 — training
+    labels were computed from bars that later appear inside validation/test
+    input windows. The default now computes the disjointness bound; pass
+    ``purge`` explicitly only to *increase* it.
     """
-    purge = max_horizon if purge is None else purge
+    purge = (max_horizon + seq_len - 1) if purge is None else purge
     n_train = int(0.70 * n_windows)
     n_val = int(0.15 * n_windows)
     train = np.arange(0, n_train)
     val_start = n_train + purge
-    val = np.arange(val_start, min(val_start + n_val, n_windows))
-    test_start = val_start + n_val + purge
+    val_end = min(val_start + n_val, n_windows)
+    # V1.9 D7 sizing guard: with the (correct) larger purge, the nominal
+    # 70/15/15 layout may leave no test windows at all. The purge is a
+    # safety invariant and is NEVER shrunk; instead validation shrinks
+    # (only) so that a non-empty test segment exists when one fits.
+    if val_end + purge >= n_windows and val_end - val_start > 1:
+        shrunk_end = n_windows - purge - 1
+        if shrunk_end > val_start:
+            val_end = shrunk_end
+    val = np.arange(val_start, val_end)
+    test_start = val_end + purge
     test = np.arange(test_start, n_windows)
     return train, val, test
 

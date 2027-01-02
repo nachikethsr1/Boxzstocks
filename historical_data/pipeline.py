@@ -53,6 +53,13 @@ class IngestionRequest:
     limit: int | None = None  # cap on FETCHED records (demo/testing guardrail)
     purpose: str = "ingest_replay"  # ingest_replay | training | replay | research
     batch_size: int = 1000
+    # V1.9 D6: explicit cross-provider conflict policy. Maps provider_id ->
+    # rank (LOWER = higher priority). None/empty = legacy behaviour (first
+    # stored bar wins, conflicting deliveries quarantined). When the
+    # incoming provider outranks the stored bar's author(s), the stored bar
+    # is superseded via replace_candle and the resolution is logged in
+    # conflict_resolutions; displaced provenance rows remain for audit.
+    provider_priority: dict | None = None
     resume: bool = False
     run_id: str | None = None  # explicit resume target
     now_ts: int | None = None  # injectable clock (tests)
@@ -69,6 +76,7 @@ class IngestionRequest:
             "limit": self.limit,
             "purpose": self.purpose,
             "batch_size": self.batch_size,
+            "provider_priority": self.provider_priority,
             "resume": self.resume,
             "run_id": self.run_id,
             "now_ts": self.now_ts,
@@ -93,6 +101,7 @@ class IngestionReport:
     accepted: int = 0
     duplicates_identical: int = 0
     conflicts: int = 0
+    priority_replacements: int = 0  # V1.9 D6 supersessions via provider_priority
     quarantined: dict = field(default_factory=dict)
     resumed_skipped: int = 0
     out_of_order: int = 0
@@ -118,6 +127,7 @@ class IngestionReport:
             "accepted": self.accepted,
             "duplicates_identical": self.duplicates_identical,
             "conflicts": self.conflicts,
+            "priority_replacements": self.priority_replacements,
             "quarantined": dict(self.quarantined),
             "resumed_skipped": self.resumed_skipped,
             "out_of_order": self.out_of_order,
@@ -221,6 +231,9 @@ class IngestionEngine:
         per_inst: dict[str, dict] = {}
         seen_in_run: dict[tuple, str] = {}
         last_seen_ts: dict[str, int] = {}
+        # V1.9 D5: adjustment-basis consistency (stored bases + this run's).
+        basis_cache: dict[tuple, set] = {}
+        run_basis: dict[tuple, str] = {}
         accepted_sample: list[dict] = []
         batch_candles: list[dict] = []
         batch_provenance: list[dict] = []
@@ -331,6 +344,32 @@ class IngestionEngine:
                 if hard_errors:
                     note_quarantine("timestamp", hard_errors[0].code, record, hard_errors[0].message)
                     continue
+                # ---- V1.9 D5: adjustment-basis consistency ------------------
+                # A stored series has ONE basis (adjusted or unadjusted).
+                # Delivering the other basis under the same engine symbol —
+                # even with coincidentally identical values — would corrupt
+                # later adjustment computations, so it is quarantined loudly
+                # instead of merging as a "duplicate". 'unknown' asserts no
+                # basis and never triggers (documented).
+                basis_key = (instrument_id, record.timeframe)
+                incoming_basis = (record.adjustment_status or "unknown").strip().lower()
+                if incoming_basis in ("adjusted", "unadjusted"):
+                    known_bases: set[str] = set()
+                    if basis_key in run_basis:
+                        known_bases.add(run_basis[basis_key])
+                    if basis_key not in basis_cache:
+                        basis_cache[basis_key] = self.provenance.adjustment_statuses(
+                            instrument_id, record.timeframe
+                        )
+                    known_bases |= basis_cache[basis_key]
+                    if known_bases and incoming_basis not in known_bases:
+                        note_quarantine(
+                            "adjustment_basis", "ADJUSTMENT_BASIS_MIX", record,
+                            f"stored series basis={sorted(known_bases)}; "
+                            f"incoming record declares {incoming_basis!r}",
+                        )
+                        continue
+                    run_basis.setdefault(basis_key, incoming_basis)
                 digest = content_hash(
                     request.provider_id, instrument_id, record.timeframe, probe_ts,
                     candle["open"], candle["high"], candle["low"], candle["close"], candle["volume"],
@@ -394,6 +433,51 @@ class IngestionEngine:
                         report.duplicates_identical += 1
                         inst_stats["duplicates"] += 1
                         continue
+                    # ---- V1.9 D6: explicit provider-priority resolution ----
+                    # Default (no ranks configured): first stored bar wins and
+                    # the conflicting delivery is quarantined (unchanged).
+                    # With ranks: if the incoming provider strictly outranks
+                    # every stored author, supersede the stored bar. The
+                    # displaced provider's provenance rows REMAIN (audit),
+                    # and the decision is written to conflict_resolutions.
+                    priority = request.provider_priority or {}
+                    if priority:
+                        authors = self.provenance.provenance_at(
+                            instrument_id, record.timeframe, probe_ts
+                        )
+                        author_ids = sorted({a["provider_id"] for a in authors})
+                        _INF = float("inf")
+                        stored_rank = min(
+                            (priority.get(p, _INF) for p in author_ids), default=_INF
+                        )
+                        incoming_rank = priority.get(request.provider_id, _INF)
+                        if incoming_rank < stored_rank and self.store.replace_candle(candle):
+                            self.provenance.insert_provenance([prov_row])
+                            self.provenance.add_conflict_resolution(
+                                instrument_id, engine_symbol, record.timeframe, probe_ts,
+                                winner_provider=request.provider_id,
+                                loser_providers=",".join(author_ids),
+                                policy="provider_priority",
+                                detail=(
+                                    f"incoming rank {incoming_rank} < stored rank "
+                                    f"{stored_rank}; stored values "
+                                    f"({s['open']},{s['high']},{s['low']},{s['close']},{s['volume']}) "
+                                    f"superseded by ({candle['open']},{candle['high']},"
+                                    f"{candle['low']},{candle['close']},{candle['volume']}); "
+                                    "displaced provenance retained for audit"
+                                ),
+                                ingestion_run_id=run_id, now_ts=now_ts,
+                            )
+                            seen_in_run[key] = digest
+                            report.priority_replacements += 1
+                            report.accepted += 1
+                            inst_stats["accepted"] += 1
+                            inst_stats["first_ts"] = probe_ts if inst_stats["first_ts"] is None else min(inst_stats["first_ts"], probe_ts)
+                            inst_stats["last_ts"] = probe_ts if inst_stats["last_ts"] is None else max(inst_stats["last_ts"], probe_ts)
+                            cursor_instruments[instrument_id] = max(cursor_instruments.get(instrument_id, probe_ts), probe_ts)
+                            if len(accepted_sample) < 20000:
+                                accepted_sample.append(candle)
+                            continue
                     report.conflicts += 1
                     inst_stats["conflicts"] += 1
                     note_quarantine("conflict", "CONFLICT_WITH_STORED_ENGINE", record)
@@ -435,6 +519,7 @@ class IngestionEngine:
         # missing-bar enumeration + staleness per instrument (reported, never filled)
         synthetic = capability.dataset_classification in _SYNTHETIC_CLASSIFICATIONS
         for instrument_id, stats in per_inst.items():
+            stats["basis"] = run_basis.get((instrument_id, request.timeframe))
             engine_symbol = self.mapping.engine_symbol(instrument_id)
             present = {
                 int(c["ts"]) for c in self.store.query_candles(
@@ -498,11 +583,15 @@ class IngestionEngine:
         instrument_id: str,
         timeframe: str,
         events: list[CorporateActionEvent],
+        as_of_ts: int | None = None,
     ) -> dict:
         """Compute the adjusted series for one instrument from stored raw
         candles and persist it (separately) with its audit trail. Raw store
         rows are never modified. Idempotent: adjusted rows upsert; audit
-        rows already recorded for the same events are not duplicated."""
+        rows already recorded for the same events are not duplicated.
+
+        V1.9 D4: pass ``as_of_ts`` for point-in-time series (events not yet
+        announced at ``as_of_ts`` are excluded — see AdjustmentEngine)."""
         engine_symbol = self.provenance.get_engine_symbol(instrument_id)
         if engine_symbol is None:
             raise ProviderFetchError(
@@ -513,7 +602,7 @@ class IngestionEngine:
             e for e in events
             if e.instrument_id == instrument_id or e.symbol == engine_symbol
         ]
-        adjusted, audit = AdjustmentEngine().apply(candles, relevant)
+        adjusted, audit = AdjustmentEngine().apply(candles, relevant, as_of_ts=as_of_ts)
         rows = [
             {
                 "engine_symbol": engine_symbol,
