@@ -76,6 +76,8 @@ jobs:
         run: python3 -m unittest discover -s tests/v14 -t . -v
       - name: V1.5 tests (features/leakage, strategies, backtest accounting, risk/robustness, REST/MCP)
         run: python3 -m unittest discover -s tests/v15 -t . -v
+      - name: V1.6 tests (observations, snapshots, policy state machine, scenarios, replay/REST/MCP)
+        run: python3 -m unittest discover -s tests/v16 -t . -v
       - name: Seed market-data smoke (60k fictional ticks -> candles -> ladder)
         run: |
           python3 scripts/seed_market_data.py --ticks 6000 --seed 7 --db /tmp/market.db --clear > /tmp/seed.json

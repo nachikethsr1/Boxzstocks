@@ -27,10 +27,12 @@ import os
 from asset_intelligence.service import AssetIntelligenceService
 from cross_asset_intelligence.service import CrossAssetService
 from data.service import MarketDataService
+from decision_engine.service import DecisionIntelligenceService
 from intelligence.registry import ModelRegistry
 from research_engine.service import ResearchService
 from mcp_server.asset_tools import AssetIntelligenceTools
 from mcp_server.cross_tools import CrossAssetTools
+from mcp_server.decision_tools import DecisionTools
 from mcp_server.intelligence_tools import IntelligenceTools
 from mcp_server.research_tools import ResearchTools
 from mcp_server.tools import MarketDataTools
@@ -101,6 +103,18 @@ RESEARCH_TOOL_NAMES = (
     "ask_research_analyst",
     "get_virtual_portfolio",
 )
+DECISION_TOOL_NAMES = (
+    "get_current_observation_state",
+    "get_feature_snapshot",
+    "get_latest_research_decision",
+    "get_decision_history",
+    "get_scenario_analysis",
+    "get_decision_explanation",
+    "get_decision_replay_status",
+    "get_decision_evaluation_report",
+    "get_decision_model_policy_info",
+    "get_data_freshness_quality",
+)
 
 def build_server(
     db_path: str,
@@ -119,6 +133,8 @@ def build_server(
     cross_tools = CrossAssetTools(cross_service)
     research_service = ResearchService(db_path=db_path, cross_service=cross_service)
     research_tools = ResearchTools(research_service)
+    decision_service = DecisionIntelligenceService(db_path=db_path)
+    decision_tools = DecisionTools(decision_service)
     server = _ServerBase(
         "stockmind-market-data",
         instructions=(
@@ -179,6 +195,16 @@ def build_server(
     register(research_tools.get_model_evaluation)
     register(research_tools.ask_research_analyst)
     register(research_tools.get_virtual_portfolio)
+    register(decision_tools.get_current_observation_state)
+    register(decision_tools.get_feature_snapshot)
+    register(decision_tools.get_latest_research_decision)
+    register(decision_tools.get_decision_history)
+    register(decision_tools.get_scenario_analysis)
+    register(decision_tools.get_decision_explanation)
+    register(decision_tools.get_decision_replay_status)
+    register(decision_tools.get_decision_evaluation_report)
+    register(decision_tools.get_decision_model_policy_info)
+    register(decision_tools.get_data_freshness_quality)
     return server, tools
 
 

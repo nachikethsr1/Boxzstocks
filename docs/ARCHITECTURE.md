@@ -117,3 +117,32 @@ simulation engine + indicators/portfolio/risk, Python research/models,
 TypeScript dashboard, SQLite canonical store. V1.5 Python research code is
 dependency-light (numpy; torch only for the optional MLP comparison).
 See `V1_5_RELEASE_NOTES.md` and `V1.5_INSPECTION.md`.
+
+## V1.6 — Adaptive Decision Intelligence
+
+New package `decision_engine/` layered on V1.5 (`research_engine`), V1.4
+(cross-asset context) and the canonical candle store. No V1.5/V1.4 module
+was rewritten; the replay accounting reuses `research_engine.backtest._run`
+so cost assumptions match exactly.
+
+```
+candles ──► ObservationProcessor ──► FeatureSnapshotBuilder ──► MarketConditionClassifier
+                │ classification        │ (V1.5 causal features)        │
+                │ stale/missing ──► skip│                               ▼
+                ▼                       └──────────────► DecisionScorer (7 votes)
+        DecisionHistoryStore ◄── DecisionPolicy.decide (state machine + guards)
+                ▲                            │
+                │                            ├──► ScenarioEvaluator (prefix counts, causal)
+   ReplayEngine ┘                            └──► DecisionExplanationBuilder
+        │  decisions at bar i, outcome at i+H attached afterwards
+        ▼
+   evaluate_decisions (accuracy/calibration/Brier/accounting vs benchmark)
+        │
+        ├──► REST /api/v16/* ──► dashboard Adaptive Decision Intelligence Center (8 pages)
+        └──► MCP decision tools (10 read-only; 57 total)
+```
+
+Decision, observation, snapshot, evaluation(state), replay and policy
+records live in `decision_*` tables in the canonical SQLite store;
+decision rows are insert-or-ignore by deterministic DEC id (append-only).
+See `docs/DECISION_ENGINE.md` for semantics and honest results.

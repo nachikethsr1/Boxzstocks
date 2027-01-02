@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None):
+def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None, decision_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v16/"):
+                    if decision_service is None:
+                        raise ValueError("V1.6 decision service not configured")
+                    self._send_json(_v16_payload(decision_service, path, query))
                 elif path.startswith("/api/v15/"):
                     if research_service is None:
                         raise ValueError("V1.5 research service not configured")
@@ -158,7 +162,11 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                 length = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(length) if length else b"{}"
                 payload = json.loads(raw.decode("utf-8") or "{}")
-                if path.startswith("/api/v15/"):
+                if path.startswith("/api/v16/"):
+                    if decision_service is None:
+                        raise ValueError("V1.6 decision service not configured")
+                    self._send_json(_v16_post(decision_service, path, payload))
+                elif path.startswith("/api/v15/"):
                     if research_service is None:
                         raise ValueError("V1.5 research service not configured")
                     self._send_json(_v15_post(research_service, path, payload))
@@ -398,8 +406,77 @@ def _v15_post(research_service, path: str, payload: dict) -> dict:
     raise ValueError(f"unknown V1.5 POST route {'/'.join(rest)!r}")
 
 
-def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service))
+
+def _v16_payload(decision_service, path: str, query: dict) -> dict:
+    """Route /api/v16/... GET calls to the shared DecisionIntelligenceService."""
+    parts = [p for p in path.split("/") if p]
+    rest = parts[2:]
+
+    def q(name, default=None):
+        values = query.get(name)
+        return values[0] if values else default
+
+    def qi(name, default=None):
+        return _int_param(query, name) or default
+
+    if rest == ["overview"]:
+        return decision_service.overview()
+    if rest == ["state"]:
+        return decision_service.current_state(q("symbol", ""), q("timeframe", "5m"))
+    if rest == ["decisions", "latest"]:
+        return decision_service.latest_decision(q("symbol", ""), q("timeframe", "5m"))
+    if rest == ["decisions"]:
+        return decision_service.decision_history(q("symbol"), q("decision"), qi("limit", 100))
+    if len(rest) == 2 and rest[0] == "decisions":
+        return decision_service.get_decision(rest[1])
+    if rest == ["snapshot"]:
+        return decision_service.feature_snapshot(q("symbol", ""), q("timeframe", "5m"), ts=qi("ts"))
+    if rest == ["scenarios"]:
+        return decision_service.scenario_analysis(q("symbol", ""), q("timeframe", "5m"), horizon=qi("horizon", 12))
+    if rest == ["replay", "status"]:
+        return decision_service.replay_status(q("symbol"))
+    if rest == ["evaluation"]:
+        return decision_service.evaluation_report(q("symbol"))
+    if rest == ["policies"]:
+        return decision_service.model_policy_info()
+    if rest == ["freshness"]:
+        return decision_service.freshness_quality(q("symbol", ""), q("timeframe", "5m"))
+    raise ValueError(f"unknown V1.6 route {'/'.join(rest)!r}")
+
+
+def _v16_post(decision_service, path: str, payload: dict) -> dict:
+    """POST /api/v16/* simulation/research actions (no real trading exists)."""
+    parts = [p for p in path.split("/") if p]
+    rest = parts[2:]
+    if rest == ["replay", "run"]:
+        return decision_service.run_replay(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "1h")),
+            horizon=int(payload.get("horizon", 12)),
+            policy=payload.get("policy") or {},
+            config=payload.get("config") or {},
+            receive_delay_bars=int(payload.get("receive_delay_bars", 0)),
+        )
+    if rest == ["decisions", "evaluate-live"]:
+        return decision_service.evaluate_live(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "5m")),
+            policy=payload.get("policy") or {},
+        )
+    if rest == ["robustness", "run"]:
+        return decision_service.robustness(
+            symbol=str(payload.get("symbol", "")),
+            timeframe=str(payload.get("timeframe", "1h")),
+            horizon=int(payload.get("horizon", 12)),
+            policy=payload.get("policy") or {},
+        )
+    if rest == ["analyst", "ask"]:
+        return decision_service.ask_decision_analyst(str(payload.get("question", "")))
+    raise ValueError(f"unknown V1.6 POST route {'/'.join(rest)!r}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None, decision_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -428,7 +505,10 @@ def main() -> int:
     from research_engine.service import ResearchService
 
     research_service = ResearchService(db_path=args.db, cross_service=cross_service)
-    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service)
+    from decision_engine.service import DecisionIntelligenceService
+
+    decision_service = DecisionIntelligenceService(db_path=args.db)
+    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()

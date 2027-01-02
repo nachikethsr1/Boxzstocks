@@ -42,3 +42,33 @@ Symbol resolution accepts stored IDs (`SYNTH_NVDA`) or bare tickers (`NVDA`)
 when a stored mapping exists; unknown symbols return a structured error
 listing availability. Previous surfaces (`/api/*`, `/api/v13/*`,
 `/api/v14/*`) are unchanged.
+
+## V1.6 — Adaptive Decision Intelligence (`/api/v16/*`)
+
+Hypothetical research decisions only (BUY/SELL/HOLD/WAIT labels on stored
+data — never transactions). See `docs/DECISION_ENGINE.md`.
+
+GET routes:
+
+| Route | Purpose |
+|---|---|
+| `/api/v16/overview` | Table counts, instrument states, latest decision/replay |
+| `/api/v16/state?symbol=&timeframe=` | Simulated state + observation freshness |
+| `/api/v16/decisions/latest?symbol=&timeframe=` | Stored latest decision, or live preview (unpersisted) |
+| `/api/v16/decisions?symbol=&decision=&limit=` | Append-only decision history |
+| `/api/v16/decisions/{id}` | Decision detail: explanation, votes, evaluations, snapshot |
+| `/api/v16/snapshot?symbol=&timeframe=&ts=` | Causal feature snapshot |
+| `/api/v16/scenarios?symbol=&timeframe=&horizon=` | Empirical scenario probabilities (or insufficient_data) |
+| `/api/v16/replay/status?symbol=` | Latest replay + table counts |
+| `/api/v16/evaluation?symbol=` | Calibration/accuracy/accounting of latest replay |
+| `/api/v16/policies` | Model/policy registry + V1.5 ML comparisons |
+| `/api/v16/freshness?symbol=&timeframe=` | Data quality + observation freshness |
+
+POST routes (simulation/research actions only; no execution exists):
+
+| Route | Purpose |
+|---|---|
+| `/api/v16/replay/run` | Chronological replay `{symbol, timeframe, horizon, policy, config, receive_delay_bars}` |
+| `/api/v16/decisions/evaluate-live` | Persist one hypothetical decision from latest bars |
+| `/api/v16/robustness/run` | Threshold/delay/missing-bar variants |
+| `/api/v16/analyst/ask` | Evidence-based decision analyst `{question}` |

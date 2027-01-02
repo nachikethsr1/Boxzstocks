@@ -318,3 +318,30 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
    inference latency *with measurements* before choosing defaults.
 4. Streaming engine mode (incremental stdin) + fill-heavy benchmark.
 5. Historical-replay OHLCV→Tick importer with provenance labelling.
+
+## V1.6 — Adaptive Decision Intelligence Engine
+
+Status: **implemented and locally verified** (CI run `__V16_CI_RUN__`).
+
+- `decision_engine/`: observations (new/unchanged/stale/missing/closed,
+  stale gate verified — 3-bar lag ⇒ 0 decisions), snapshots (V1.5 causal
+  features, prefix-invariance tested), condition classifier, 7-source
+  scorer, versioned policy state machine, scenario evaluator (prefix
+  counts, causal; <200 windows ⇒ insufficient_data), explanation builder,
+  append-only `decision_*` store, chronological replay reusing the V1.5
+  `_run` accounting core, shared service, evidence-based analyst.
+- REST `/api/v16/*` (11 GET + 4 POST); 10 read-only MCP tools (57 total);
+  8-page Adaptive Decision Intelligence Center dashboard (build OK,
+  83 modules, JS 302.73 kB / gzip 88.11 kB).
+- Seed replays (synthetic universe): 1h H12 dir-acc NVDA 0.6364 (n=22) /
+  AMD 0.7000 (20) / AAPL 0.6000 (20) / MSFT 0.7895 (19) / SENSEX 0.6154
+  (26); Brier 0.7254–0.7595 (≈ uniform 0.75 — near-zero discrimination);
+  5m NVDA 0.6529 (n=170), +23,136.16% vs −21.78% benchmark = generator
+  excursion artifact, not edge. Robustness NVDA 1h: thresholds ±0.15 →
+  −75.63%…+1,156.19% (fragile); missing-5% → 0.6667 (n=18).
+- Tests: v16 30/30 new; full regression C++ 69/69, intelligence 45/45,
+  data 27/27, integration 3/3, v13 33/33, v14 36/36, v15 34/34.
+- Benches: engine build 5m 2.067s; live preview 0.256s; scenario 0.206s;
+  replay 1h rerun 2.998s; analyst 0.065s; overview 0.063s.
+- Boundaries unchanged: no broker/orders/live feed; licensed provider
+  `not_configured`; decisions are hypothetical research labels only.

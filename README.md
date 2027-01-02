@@ -204,3 +204,32 @@ what is tested, and what is intentionally not yet built. Nothing in this
 repository claims profitability or real-market accuracy: all market data is
 fictional or explicitly historical-replay material, and all results are
 simulation research output.
+
+## V1.6 — Adaptive Decision Intelligence Engine
+
+V1.6 adds an explainable decision layer on top of V1.5: an observation
+processor (new/unchanged/stale/missing/market-closed — stale data never
+decides), causal feature snapshots reusing the V1.5 features, a market
+condition classifier, a 7-source weighted scorer with a versioned policy
+state machine (NO_POSITION ↔ SIMULATED_POSITION_OPEN, plus
+INSUFFICIENT_DATA / OBSERVATION_ONLY), empirical scenario probabilities,
+and append-only decision records with explanations and invalidation
+conditions. Decisions are **hypothetical research labels** — never orders
+or transactions; no broker or live feed exists (licensed provider still
+`not_configured`).
+
+Chronological replay persists decisions before outcomes, then evaluates
+them honestly (directional accuracy, calibration, Brier, accounting vs
+buy-and-hold). Headline honesty: 1h directional accuracy 0.60–0.79 on
+n≈20 (noise), scenario Brier ≈0.72–0.76 vs 0.75 uniform (near-zero
+discrimination), and extreme threshold fragility (±0.15 → −76%…+1,156%
+on NVDA 1h). See `docs/DECISION_ENGINE.md`.
+
+Interfaces: REST `/api/v16/*`, 10 read-only MCP tools (57 total), and the
+8-page Adaptive Decision Intelligence Center dashboard.
+
+```bash
+python3 scripts/run_v16_replay.py   # 1h replays (5 assets) + 5m NVDA + robustness
+python3 scripts/bench_v16.py
+python3 -m unittest discover -s tests/v16 -t .
+```

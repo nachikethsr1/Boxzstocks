@@ -199,6 +199,7 @@ class TestRestAndMcp(unittest.TestCase):
             ASSET_TOOL_NAMES,
             CROSS_ASSET_TOOL_NAMES,
             INTELLIGENCE_TOOL_NAMES,
+            DECISION_TOOL_NAMES,
             RESEARCH_TOOL_NAMES,
             TOOL_NAMES,
             build_server,
@@ -207,9 +208,9 @@ class TestRestAndMcp(unittest.TestCase):
         server, _ = build_server(self.db)
         names = [t.name for t in server._tool_manager.list_tools()]
         expected = sorted(TOOL_NAMES + INTELLIGENCE_TOOL_NAMES + ASSET_TOOL_NAMES
-                          + CROSS_ASSET_TOOL_NAMES + RESEARCH_TOOL_NAMES)
+                          + CROSS_ASSET_TOOL_NAMES + RESEARCH_TOOL_NAMES + DECISION_TOOL_NAMES)
         self.assertEqual(sorted(names), expected)
-        self.assertEqual(len(names), 47)
+        self.assertEqual(len(names), 57)
 
 
 if __name__ == "__main__":

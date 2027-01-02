@@ -46,3 +46,22 @@ orders. REST and MCP share the same service backends.
 Result sizes are bounded (candle/feature limits, backtest summaries).
 Parameters are validated by the shared service layer; invalid input yields
 structured errors, never tracebacks.
+
+## V1.6 — Decision intelligence tools (10, read-only; 57 total)
+
+All delegate to the shared `DecisionIntelligenceService` (same backend as
+REST `/api/v16/*`). Replay *execution* is REST-only; these tools never
+mutate state and no transaction-execution tool exists.
+
+| Tool | Purpose |
+|---|---|
+| `get_current_observation_state` | Simulated state + freshness classification |
+| `get_feature_snapshot` | Causal snapshot at latest bar (or ts) |
+| `get_latest_research_decision` | Stored latest decision or live preview |
+| `get_decision_history` | Append-only history (research labels) |
+| `get_scenario_analysis` | Empirical scenario probabilities |
+| `get_decision_explanation` | Stored explanation + evaluations for a DEC id |
+| `get_decision_replay_status` | Latest replay + decision table counts |
+| `get_decision_evaluation_report` | Calibration/accuracy/accounting report |
+| `get_decision_model_policy_info` | Policies + ML baseline comparisons |
+| `get_data_freshness_quality` | Quality report + freshness classification |

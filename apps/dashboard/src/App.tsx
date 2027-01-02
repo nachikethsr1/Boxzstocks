@@ -18,6 +18,7 @@ import IntelligenceCenter from "./components/IntelligenceCenter";
 import V13Center from "./components/v13/V13Center";
 import V14Center from "./components/v14/V14Center";
 import V15Center from "./components/v15/V15Center";
+import V16Center from "./components/v16/V16Center";
 import PortfolioPanel from "./components/PortfolioPanel";
 import ModePanel from "./components/ModePanel";
 import TradesTable from "./components/TradesTable";
@@ -351,6 +352,7 @@ export default function App() {
               <V13Center />
               <V14Center />
               <V15Center />
+              <V16Center />
             </section>
           </main>
         </>
