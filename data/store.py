@@ -8,6 +8,7 @@ expected grid so gaps are visible, never filled.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import os
 import sqlite3
 import threading
@@ -61,7 +62,8 @@ class CandleStore:
                 conn.execute(_SCHEMA)
                 conn.execute(_TICKS_SCHEMA)
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self):
         if self.readonly:
             if not os.path.isfile(self.db_path):
                 raise FileNotFoundError(f"market database not found: {self.db_path}")
@@ -70,7 +72,14 @@ class CandleStore:
         else:
             conn = sqlite3.connect(self.db_path, timeout=30)
         conn.row_factory = sqlite3.Row
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     # -- writes ----------------------------------------------------------
 

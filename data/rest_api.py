@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None):
+def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None, validation_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v19/"):
+                    if validation_service is None:
+                        raise ValueError("V1.9 validation service not configured")
+                    self._send_json(_v19_payload(validation_service, path, query))
                 elif path.startswith("/api/v18/"):
                     if historical_service is None:
                         raise ValueError("V1.8 historical-data service not configured")
@@ -166,7 +170,11 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                 length = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(length) if length else b"{}"
                 payload = json.loads(raw.decode("utf-8") or "{}")
-                if path.startswith("/api/v18/"):
+                if path.startswith("/api/v19/"):
+                    if validation_service is None:
+                        raise ValueError("V1.9 validation service not configured")
+                    self._send_json(_v19_post(validation_service, path, payload))
+                elif path.startswith("/api/v18/"):
                     if historical_service is None:
                         raise ValueError("V1.8 historical-data service not configured")
                     self._send_json(_v18_post(historical_service, path, payload))
@@ -546,8 +554,33 @@ def _v18_post(historical_service, path: str, payload: dict) -> dict:
     raise ValueError(f"unknown V1.8 POST route {path}")
 
 
-def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service))
+def _v19_payload(validation_service, path: str, query: dict) -> dict:
+    """V1.9 validation read models. Everything returned is SYNTHETIC
+    validation evidence (adversarial fixtures on temp stores), never
+    real-market performance."""
+    if path == "/api/v19/overview":
+        return validation_service.overview()
+    if path == "/api/v19/validation/latest":
+        latest = validation_service.latest()
+        if latest is None:
+            return {"status": "never_run",
+                    "note": "POST /api/v19/validation/run to execute the adversarial suite"}
+        return {"status": latest.get("status"), "run_id": latest.get("run_id"),
+                "summary": latest.get("summary"), "results": latest.get("results")}
+    raise ValueError(f"unknown V1.9 route {path}")
+
+
+def _v19_post(validation_service, path: str, payload: dict) -> dict:
+    """V1.9 actions: run the adversarial validation suite (synthetic
+    fixtures only, temp stores, ~20s). Results persist to the provenance
+    sidecar's validation_runs table."""
+    if path == "/api/v19/validation/run":
+        return validation_service.run_suite()
+    raise ValueError(f"unknown V1.9 POST route {path}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None, validation_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service, validation_service=validation_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -582,7 +615,10 @@ def main() -> int:
     from historical_data.service import HistoricalDataService
 
     historical_service = HistoricalDataService(db_path=args.db)
-    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service)
+    from historical_data.validation import ValidationService
+
+    validation_service = ValidationService(historical_service)
+    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service, validation_service=validation_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()

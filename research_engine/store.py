@@ -10,6 +10,7 @@ job records the file SHA-256 + parse report as the provenance record.
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 import hashlib
 import json
 import sqlite3
@@ -82,11 +83,19 @@ class ResearchStore:
             conn.executescript(_SCHEMA)
             conn.commit()
 
-    def _connect(self) -> sqlite3.Connection:
+    @contextmanager
+    def _connect(self):
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA journal_mode=WAL")
-        return conn
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
 
     # --- import jobs & quality ---
     def record_import_job(self, job: dict) -> dict:

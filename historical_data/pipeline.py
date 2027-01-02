@@ -296,10 +296,13 @@ class IngestionEngine:
                 if probe_ts is None:
                     note_quarantine("timestamp", "TS_PARSE", record)
                     continue
-                last = last_seen_ts.get(record.provider_symbol)
+                # V1.9 D12: order tracking is per (provider_symbol, exchange)
+                # stream — the same ticker on two exchanges is two streams.
+                stream_key = (record.provider_symbol, record.exchange or "")
+                last = last_seen_ts.get(stream_key)
                 if last is not None and probe_ts < last:
                     report.out_of_order += 1
-                last_seen_ts[record.provider_symbol] = probe_ts
+                last_seen_ts[stream_key] = probe_ts
                 try:
                     instrument_id = self.mapping.resolve(
                         request.provider_id, record.provider_symbol,
@@ -572,6 +575,11 @@ class IngestionEngine:
         request_data = dict(run.get("request") or {})
         request_data.update(overrides)
         request = IngestionRequest.from_dict(request_data)
+        # V1.9 D11: a stored `limit` was a guardrail for the ORIGINAL partial
+        # run; re-applying it on resume would fast-forward past the cap and
+        # accept nothing. Drop it unless the caller explicitly overrides.
+        if "limit" not in overrides:
+            request.limit = None
         request.run_id = run_id
         request.resume = True
         return self.ingest(request)
