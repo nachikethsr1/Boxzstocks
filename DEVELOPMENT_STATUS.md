@@ -321,7 +321,7 @@ V1.1 CI run `53135651933` on commit `9e03c87`: **all four jobs passed**
 
 ## V1.6 — Adaptive Decision Intelligence Engine
 
-Status: **implemented and locally verified** (CI run `__V16_CI_RUN__`).
+Status: **implemented and locally verified** (CI run `53238111156 (4/4 jobs passed)`).
 
 - `decision_engine/`: observations (new/unchanged/stale/missing/closed,
   stale gate verified — 3-bar lag ⇒ 0 decisions), snapshots (V1.5 causal
