@@ -80,7 +80,7 @@ jobs:
         run: python3 -m unittest discover -s tests/v16 -t . -v
       - name: V1.8 tests (adapters, mapping, timestamps, corporate actions, provenance/licensing, ingestion, replay)
         run: python3 -m unittest discover -s tests/v18 -t . -v
-      - name: V1.9 tests (adversarial validation: raw/adjusted, gaps, conflicts, late data, leakage audit, e2e, reproducibility)
+      - name: "V1.9 tests (adversarial validation - raw/adjusted, gaps, conflicts, late data, leakage audit, e2e, reproducibility)"
         run: python3 -m unittest discover -s tests/v19 -t . -v
       - name: Seed market-data smoke (60k fictional ticks -> candles -> ladder)
         run: |
