@@ -1,0 +1,15 @@
+record_id,field,original_value,issue,action_taken
+EQ:XNAS:MSFT,source_document_date,2025,not full YYYY-MM-DD (precision=year),NONE - preserved verbatim; precision annotated
+EQ:XNAS:GOOGL,source_document_date,2022-06,not full YYYY-MM-DD (precision=month),NONE - preserved verbatim; precision annotated
+EQ:XNYS:BRK.B,symbol,BRK.B,"dot symbol; resolve by (exchange_code, symbol); vendor alias BRK-B exists",NONE - preserved verbatim
+EQ:XNSE:RELIANCE,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:TCS,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:INFY,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:HDFCBANK,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:ICICIBANK,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:SBIN,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:BHARTIARTL,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:LT,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+EQ:XNSE:ITC,source_document_date,2027-01-01 (stored copy),not full YYYY-MM-DD (precision=annotated),NONE - preserved verbatim; precision annotated
+IDX:SPDJI:SPX,exchange_code,,empty: index provider SPDJI has no exchanges.csv row,NONE - preserved verbatim
+trading_calendars:IDX:XNAS batch,verification_status,SOURCE_PENDING,365 XNAS 2027 rows lack official_source_url (calendar source pending),NONE - preserved verbatim

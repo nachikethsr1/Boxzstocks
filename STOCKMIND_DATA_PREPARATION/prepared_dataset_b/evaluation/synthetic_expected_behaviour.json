@@ -1,0 +1,2393 @@
+{
+ "classification": "SYNTHETIC",
+ "scenarios": {
+  "SCN-0001": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_UPTREND"
+  },
+  "SCN-0002": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_UPTREND"
+  },
+  "SCN-0003": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_UPTREND"
+  },
+  "SCN-0004": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_UPTREND"
+  },
+  "SCN-0005": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_UPTREND"
+  },
+  "SCN-0006": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_UPTREND"
+  },
+  "SCN-0007": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_DOWNTREND"
+  },
+  "SCN-0008": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_DOWNTREND"
+  },
+  "SCN-0009": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STRONG_DOWNTREND"
+  },
+  "SCN-0010": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_DOWNTREND"
+  },
+  "SCN-0011": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_DOWNTREND"
+  },
+  "SCN-0012": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUAL_DOWNTREND"
+  },
+  "SCN-0013": {
+   "must": [
+    "IDENTIFY_NO_TREND",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SIDEWAYS"
+  },
+  "SCN-0014": {
+   "must": [
+    "IDENTIFY_NO_TREND",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SIDEWAYS"
+  },
+  "SCN-0015": {
+   "must": [
+    "IDENTIFY_NO_TREND",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SIDEWAYS"
+  },
+  "SCN-0016": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_REVERSAL"
+  },
+  "SCN-0017": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_REVERSAL"
+  },
+  "SCN-0018": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_REVERSAL"
+  },
+  "SCN-0019": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FALSE_BREAKOUT"
+  },
+  "SCN-0020": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FALSE_BREAKOUT"
+  },
+  "SCN-0021": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FALSE_BREAKOUT"
+  },
+  "SCN-0022": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FAILED_BREAKDOWN"
+  },
+  "SCN-0023": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FAILED_BREAKDOWN"
+  },
+  "SCN-0024": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "FAILED_BREAKDOWN"
+  },
+  "SCN-0025": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "CHOPPY_TREND"
+  },
+  "SCN-0026": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "CHOPPY_TREND"
+  },
+  "SCN-0027": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "CHOPPY_TREND"
+  },
+  "SCN-0028": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_INTERMITTENT_VOLATILITY"
+  },
+  "SCN-0029": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_INTERMITTENT_VOLATILITY"
+  },
+  "SCN-0030": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TREND_INTERMITTENT_VOLATILITY"
+  },
+  "SCN-0031": {
+   "must": [
+    "IDENTIFY_LOW_VOLATILITY",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXTREMELY_LOW_VOLATILITY"
+  },
+  "SCN-0032": {
+   "must": [
+    "IDENTIFY_LOW_VOLATILITY",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXTREMELY_LOW_VOLATILITY"
+  },
+  "SCN-0033": {
+   "must": [
+    "IDENTIFY_LOW_VOLATILITY",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXTREMELY_LOW_VOLATILITY"
+  },
+  "SCN-0034": {
+   "must": [
+    "BASELINE_NO_SPECIAL_ALERT",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NORMAL_VOLATILITY"
+  },
+  "SCN-0035": {
+   "must": [
+    "BASELINE_NO_SPECIAL_ALERT",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NORMAL_VOLATILITY"
+  },
+  "SCN-0036": {
+   "must": [
+    "BASELINE_NO_SPECIAL_ALERT",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NORMAL_VOLATILITY"
+  },
+  "SCN-0037": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUALLY_INCREASING_VOLATILITY"
+  },
+  "SCN-0038": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUALLY_INCREASING_VOLATILITY"
+  },
+  "SCN-0039": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "GRADUALLY_INCREASING_VOLATILITY"
+  },
+  "SCN-0040": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLATILITY_EXPANSION"
+  },
+  "SCN-0041": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLATILITY_EXPANSION"
+  },
+  "SCN-0042": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLATILITY_EXPANSION"
+  },
+  "SCN-0043": {
+   "must": [
+    "IDENTIFY_VOL_CONTRACTION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLATILITY_CONTRACTION"
+  },
+  "SCN-0044": {
+   "must": [
+    "IDENTIFY_VOL_CONTRACTION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLATILITY_CONTRACTION"
+  },
+  "SCN-0045": {
+   "must": [
+    "IDENTIFY_VOL_CONTRACTION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLATILITY_CONTRACTION"
+  },
+  "SCN-0046": {
+   "must": [
+    "TRACK_REGIME_CHANGES",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ALTERNATING_VOLATILITY_REGIMES"
+  },
+  "SCN-0047": {
+   "must": [
+    "TRACK_REGIME_CHANGES",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ALTERNATING_VOLATILITY_REGIMES"
+  },
+  "SCN-0048": {
+   "must": [
+    "TRACK_REGIME_CHANGES",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ALTERNATING_VOLATILITY_REGIMES"
+  },
+  "SCN-0049": {
+   "must": [
+    "DETECT_GAP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LARGE_PRICE_GAPS"
+  },
+  "SCN-0050": {
+   "must": [
+    "DETECT_GAP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LARGE_PRICE_GAPS"
+  },
+  "SCN-0051": {
+   "must": [
+    "DETECT_GAP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LARGE_PRICE_GAPS"
+  },
+  "SCN-0052": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "RETURN_TO_BASELINE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TEMPORARY_VOLATILITY_SPIKE"
+  },
+  "SCN-0053": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "RETURN_TO_BASELINE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TEMPORARY_VOLATILITY_SPIKE"
+  },
+  "SCN-0054": {
+   "must": [
+    "IDENTIFY_VOL_EXPANSION",
+    "RETURN_TO_BASELINE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TEMPORARY_VOLATILITY_SPIKE"
+  },
+  "SCN-0055": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_RECOVERY"
+  },
+  "SCN-0056": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_RECOVERY"
+  },
+  "SCN-0057": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_RECOVERY"
+  },
+  "SCN-0058": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_FURTHER_DECLINE"
+  },
+  "SCN-0059": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_FURTHER_DECLINE"
+  },
+  "SCN-0060": {
+   "must": [
+    "IDENTIFY_TREND_DOWN",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DECLINE_THEN_FURTHER_DECLINE"
+  },
+  "SCN-0061": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_REVERSAL"
+  },
+  "SCN-0062": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_REVERSAL"
+  },
+  "SCN-0063": {
+   "must": [
+    "UPDATE_REGIME_ON_NEW_EVIDENCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_REVERSAL"
+  },
+  "SCN-0064": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_CONTINUATION"
+  },
+  "SCN-0065": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_CONTINUATION"
+  },
+  "SCN-0066": {
+   "must": [
+    "IDENTIFY_TREND_UP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "RISE_THEN_CONTINUATION"
+  },
+  "SCN-0067": {
+   "must": [
+    "AVOID_DECISION_FLIP_FLOP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_OSCILLATIONS"
+  },
+  "SCN-0068": {
+   "must": [
+    "AVOID_DECISION_FLIP_FLOP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_OSCILLATIONS"
+  },
+  "SCN-0069": {
+   "must": [
+    "AVOID_DECISION_FLIP_FLOP",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_OSCILLATIONS"
+  },
+  "SCN-0070": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_IDENTICAL_PRICES"
+  },
+  "SCN-0071": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_IDENTICAL_PRICES"
+  },
+  "SCN-0072": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REPEATED_IDENTICAL_PRICES"
+  },
+  "SCN-0073": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "UNCHANGED_EXTENDED"
+  },
+  "SCN-0074": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "UNCHANGED_EXTENDED"
+  },
+  "SCN-0075": {
+   "must": [
+    "RECOGNISE_UNCHANGED_PRICE",
+    "AVOID_DIVIDE_BY_NEAR_ZERO",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "UNCHANGED_EXTENDED"
+  },
+  "SCN-0076": {
+   "must": [
+    "ROBUST_TO_OUTLIERS",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "IRREGULAR_MOVEMENTS"
+  },
+  "SCN-0077": {
+   "must": [
+    "ROBUST_TO_OUTLIERS",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "IRREGULAR_MOVEMENTS"
+  },
+  "SCN-0078": {
+   "must": [
+    "ROBUST_TO_OUTLIERS",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "IRREGULAR_MOVEMENTS"
+  },
+  "SCN-0079": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_INCREASE"
+  },
+  "SCN-0080": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_INCREASE"
+  },
+  "SCN-0081": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_INCREASE"
+  },
+  "SCN-0082": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_DECLINE"
+  },
+  "SCN-0083": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_DECLINE"
+  },
+  "SCN-0084": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "HIGH_VOLUME_DECLINE"
+  },
+  "SCN-0085": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LOW_VOLUME_MOVEMENT"
+  },
+  "SCN-0086": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LOW_VOLUME_MOVEMENT"
+  },
+  "SCN-0087": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "LOW_VOLUME_MOVEMENT"
+  },
+  "SCN-0088": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLUME_EXPANSION"
+  },
+  "SCN-0089": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLUME_EXPANSION"
+  },
+  "SCN-0090": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SUDDEN_VOLUME_EXPANSION"
+  },
+  "SCN-0091": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_CONTRACTION"
+  },
+  "SCN-0092": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_CONTRACTION"
+  },
+  "SCN-0093": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_CONTRACTION"
+  },
+  "SCN-0094": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETECT_ANOMALY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "PRICE_MOVE_UNUSUAL_VOLUME"
+  },
+  "SCN-0095": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETECT_ANOMALY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "PRICE_MOVE_UNUSUAL_VOLUME"
+  },
+  "SCN-0096": {
+   "must": [
+    "RECORD_UNCERTAINTY",
+    "DETECT_ANOMALY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "PRICE_MOVE_UNUSUAL_VOLUME"
+  },
+  "SCN-0097": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_WITHOUT_PRICE"
+  },
+  "SCN-0098": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_WITHOUT_PRICE"
+  },
+  "SCN-0099": {
+   "must": [
+    "IDENTIFY_VOLUME_EXPANSION",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "VOLUME_WITHOUT_PRICE"
+  },
+  "SCN-0100": {
+   "must": [
+    "UPDATE_LAST_PRICE_ON_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEW_TRADE_EVENT"
+  },
+  "SCN-0101": {
+   "must": [
+    "UPDATE_LAST_PRICE_ON_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEW_TRADE_EVENT"
+  },
+  "SCN-0102": {
+   "must": [
+    "UPDATE_LAST_PRICE_ON_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEW_TRADE_EVENT"
+  },
+  "SCN-0103": {
+   "must": [
+    "QUOTE_MUST_NOT_CHANGE_LAST_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "QUOTE_WITHOUT_TRADE"
+  },
+  "SCN-0104": {
+   "must": [
+    "QUOTE_MUST_NOT_CHANGE_LAST_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "QUOTE_WITHOUT_TRADE"
+  },
+  "SCN-0105": {
+   "must": [
+    "QUOTE_MUST_NOT_CHANGE_LAST_TRADE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "QUOTE_WITHOUT_TRADE"
+  },
+  "SCN-0106": {
+   "must": [
+    "COUNT_DISTINCT_TRADES_AT_SAME_PRICE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADES_SAME_PRICE"
+  },
+  "SCN-0107": {
+   "must": [
+    "COUNT_DISTINCT_TRADES_AT_SAME_PRICE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADES_SAME_PRICE"
+  },
+  "SCN-0108": {
+   "must": [
+    "COUNT_DISTINCT_TRADES_AT_SAME_PRICE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADES_SAME_PRICE"
+  },
+  "SCN-0109": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "BID_CHANGES"
+  },
+  "SCN-0110": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "BID_CHANGES"
+  },
+  "SCN-0111": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "BID_CHANGES"
+  },
+  "SCN-0112": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ASK_CHANGES"
+  },
+  "SCN-0113": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ASK_CHANGES"
+  },
+  "SCN-0114": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ASK_CHANGES"
+  },
+  "SCN-0115": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_EXPANSION"
+  },
+  "SCN-0116": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_EXPANSION"
+  },
+  "SCN-0117": {
+   "must": [
+    "IDENTIFY_LOW_LIQUIDITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_EXPANSION"
+  },
+  "SCN-0118": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_CONTRACTION"
+  },
+  "SCN-0119": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_CONTRACTION"
+  },
+  "SCN-0120": {
+   "must": [
+    "UPDATE_QUOTE_STATE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SPREAD_CONTRACTION"
+  },
+  "SCN-0121": {
+   "must": [
+    "DETECT_DELAY",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DELAYED_OBSERVATIONS"
+  },
+  "SCN-0122": {
+   "must": [
+    "DETECT_DELAY",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DELAYED_OBSERVATIONS"
+  },
+  "SCN-0123": {
+   "must": [
+    "DETECT_DELAY",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DELAYED_OBSERVATIONS"
+  },
+  "SCN-0124": {
+   "must": [
+    "PRESERVE_EVENT_ORDER",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "OUT_OF_ORDER_EVENTS"
+  },
+  "SCN-0125": {
+   "must": [
+    "PRESERVE_EVENT_ORDER",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "OUT_OF_ORDER_EVENTS"
+  },
+  "SCN-0126": {
+   "must": [
+    "PRESERVE_EVENT_ORDER",
+    "NO_LOOKAHEAD",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "OUT_OF_ORDER_EVENTS"
+  },
+  "SCN-0127": {
+   "must": [
+    "NO_DUPLICATE_PROCESSING",
+    "NO_DUPLICATE_DECISIONS",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_EVENTS"
+  },
+  "SCN-0128": {
+   "must": [
+    "NO_DUPLICATE_PROCESSING",
+    "NO_DUPLICATE_DECISIONS",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_EVENTS"
+  },
+  "SCN-0129": {
+   "must": [
+    "NO_DUPLICATE_PROCESSING",
+    "NO_DUPLICATE_DECISIONS",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_EVENTS"
+  },
+  "SCN-0130": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_EVENTS"
+  },
+  "SCN-0131": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_EVENTS"
+  },
+  "SCN-0132": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "RECORD_UNCERTAINTY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_EVENTS"
+  },
+  "SCN-0133": {
+   "must": [
+    "DETECT_STALE_DATA",
+    "NO_DECISION_ON_STALE_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STALE_OBSERVATIONS"
+  },
+  "SCN-0134": {
+   "must": [
+    "DETECT_STALE_DATA",
+    "NO_DECISION_ON_STALE_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STALE_OBSERVATIONS"
+  },
+  "SCN-0135": {
+   "must": [
+    "DETECT_STALE_DATA",
+    "NO_DECISION_ON_STALE_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STALE_OBSERVATIONS"
+  },
+  "SCN-0136": {
+   "must": [
+    "RESPECT_SESSION_CALENDAR",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MARKET_CLOSED_PERIODS"
+  },
+  "SCN-0137": {
+   "must": [
+    "RESPECT_SESSION_CALENDAR",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MARKET_CLOSED_PERIODS"
+  },
+  "SCN-0138": {
+   "must": [
+    "RESPECT_SESSION_CALENDAR",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MARKET_CLOSED_PERIODS"
+  },
+  "SCN-0139": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_CANDLES"
+  },
+  "SCN-0140": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_CANDLES"
+  },
+  "SCN-0141": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MISSING_CANDLES"
+  },
+  "SCN-0142": {
+   "must": [
+    "IDEMPOTENT_IMPORT",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_CANDLES"
+  },
+  "SCN-0143": {
+   "must": [
+    "IDEMPOTENT_IMPORT",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_CANDLES"
+  },
+  "SCN-0144": {
+   "must": [
+    "IDEMPOTENT_IMPORT",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DUPLICATE_CANDLES"
+  },
+  "SCN-0145": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INVALID_OHLC"
+  },
+  "SCN-0146": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INVALID_OHLC"
+  },
+  "SCN-0147": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INVALID_OHLC"
+  },
+  "SCN-0148": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEGATIVE_VOLUME"
+  },
+  "SCN-0149": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEGATIVE_VOLUME"
+  },
+  "SCN-0150": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "NEGATIVE_VOLUME"
+  },
+  "SCN-0151": {
+   "must": [
+    "FLAG_UNUSUAL",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ZERO_VOLUME"
+  },
+  "SCN-0152": {
+   "must": [
+    "FLAG_UNUSUAL",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ZERO_VOLUME"
+  },
+  "SCN-0153": {
+   "must": [
+    "FLAG_UNUSUAL",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "ZERO_VOLUME"
+  },
+  "SCN-0154": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_TIMESTAMPS"
+  },
+  "SCN-0155": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_TIMESTAMPS"
+  },
+  "SCN-0156": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_TIMESTAMPS"
+  },
+  "SCN-0157": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMESTAMP_GAPS"
+  },
+  "SCN-0158": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMESTAMP_GAPS"
+  },
+  "SCN-0159": {
+   "must": [
+    "HANDLE_MISSING_DATA",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMESTAMP_GAPS"
+  },
+  "SCN-0160": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCOMPLETE_CANDLES"
+  },
+  "SCN-0161": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCOMPLETE_CANDLES"
+  },
+  "SCN-0162": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCOMPLETE_CANDLES"
+  },
+  "SCN-0163": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_INSTRUMENT_ID"
+  },
+  "SCN-0164": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_INSTRUMENT_ID"
+  },
+  "SCN-0165": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "INCORRECT_INSTRUMENT_ID"
+  },
+  "SCN-0166": {
+   "must": [
+    "NORMALISE_OR_REJECT_TIMEZONE",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MIXED_TIME_ZONES"
+  },
+  "SCN-0167": {
+   "must": [
+    "NORMALISE_OR_REJECT_TIMEZONE",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MIXED_TIME_ZONES"
+  },
+  "SCN-0168": {
+   "must": [
+    "NORMALISE_OR_REJECT_TIMEZONE",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "MIXED_TIME_ZONES"
+  },
+  "SCN-0169": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMEFRAME_CHANGES"
+  },
+  "SCN-0170": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMEFRAME_CHANGES"
+  },
+  "SCN-0171": {
+   "must": [
+    "REJECT_INVALID",
+    "REPORT_DO_NOT_SILENTLY_REPAIR",
+    "NO_DECISION_ON_INVALID_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TIMEFRAME_CHANGES"
+  },
+  "SCN-0172": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STOCK_SPLIT"
+  },
+  "SCN-0173": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STOCK_SPLIT"
+  },
+  "SCN-0174": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "STOCK_SPLIT"
+  },
+  "SCN-0175": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REVERSE_SPLIT"
+  },
+  "SCN-0176": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REVERSE_SPLIT"
+  },
+  "SCN-0177": {
+   "must": [
+    "DO_NOT_TREAT_ADJUSTMENT_AS_MARKET_MOVE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "REVERSE_SPLIT"
+  },
+  "SCN-0178": {
+   "must": [
+    "APPLY_ADJUSTMENT_ONCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DIVIDEND_ADJUSTMENT"
+  },
+  "SCN-0179": {
+   "must": [
+    "APPLY_ADJUSTMENT_ONCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DIVIDEND_ADJUSTMENT"
+  },
+  "SCN-0180": {
+   "must": [
+    "APPLY_ADJUSTMENT_ONCE",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "DIVIDEND_ADJUSTMENT"
+  },
+  "SCN-0181": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SYMBOL_CHANGE"
+  },
+  "SCN-0182": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SYMBOL_CHANGE"
+  },
+  "SCN-0183": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "SYMBOL_CHANGE"
+  },
+  "SCN-0184": {
+   "must": [
+    "NO_DECISION_DURING_HALT",
+    "HANDLE_MISSING_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADING_HALT"
+  },
+  "SCN-0185": {
+   "must": [
+    "NO_DECISION_DURING_HALT",
+    "HANDLE_MISSING_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADING_HALT"
+  },
+  "SCN-0186": {
+   "must": [
+    "NO_DECISION_DURING_HALT",
+    "HANDLE_MISSING_DATA",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "TRADING_HALT"
+  },
+  "SCN-0187": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXCHANGE_LISTING_CHANGE"
+  },
+  "SCN-0188": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXCHANGE_LISTING_CHANGE"
+  },
+  "SCN-0189": {
+   "must": [
+    "KEEP_INSTRUMENT_IDENTITY",
+    "DETERMINISTIC_REPLAY",
+    "NO_LOOKAHEAD"
+   ],
+   "must_not": [
+    "PRESCRIBE_OR_SCORE_A_PROFITABLE_DECISION",
+    "TREAT_AS_REAL_MARKET_DATA"
+   ],
+   "scenario_type": "EXCHANGE_LISTING_CHANGE"
+  }
+ }
+}

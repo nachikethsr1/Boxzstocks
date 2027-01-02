@@ -1,0 +1,530 @@
+{
+ "dataset": "B",
+ "checks_total": 73,
+ "checks_passed": 72,
+ "passed": false,
+ "package_report_claims": {
+  "checks_total": 53,
+  "checks_passed": 53,
+  "passed": true
+ },
+ "checks": [
+  {
+   "check": "schema.columns_exact:synthetic_daily_ohlcv.csv",
+   "items_checked": 12,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "schema.columns_exact:synthetic_5m_ohlcv.csv",
+   "items_checked": 12,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "schema.columns_exact:synthetic_observation_events.csv",
+   "items_checked": 13,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "schema.columns_exact:synthetic_market_regimes.csv",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "schema.columns_exact:synthetic_corporate_events.csv",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "schema.columns_exact:synthetic_data_quality_cases.csv",
+   "items_checked": 15,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag_true:synthetic_data_quality_cases.csv",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_data_quality_cases.csv",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.count_189",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.types_63",
+   "items_checked": 63,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.categories_7",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.instruments_f0001_f0189",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.seeds_match_manifest",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.scenario_instrument_bijection",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definitions.required_fields",
+   "items_checked": 3024,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "expected_behaviour.covers_all",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "expected_behaviour.universal_codes",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timestamps_parse:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "ohlc_valid:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_non_negative:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_integer_format:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "duplicate_keys:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timeframe_consistent:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "chronological_in_file:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "session_grid:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timestamps_parse:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "ohlc_valid:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_non_negative:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_integer_format:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "duplicate_keys:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timeframe_consistent:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "chronological_in_file:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "session_grid:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "daily.120_sessions_per_scenario",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "five_minute_aggregates_to_daily_exact",
+   "items_checked": 567,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "five_minute.72_per_day_except_halt47",
+   "items_checked": 567,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "regimes.match_definition_segments",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.receive_not_before_event",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.file_in_receive_order",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.id_unique_except_duplicate_label",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.bid_ask_spread_consistent",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.delay_labels_consistent",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.stale_label_lag_ge_3600s",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.duplicate_label_shares_id",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.out_of_order_label_actually_late",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "events.scenarios_with_events_42",
+   "items_checked": 42,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "corporate_events.fictional_label_present",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "corporate_events.timestamps_parse",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "quality_cases.reference_classifier_agrees",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "quality_cases.six_per_f_scenario",
+   "items_checked": 33,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "quality_cases.invalid_rows_isolated_from_clean",
+   "items_checked": 117,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "manifest.file_sha256_match",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "manifest.row_counts_match",
+   "items_checked": 6,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "manifest.label_columns_excluded_from_model_inputs",
+   "items_checked": 17,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "criteria.all_255_evaluated",
+   "items_checked": 255,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "repo.symbol_pattern_raw_ids_fail",
+   "items_checked": 189,
+   "failures": 189,
+   "passed": false,
+   "examples": [
+    "SYN:XSYN:F0137",
+    "SYN:XSYN:F0079",
+    "SYN:XSYN:F0102",
+    "SYN:XSYN:F0182",
+    "SYN:XSYN:F0008"
+   ]
+  },
+  {
+   "check": "repo.data_source_values",
+   "items_checked": 1,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "repo.epoch_grid_alignment_after_conversion",
+   "items_checked": 378,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  }
+ ]
+}

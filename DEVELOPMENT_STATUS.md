@@ -345,3 +345,23 @@ Status: **implemented and locally verified** (CI run `53238111156 (4/4 jobs pass
   replay 1h rerun 2.998s; analyst 0.065s; overview 0.063s.
 - Boundaries unchanged: no broker/orders/live feed; licensed provider
   `not_configured`; decisions are hypothetical research labels only.
+
+## Post-V1.6 audit — STOCKMIND V1.7 data preparation (no new version)
+
+- Retrieved `STOCKMIND_V17_DATASETS.zip` from Google Drive (md5 + internal
+  SHA256SUMS verified; originals untouched). Dataset B (synthetic, 189
+  scenarios) and Dataset C (instrument metadata, 1,529 records) audited
+  independently: B 72/73, C 52/53 (sole failures: repo symbol pattern vs raw
+  SYN ids; 11 partial source dates — both handled by documented adapter
+  annotation, no data altered). Packaged validators rerun in sandbox:
+  B 52/53 (only numpy-version-locked byte-identical regeneration), C 43/43.
+- Prepared copies under `STOCKMIND_DATA_PREPARATION/` (adapter rules R1–R8,
+  repair log, 0 quarantined, 0 fabricated). Compatibility tested on isolated
+  DBs only: prepared B ingests/idempotent-replays cleanly; V1.6 warm at bar
+  50 for all 189 symbols; event processor handles dup/stale by design.
+- Independent 189-scenario evaluation: criteria 255/255; verdicts
+  PASS 126 / PARTIAL 48 / FAIL 15 — all FAILs engine limitations
+  (corporate-action adjustment absent; ingestion accepts naive/far-future
+  timestamps), zero dataset defects. Report:
+  `reports/data_preparation/STOCKMIND_DATA_PREPARATION_REPORT.md`.
+  No engine code changed; no version started.

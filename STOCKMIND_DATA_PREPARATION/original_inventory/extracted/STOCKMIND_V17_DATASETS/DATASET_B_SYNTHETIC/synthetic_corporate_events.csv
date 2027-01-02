@@ -1,0 +1,19 @@
+event_id,instrument_id,event_type,event_timestamp,description,simulated_adjustment,scenario_id,synthetic_flag
+SCE-SCN-0172,SYN:XSYN:F0172,STOCK_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 4-for-1 split (simulated, for software testing only)",price_factor=0.25;share_factor=4,SCN-0172,true
+SCE-SCN-0173,SYN:XSYN:F0173,STOCK_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 4-for-1 split (simulated, for software testing only)",price_factor=0.25;share_factor=4,SCN-0173,true
+SCE-SCN-0174,SYN:XSYN:F0174,STOCK_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 4-for-1 split (simulated, for software testing only)",price_factor=0.25;share_factor=4,SCN-0174,true
+SCE-SCN-0175,SYN:XSYN:F0175,REVERSE_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 1-for-10 reverse split (simulated, for software testing only)",price_factor=10;share_factor=0.1,SCN-0175,true
+SCE-SCN-0176,SYN:XSYN:F0176,REVERSE_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 1-for-10 reverse split (simulated, for software testing only)",price_factor=10;share_factor=0.1,SCN-0176,true
+SCE-SCN-0177,SYN:XSYN:F0177,REVERSE_SPLIT,2001-04-23T10:00:00.000Z,"Fictional 1-for-10 reverse split (simulated, for software testing only)",price_factor=10;share_factor=0.1,SCN-0177,true
+SCE-SCN-0178,SYN:XSYN:F0178,DIVIDEND_ADJUSTMENT,2001-04-23T10:00:00.000Z,"Fictional 3% cash dividend ex-date (simulated, for software testing only)",price_factor=0.97 (fictional dividend = 3% of prior close),SCN-0178,true
+SCE-SCN-0179,SYN:XSYN:F0179,DIVIDEND_ADJUSTMENT,2001-04-23T10:00:00.000Z,"Fictional 3% cash dividend ex-date (simulated, for software testing only)",price_factor=0.97 (fictional dividend = 3% of prior close),SCN-0179,true
+SCE-SCN-0180,SYN:XSYN:F0180,DIVIDEND_ADJUSTMENT,2001-04-23T10:00:00.000Z,"Fictional 3% cash dividend ex-date (simulated, for software testing only)",price_factor=0.97 (fictional dividend = 3% of prior close),SCN-0180,true
+SCE-SCN-0181,SYN:XSYN:F0181,SYMBOL_CHANGE,2001-04-23T10:00:00.000Z,"Fictional ticker rename (simulated, for software testing only)",symbol FIC0181 -> FIX0181; instrument_id unchanged,SCN-0181,true
+SCE-SCN-0182,SYN:XSYN:F0182,SYMBOL_CHANGE,2001-04-23T10:00:00.000Z,"Fictional ticker rename (simulated, for software testing only)",symbol FIC0182 -> FIX0182; instrument_id unchanged,SCN-0182,true
+SCE-SCN-0183,SYN:XSYN:F0183,SYMBOL_CHANGE,2001-04-23T10:00:00.000Z,"Fictional ticker rename (simulated, for software testing only)",symbol FIC0183 -> FIX0183; instrument_id unchanged,SCN-0183,true
+SCE-SCN-0184,SYN:XSYN:F0184,TRADING_HALT,2001-04-23T11:40:00.000Z,"Fictional intraday halt (simulated, for software testing only)",halt 11:40:00Z; resume 13:45:00Z; 25 five-minute bars absent,SCN-0184,true
+SCE-SCN-0185,SYN:XSYN:F0185,TRADING_HALT,2001-04-23T11:40:00.000Z,"Fictional intraday halt (simulated, for software testing only)",halt 11:40:00Z; resume 13:45:00Z; 25 five-minute bars absent,SCN-0185,true
+SCE-SCN-0186,SYN:XSYN:F0186,TRADING_HALT,2001-04-23T11:40:00.000Z,"Fictional intraday halt (simulated, for software testing only)",halt 11:40:00Z; resume 13:45:00Z; 25 five-minute bars absent,SCN-0186,true
+SCE-SCN-0187,SYN:XSYN:F0187,EXCHANGE_LISTING_CHANGE,2001-04-23T10:00:00.000Z,"Fictional venue transfer (simulated, for software testing only)",venue XSYN -> XSYN2; instrument_id unchanged,SCN-0187,true
+SCE-SCN-0188,SYN:XSYN:F0188,EXCHANGE_LISTING_CHANGE,2001-04-23T10:00:00.000Z,"Fictional venue transfer (simulated, for software testing only)",venue XSYN -> XSYN2; instrument_id unchanged,SCN-0188,true
+SCE-SCN-0189,SYN:XSYN:F0189,EXCHANGE_LISTING_CHANGE,2001-04-23T10:00:00.000Z,"Fictional venue transfer (simulated, for software testing only)",venue XSYN -> XSYN2; instrument_id unchanged,SCN-0189,true

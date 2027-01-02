@@ -1,0 +1,73 @@
+{
+ "rules": [
+  {
+   "rule": "R1",
+   "detail": "Instrument mapping SYN:XSYN:Fnnnn -> SYNTHFnnnn written (bijective)",
+   "affected_records": 189
+  },
+  {
+   "rule": "R2+R3+R4+R7",
+   "detail": "Daily candles prepared (epoch ts, simulated/simulated, eval columns stripped, 00:00Z kept); valid=22680 quarantined=0",
+   "affected_records": 22680
+  },
+  {
+   "rule": "R2+R3+R4",
+   "detail": "5m candles prepared; valid=40749 quarantined=0",
+   "affected_records": 40749
+  },
+  {
+   "rule": "R4",
+   "detail": "Provenance sidecar written (evaluation-only columns never enter engine-facing files)",
+   "affected_records": 189
+  },
+  {
+   "rule": "R5",
+   "detail": "Observation events prepared faithfully (order, duplicates, empties preserved); valid=6048 quarantined=0",
+   "affected_records": 6048
+  },
+  {
+   "rule": "R6",
+   "detail": "Quality-case fixtures copied verbatim (defects intact); symbol_prepared filled only for known ids",
+   "affected_records": 180
+  },
+  {
+   "rule": "R1",
+   "detail": "Synthetic corporate events prepared (fictional labels preserved verbatim)",
+   "affected_records": 18
+  },
+  {
+   "rule": "R4",
+   "detail": "Evaluation harness files copied to evaluation/ (definitions, expected behaviour, regimes, manifest)",
+   "affected_records": 561
+  },
+  {
+   "rule": "R8",
+   "detail": "Dataset C copied byte-identical (1529 records); 6 SOURCE_PENDING records listed, 14 annotations; zero values/statuses changed",
+   "affected_records": 1529
+  },
+  {
+   "rule": "VERIFY",
+   "detail": "Prepared candles re-validated with repo validate_candle; OHLCV tokens byte-identical to originals",
+   "affected_records": 63429
+  }
+ ],
+ "verification": {
+  "candles_1d_prepared.csv": {
+   "rows": 22680,
+   "validate_failures": 0,
+   "value_drift_vs_original": 0
+  },
+  "candles_5m_prepared.csv": {
+   "rows": 40749,
+   "validate_failures": 0,
+   "value_drift_vs_original": 0
+  }
+ },
+ "quarantined": {
+  "b_candles_1d": 0,
+  "b_candles_5m": 0,
+  "b_events": 0,
+  "c_records": 0
+ },
+ "note": "Dataset C: zero repairs (annotations only). Dataset B quality-case defects intentionally unrepaired."
+}
