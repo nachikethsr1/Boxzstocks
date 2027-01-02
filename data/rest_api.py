@@ -38,7 +38,7 @@ def _int_param(query: dict, name: str) -> int | None:
     return int(values[0])
 
 
-def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None, decision_service=None):
+def make_handler(service: MarketDataService, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
 
@@ -120,6 +120,10 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                         symbol=query.get("symbol", [None])[0],
                         timeframe=query.get("timeframe", [DEFAULT_TIMEFRAME])[0],
                     ))
+                elif path.startswith("/api/v18/"):
+                    if historical_service is None:
+                        raise ValueError("V1.8 historical-data service not configured")
+                    self._send_json(_v18_payload(historical_service, path, query))
                 elif path.startswith("/api/v16/"):
                     if decision_service is None:
                         raise ValueError("V1.6 decision service not configured")
@@ -162,7 +166,11 @@ def make_handler(service: MarketDataService, asset_service=None, cross_service=N
                 length = int(self.headers.get("Content-Length") or 0)
                 raw = self.rfile.read(length) if length else b"{}"
                 payload = json.loads(raw.decode("utf-8") or "{}")
-                if path.startswith("/api/v16/"):
+                if path.startswith("/api/v18/"):
+                    if historical_service is None:
+                        raise ValueError("V1.8 historical-data service not configured")
+                    self._send_json(_v18_post(historical_service, path, payload))
+                elif path.startswith("/api/v16/"):
                     if decision_service is None:
                         raise ValueError("V1.6 decision service not configured")
                     self._send_json(_v16_post(decision_service, path, payload))
@@ -475,8 +483,71 @@ def _v16_post(decision_service, path: str, payload: dict) -> dict:
     raise ValueError(f"unknown V1.6 POST route {'/'.join(rest)!r}")
 
 
-def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None, decision_service=None) -> ThreadingHTTPServer:
-    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service))
+def _v18_payload(historical_service, path: str, query: dict) -> dict:
+    """V1.8 historical-data read models. Synthetic (Dataset B) and real
+    (Dataset A — currently empty by design) data are always labelled and
+    kept separate; nothing here fabricates observations."""
+    def q(name, default=None):
+        values = query.get(name)
+        return values[0] if values else default
+
+    def qi(name, default=None):
+        raw = q(name)
+        if raw is None:
+            return default
+        try:
+            return int(raw)
+        except (TypeError, ValueError):
+            return default
+
+    if path == "/api/v18/overview":
+        return historical_service.overview()
+    if path == "/api/v18/providers":
+        return {"providers": historical_service.providers()}
+    if path == "/api/v18/coverage":
+        return historical_service.coverage()
+    if path == "/api/v18/quality":
+        return historical_service.quality()
+    if path == "/api/v18/licensing":
+        return historical_service.licensing()
+    if path == "/api/v18/ingestion/runs":
+        return {"runs": historical_service.runs(limit=qi("limit", 20))}
+    if path == "/api/v18/ingestion/run":
+        run_id = q("run_id")
+        if not run_id:
+            raise ValueError("run_id query parameter is required")
+        run = historical_service.run(run_id)
+        if run is None:
+            raise ValueError(f"unknown ingestion run {run_id!r}")
+        return {"run": run}
+    raise ValueError(f"unknown V1.8 route {path}")
+
+
+def _v18_post(historical_service, path: str, payload: dict) -> dict:
+    """V1.8 actions: licensing gate checks and synthetic Dataset B ingestion
+    into the sidecar historical store (never the live market store). No
+    licensed/real provider can be invoked: none is configured, and the gate
+    denies training-class purposes without EXPLICITLY_ALLOWED terms."""
+    if path == "/api/v18/gate/check":
+        provider_id = str(payload.get("provider_id") or "")
+        purpose = str(payload.get("purpose") or "")
+        if not provider_id or not purpose:
+            raise ValueError("provider_id and purpose are required")
+        return historical_service.gate_check(provider_id, purpose)
+    if path == "/api/v18/ingest/dataset-b":
+        timeframe = str(payload.get("timeframe") or "1d")
+        instrument_id = payload.get("instrument_id") or None
+        limit = payload.get("limit")
+        return historical_service.ingest_dataset_b(
+            timeframe=timeframe,
+            instrument_id=str(instrument_id) if instrument_id else None,
+            limit=int(limit) if limit is not None else None,
+        )
+    raise ValueError(f"unknown V1.8 POST route {path}")
+
+
+def make_server(service: MarketDataService, host: str, port: int, asset_service=None, cross_service=None, research_service=None, decision_service=None, historical_service=None) -> ThreadingHTTPServer:
+    return ThreadingHTTPServer((host, port), make_handler(service, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service))
 
 
 def _ticker(service: MarketDataService, stop: threading.Event, interval: float = 0.1) -> None:
@@ -508,7 +579,10 @@ def main() -> int:
     from decision_engine.service import DecisionIntelligenceService
 
     decision_service = DecisionIntelligenceService(db_path=args.db)
-    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service)
+    from historical_data.service import HistoricalDataService
+
+    historical_service = HistoricalDataService(db_path=args.db)
+    server = make_server(service, args.host, args.port, asset_service=asset_service, cross_service=cross_service, research_service=research_service, decision_service=decision_service, historical_service=historical_service)
     stop = threading.Event()
     ticker = threading.Thread(target=_ticker, args=(service, stop), daemon=True)
     ticker.start()
