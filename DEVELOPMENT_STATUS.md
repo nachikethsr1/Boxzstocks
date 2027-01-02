@@ -365,3 +365,30 @@ Status: **implemented and locally verified** (CI run `53238111156 (4/4 jobs pass
   timestamps), zero dataset defects. Report:
   `reports/data_preparation/STOCKMIND_DATA_PREPARATION_REPORT.md`.
   No engine code changed; no version started.
+
+## STOCKMIND V1.8 — historical data infrastructure
+
+- Built on V1.7 (`b87e4ea`). New `historical_data/` package extending the
+  V1.5 provider registry: modular adapters (Dataset B synthetic, mock,
+  user_csv wrapper, licensed-provider capability-only — fetch raises),
+  exchange-qualified instrument mapping over Dataset C (23 instruments;
+  ambiguity-safe resolution, NSE/BSE never merged, persisted engine-symbol
+  minting), timestamp/session engine over Dataset C calendars (2027;
+  UNKNOWN honesty outside; future/grid rejection), auditable corporate-
+  action adjustment (adjusted series separate in provenance store; raw
+  prices never overwritten), per-record provenance + licensing gates
+  (training requires EXPLICITLY_ALLOWED or a recorded approval), and an
+  idempotent/resumable ingestion pipeline with conflict quarantine writing
+  to sidecar stores only (live `market.db` schema/contents untouched).
+- Replay compatibility proven on synthetic Dataset B: daily + 5m
+  chronological, prefix/no-leakage, multi-instrument isolation,
+  missing/stale/duplicate/closure handling. No real data held or fetched —
+  Dataset A remains research-only; Dataset B stays labelled synthetic.
+- Dashboard: Historical Data Management section (datasets & coverage,
+  providers & licensing, ingestion & quality) over new `/api/v18/*`
+  endpoints (additive dispatch in `data/rest_api.py`).
+- Tests executed locally 2027-01-02: V1.8 suite 84/84 PASS; regression
+  suites all OK (data 27, v13 33, v14 36, v15 34, v16 30); dashboard
+  `npm run build` OK; live `/api/v18` smoke OK on a throwaway DB.
+  Report: `reports/v18/V1_8_COMPLETION_REPORT.md`.
+  CI: pending at commit time (see follow-up status entry).
