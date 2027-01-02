@@ -394,3 +394,43 @@ Status: **implemented and locally verified** (CI run `53238111156 (4/4 jobs pass
   CI: runs 53314644931 + 53314648627 on `83d649f` — 4/4 jobs pass each
   (Rust, Python incl. the new V1.8 suite, TypeScript dashboard, C++
   engine). This status-only follow-up re-runs CI on the same code.
+
+## STOCKMIND V1.9 — adversarial validation of the V1.8 infrastructure
+
+- Built on V1.8 (`24245d4`). Validation-focused release: no redesign, no new
+  data sources. Baseline audit first (`reports/v19/BASELINE_V18_AUDIT.md`,
+  probes P1–P5), then a 31-scenario adversarial suite
+  (`historical_data/validation.py`, synthetic fixtures only, persisted runs
+  in provenance `validation_runs`) covering raw-vs-adjusted, corporate
+  actions/replay, missing 5m intervals, provider conflicts, late/out-of-order
+  data, ML leakage, end-to-end chains, and performance/reproducibility.
+- Twelve defects fixed (D1–D12): early-close/`SCHEDULED_OPEN` session
+  misclassification (1,004 rows), daily-bar probe false gaps, duplicate
+  corporate-action double-application (25.0 → 50.0), missing announcement
+  gating (future-action leakage), undetected adjusted/unadjusted basis
+  mixing, silent first-wins provider conflicts (now opt-in `provider_priority`
+  with logged supersession, default quarantine), 63-bar train/test purge
+  overlap (now 0), payload-keys-as-features leakage in `compare_models`
+  (now catalog whitelist), silent gap bridging in features (now emitted +
+  strict mode), non-monotonic decision `_last`, resume re-applying stored
+  limit (0 further records), global out-of-order counting (now per-stream).
+  Plus an FD leak: all 7 stores' `_connect()` never closed connections
+  (`with conn:` commits only) — now closing context managers; measured FD
+  delta 0 over 9,000 ops. Full register:
+  `reports/v19/V1_9_ARCHITECTURE_REVIEW.md`.
+- `/api/v19/*` endpoints (overview / latest / POST run) appended to
+  `data/rest_api.py`; dashboard V1.9 Validation Center (synthetic-labelled,
+  failed scenarios shown, per-scenario exact evidence). Stage reports 1–6
+  and 8 under `reports/v19/`; benchmark measured, not claimed (945.2 ingest
+  rec/s, 85,964.4 replay bars/s on sandbox hardware, deterministic hash).
+- Tests executed locally: `tests/v19` 70/70 OK; regression data 27, v13 33,
+  v14 36, v15 34, v16 30, v18 84, intelligence 45 — 359 Python tests OK;
+  C++ 69/69; dashboard build OK (92 modules); live `/api/v19` smoke 31/31.
+  No assertions weakened; three V1.9 test-expectation bugs corrected
+  (ET/UTC session times, staleness boundary, documented rename tolerance).
+  Report: `reports/v19/V1_9_COMPLETION_REPORT.md`.
+  CI: run 53337203881 on `cd69d45` failed in 0s (workflow-file error —
+  unquoted colon-space in the new V1.9 step name); fixed by quoting.
+  Runs 53337277479 (push) + 53337288105 (PR) on `c0b333a` — 4/4 jobs pass
+  each (Rust, Python incl. the new V1.9 suite, TypeScript dashboard, C++).
+  This status-only follow-up re-runs CI on the same code.

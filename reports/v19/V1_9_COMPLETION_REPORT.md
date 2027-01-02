@@ -32,9 +32,12 @@ data sources, no real market data.
 - **REST smoke:** `GET /api/v19/overview`, `GET /api/v19/validation/latest`
   (never-run shape), `POST /api/v19/validation/run` → run
   `VAL_11CA708656794049`, **31/31 passed**, persisted and re-readable.
-- **CI:** V1.9 discover step added to `.github/workflows/ci.yml`; remote
-  run IDs are recorded in the session close-out message (exact hash + CI
-  results reported there). No test was weakened or deleted to achieve green —
+- **CI:** V1.9 discover step added to `.github/workflows/ci.yml`. Run
+  `53337203881` on `cd69d45` failed at 0s on a workflow-file error (unquoted
+  `: ` in the new step's name) — fixed by quoting. Runs `53337277479`
+  (push) + `53337288105` (PR) on `c0b333a`: **4/4 jobs pass each** (Rust,
+  Python incl. the V1.9 suite, TypeScript dashboard, C++). No test was
+  weakened or deleted to achieve green —
   three V1.9 test-expectation bugs were corrected (ET/UTC session times,
   staleness threshold semantics, documented rename tolerance) and twelve
   genuine code defects (D1–D12) plus one resource leak were fixed.
