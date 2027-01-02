@@ -391,4 +391,6 @@ Status: **implemented and locally verified** (CI run `53238111156 (4/4 jobs pass
   suites all OK (data 27, v13 33, v14 36, v15 34, v16 30); dashboard
   `npm run build` OK; live `/api/v18` smoke OK on a throwaway DB.
   Report: `reports/v18/V1_8_COMPLETION_REPORT.md`.
-  CI: pending at commit time (see follow-up status entry).
+  CI: runs 53314644931 + 53314648627 on `83d649f` — 4/4 jobs pass each
+  (Rust, Python incl. the new V1.8 suite, TypeScript dashboard, C++
+  engine). This status-only follow-up re-runs CI on the same code.
