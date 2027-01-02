@@ -20,6 +20,7 @@ import V14Center from "./components/v14/V14Center";
 import V15Center from "./components/v15/V15Center";
 import V16Center from "./components/v16/V16Center";
 import V18Center from "./components/v18/V18Center";
+import V19Center from "./components/v19/V19Center";
 import PortfolioPanel from "./components/PortfolioPanel";
 import ModePanel from "./components/ModePanel";
 import TradesTable from "./components/TradesTable";
@@ -355,6 +356,7 @@ export default function App() {
               <V15Center />
               <V16Center />
               <V18Center />
+              <V19Center />
             </section>
           </main>
         </>

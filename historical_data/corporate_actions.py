@@ -166,7 +166,7 @@ class AdjustmentEngine:
             return pf, 1.0, "rights_terp", f"TERP=({prev_close:g}+{ratio:g}*{sub:g})/(1+{ratio:g})={terp:.10g} factor={pf:.10g}"
         if etype in _RENAME_TYPES:
             return 1.0, 1.0, "symbol_change_no_price_adjustment", f"{event.old_symbol or '?'}->{event.new_symbol or '?'}; prices unchanged"
-        return 1.0, 1.0, "no_price_adjustment", f"{etype} recorded for audit; no price factor applied"
+        return 1.0, 1.0, "no_price_adjustment", f"UNSUPPORTED event type {etype}: recorded for audit; no price factor applied — verify the type is understood before trusting any adjusted series"
 
     def apply(self, candles: list[dict], events: list[CorporateActionEvent],
               as_of_ts: int | None = None):
