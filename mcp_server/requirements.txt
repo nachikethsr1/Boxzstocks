@@ -1,0 +1,3 @@
+# MCP server dependencies. The data service itself uses only the stdlib.
+# mcp 2.x renamed FastMCP -> MCPServer; server.py supports both.
+mcp>=1.0,<3

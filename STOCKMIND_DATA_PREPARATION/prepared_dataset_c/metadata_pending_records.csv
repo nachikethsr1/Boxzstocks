@@ -1,0 +1,7 @@
+table,record_id,verification_status,pending_fields,action
+instruments.csv,EQ:XNSE:WIPRO,SOURCE_PENDING,symbol;company_name;isin_if_applicable;sector;industry;listing_status,preserved verbatim; never upgraded
+instruments.csv,IDX:XBOM:SENSEX,SOURCE_PENDING,symbol;company_name,preserved verbatim; never upgraded
+instruments.csv,IDX:SPDJI:SPX,SOURCE_PENDING,symbol,preserved verbatim; never upgraded
+companies.csv,CO-WIPRO,SOURCE_PENDING,legal_company_name;sector;industry;official_website;investor_relations_url;official_source_url,preserved verbatim; never upgraded
+corporate_events.csv,EQ:XNSE:RELIANCE,SOURCE_PENDING,,preserved verbatim; never upgraded
+data_sources.csv,SRC-09,SOURCE_PENDING,,preserved verbatim; never upgraded

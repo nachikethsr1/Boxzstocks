@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "BALANCED",
+  "description": "Balanced simulated strategy: considers trend, volume and volatility with moderate confirmation.",
+  "min_signal_strength": 0.50,
+  "min_prediction_confidence": 0.50,
+  "max_uncertainty": 0.75,
+  "target_position_fraction": 0.10,
+  "trade_cooldown_ticks": 10,
+  "require_trend_agreement": true,
+  "allow_mean_reversion_trades": true,
+  "max_trades_per_symbol": 60,
+  "prime_adaptation_enabled": false
+}

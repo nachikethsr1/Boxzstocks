@@ -1,0 +1,62 @@
+{
+  "generated": "2027-01-02",
+  "task": "STOCKMIND V1.7 Dataset A existing-package inspection (Stage 0 inventory)",
+  "drive_census": {
+    "accessible_files_total": 3,
+    "method": "list_files corpora=allDrives include_items_from_all_drives=true trashed=false; root listing; trash listing (0); shared drives list (0); name searches for DATASET_A / DATASET / Dataset / STOCKMIND / V17; fullText search 'Dataset A'",
+    "conclusion": "No Dataset A folder exists in the accessible Drive. Exactly one Dataset A candidate exists: the provider-research/licensing guide markdown. The ZIP is the Dataset B+C archive (audited in commit 4fe806f). The third file is unrelated and excluded."
+  },
+  "files": [
+    {
+      "drive_id": "16DK040NFQ30dHVjENfvKYTKq0w8mrkrB",
+      "name": "Navigating Financial Data Licensing_ A Compliance-First Guide to Selecting Providers for AI Stock Market Modeling.md",
+      "mime_type": "text/markdown",
+      "size_bytes": 59891,
+      "md5": "534e432b57df415c7fef5c44a8c4755f",
+      "version": "4",
+      "created_time": "2027-01-02T07:26:26.704Z",
+      "modified_time": "2027-01-02T07:27:26.569Z",
+      "parents": ["0AF3eAld7pCxvUk9PVA"],
+      "owner": "Nachiketh S R (nachikethsr1@gmail.com)",
+      "visibility": "PRIVATE",
+      "role": "DATASET_A_PACKAGE_ORIGINAL",
+      "repo_mirror": "google_drive/Navigating Financial Data Licensing_ A Compliance-First Guide to Selecting Providers for AI Stock Market Modeling.md",
+      "repo_mirror_md5_verified": true,
+      "repo_mirror_commit": "4fe806f",
+      "contains_market_data": false,
+      "contains_schemas": false,
+      "contains_manifests": false,
+      "structure": "5 sections: US provider evaluation; Indian provider evaluation; AI/ML licensing comparative analysis; technical capabilities; final recommendations. 5 embedded comparison tables. Inline numeric citations [n] without a bibliography."
+    },
+    {
+      "drive_id": "1gzTOyLTzdUErTpPvc2rQhFqvc1RdlL1v",
+      "name": "STOCKMIND_V17_DATASETS.zip",
+      "mime_type": "application/zip",
+      "size_bytes": 1236063,
+      "md5": "5160ea499633405394f5b79ccc73513c",
+      "modified_time": "2027-01-02T07:27:27.901Z",
+      "parents": ["0AF3eAld7pCxvUk9PVA"],
+      "role": "DATASET_B_C_ARCHIVE__NOT_DATASET_A",
+      "repo_mirror": "google_drive/STOCKMIND_V17_DATASETS.zip",
+      "handling": "Excluded from Dataset A by content (Dataset B synthetic + Dataset C metadata). Audited and integrated in commit 4fe806f; not re-opened for this task."
+    },
+    {
+      "drive_id": "1YVu6PpZOkkvWedlYhY13oMiAeWOmSIhB",
+      "name": "Large World and Performance Skill Library",
+      "mime_type": "text/markdown",
+      "size_bytes": 15194,
+      "modified_time": "2026-12-23T17:31:37.545Z",
+      "parents": ["0AF3eAld7pCxvUk9PVA"],
+      "role": "UNRELATED__EXCLUDED",
+      "handling": "Not a STOCKMIND dataset artefact by name/content. Excluded; not read for this task."
+    }
+  ],
+  "package_designation": {
+    "dataset": "A",
+    "nature": "provider research + licensing analysis ONLY",
+    "actual_historical_records_present": false,
+    "note": "The original guide's own title frames it as a licensing guide. It must never be cited as market data, depth evidence, or a data delivery."
+  },
+  "originals_preserved": true,
+  "originals_note": "Drive files were listed and read only. No Drive file was modified, moved, renamed, or deleted. Corrections live exclusively in datasets/dataset_a/."
+}

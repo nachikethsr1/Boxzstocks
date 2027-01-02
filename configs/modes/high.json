@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "HIGH",
+  "description": "Aggressive simulated strategy: evaluates more opportunities, retains strict loss limits from global config.",
+  "min_signal_strength": 0.35,
+  "min_prediction_confidence": 0.40,
+  "max_uncertainty": 0.90,
+  "target_position_fraction": 0.18,
+  "trade_cooldown_ticks": 3,
+  "require_trend_agreement": false,
+  "allow_mean_reversion_trades": true,
+  "max_trades_per_symbol": 200,
+  "prime_adaptation_enabled": false
+}

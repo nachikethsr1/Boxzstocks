@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "check": "required_files_exist",
+      "detail": "all 12 present",
+      "status": "PASS"
+    },
+    {
+      "check": "csv_headers_exact",
+      "detail": "4/4 headers exact, all parse",
+      "status": "PASS"
+    },
+    {
+      "check": "no_market_data_columns",
+      "detail": "no OHLCV-shaped columns in any package CSV",
+      "status": "PASS"
+    },
+    {
+      "check": "licensing_status_vocabulary",
+      "detail": "rows=59 bad_status=[] bad_url=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "comparison_status_vocabulary",
+      "detail": "providers=13 bad=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "coverage_matches_dataset_c",
+      "detail": "coverage_rows=23 dataset_c_rows=23 mismatch=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "package_contains_no_data_files",
+      "detail": "only .md/.csv/.json/.py/.txt present",
+      "status": "PASS"
+    },
+    {
+      "check": "provenance_manifest_and_original_hash",
+      "detail": "drive_md5=534e432b57df415c7fef5c44a8c4755f local_mirror_md5=534e432b57df415c7fef5c44a8c4755f role=DATASET_A_PACKAGE_ORIGINAL",
+      "status": "PASS"
+    },
+    {
+      "check": "original_mirror_complete",
+      "detail": "sections_present=5/5 absent=[]",
+      "status": "PASS"
+    },
+    {
+      "check": "readme_no_market_data_banner",
+      "detail": "banner present",
+      "status": "PASS"
+    },
+    {
+      "check": "sha256_manifest",
+      "detail": "listed=12 problems=none",
+      "status": "PASS"
+    }
+  ],
+  "generated_date": "2027-01-02",
+  "package": "datasets/dataset_a",
+  "summary": {
+    "fail": 0,
+    "pass": 11,
+    "total": 11
+  },
+  "validator": "validation/validate_dataset_a_package.py"
+}

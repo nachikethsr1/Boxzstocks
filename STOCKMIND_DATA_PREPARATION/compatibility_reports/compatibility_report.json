@@ -1,0 +1,642 @@
+{
+ "raw_validate_candle_error": "invalid symbol 'SYN:XSYN:F0001'",
+ "raw_parser_no_default_symbol": {
+  "accepted": 0,
+  "rejected_sample": [
+   {
+    "line": 2,
+    "error": "invalid symbol ''"
+   },
+   {
+    "line": 3,
+    "error": "invalid symbol ''"
+   }
+  ]
+ },
+ "raw_parser_forced_symbol": {
+  "accepted": 22680,
+  "rejected_sample": [],
+  "out_of_order_rows": 188,
+  "quality_forced_by_parser": "observed",
+  "source_forced_by_parser": "historical"
+ },
+ "store_ingest": {
+  "db_path_isolated": "/tmp/stockmind_audit_4q7nngbl/compat_test.db",
+  "daily_first_add": {
+   "accepted": 22680,
+   "duplicates_ignored": 0
+  },
+  "daily_rejected": 0,
+  "five_first_add": {
+   "accepted": 40749,
+   "duplicates_ignored": 0
+  },
+  "five_rejected": 0,
+  "daily_readd_idempotency": {
+   "accepted": 0,
+   "duplicates_ignored": 22680
+  },
+  "conflict_probe_flipped_close": {
+   "add_result": {
+    "accepted": 0,
+    "duplicates_ignored": 1
+   },
+   "stored_close_unchanged": true,
+   "note": "INSERT OR IGNORE: first-wins, conflict silently counted as duplicate (no error surfaced)"
+  },
+  "total_rows": 63429,
+  "rows_by_timeframe": {
+   "1d": 22680,
+   "5m": 40749
+  }
+ },
+ "retrieval": {
+  "symbols": 189,
+  "daily_bar_count_distribution": {
+   "120": 189
+  },
+  "five_bar_count_distribution": {
+   "216": 186,
+   "191": 3
+  },
+  "timeframes_for_sample": [
+   "1d",
+   "5m"
+  ]
+ },
+ "resample_5m_to_1d": {
+  "sample_symbol": "SYNTHF0001",
+  "input_5m_bars": 216,
+  "complete_daily_buckets": 0,
+  "resample_report": {
+   "accepted": 0,
+   "dropped_incomplete_buckets": 3,
+   "from": "5m",
+   "to": "1d"
+  },
+  "store_resample_to_result": {
+   "symbol": "SYNTHF0001",
+   "from": "1h",
+   "to": "1d",
+   "accepted": 0,
+   "dropped_incomplete_buckets": 0,
+   "inserted": 0,
+   "duplicates_ignored": 0
+  },
+  "note": "Dataset B 5m covers 3 sessions/scenario; repo resampler emits only complete 288-bar UTC days -> 0 by design. Import daily bars natively."
+ },
+ "quality_evaluator_daily": {
+  "duplicate_bars": {
+   "valid": 189
+  },
+  "grid_alignment": {
+   "valid": 189
+  },
+  "missing_bars_grid": {
+   "unverified": 189
+  },
+  "provenance_labels": {
+   "valid": 189
+  },
+  "row_validation": {
+   "valid": 189
+  },
+  "suspicious_price_jumps": {
+   "valid": 183,
+   "warning": 6
+  },
+  "timestamp_ordering": {
+   "valid": 189
+  },
+  "zero_volume_streaks": {
+   "valid": 189
+  },
+  "suspicious_jump_warning_symbols": [
+   "SYNTHF0172",
+   "SYNTHF0173",
+   "SYNTHF0174",
+   "SYNTHF0175",
+   "SYNTHF0176",
+   "SYNTHF0177"
+  ]
+ },
+ "v16_features_daily": {
+  "warmup_complete_at_bar119": 189,
+  "of_symbols": 189,
+  "first_warm_bar_index_distribution": {
+   "50": 189
+  },
+  "present_feature_count_at_119_minmax": [
+   30,
+   30
+  ],
+  "condition_label_at_59": {
+   "mixed": 51,
+   "ranging": 112,
+   "trending_up": 13,
+   "overextended_down": 1,
+   "overextended_up": 3,
+   "trending_down": 9
+  },
+  "condition_label_at_119": {
+   "low_volatility": 33,
+   "overextended_up": 5,
+   "overextended_down": 7,
+   "trending_down": 11,
+   "ranging": 67,
+   "high_volatility_stress": 30,
+   "trending_up": 16,
+   "mixed": 20
+  }
+ },
+ "v16_replay_smoke": {
+  "SCN-0001": {
+   "symbol": "SYNTHF0001",
+   "scalars": {
+    "replay_id": "RPL_E3ACDEF4AE128896",
+    "status": "ok",
+    "symbol": "SYNTHF0001",
+    "timeframe": "1d",
+    "horizon": 12,
+    "dataset_hash": "0444a0b1f22ecce04005f31d4f26d11d48af1c4c17123dc5a518456a51a55ecc",
+    "policy.buy_threshold": 0.45,
+    "policy.sell_threshold": 0.45,
+    "policy.horizon": 12,
+    "policy.observation_only": false,
+    "policy.max_vol_percentile_for_entry": 0.95,
+    "policy.overextension_distance": 0.15,
+    "policy.model_version": "rule-policy-1.6.0",
+    "policy.policy_version": "1.6.0",
+    "config.initial_balance": 10000.0,
+    "config.commission_bps": 5.0,
+    "config.slippage_bps": 5.0,
+    "config.spread_bps": 0.0,
+    "config.min_commission": 0.0,
+    "config.execution_delay_bars": 1,
+    "config.max_exposure": 0.95,
+    "config.rebalance_band_fraction": 0.001,
+    "final_state": "SIMULATED_POSITION_OPEN",
+    "evaluation.horizon": 12,
+    "evaluation.decision_counts.WAIT": 48,
+    "evaluation.decision_counts.BUY": 1,
+    "evaluation.decision_counts.HOLD": 47,
+    "evaluation.total_decisions": 96,
+    "evaluation.directional_n": 1,
+    "evaluation.directional_accuracy": 1.0,
+    "evaluation.buy_precision": 1.0,
+    "evaluation.buy_recall_vs_up_moves": 0.0222,
+    "evaluation.scenario_brier_mean": null,
+    "evaluation.subsequent_returns_by_decision.BUY.n": 1,
+    "evaluation.subsequent_returns_by_decision.BUY.mean_log_return": 0.084848,
+    "evaluation.subsequent_returns_by_decision.BUY.median_log_return": 0.084848,
+    "evaluation.subsequent_returns_by_decision.HOLD.n": 37,
+    "evaluation.subsequent_returns_by_decision.HOLD.mean_log_return": 0.089017,
+    "evaluation.subsequent_returns_by_decision.HOLD.median_log_return": 0.089247,
+    "evaluation.subsequent_returns_by_decision.WAIT.n": 7,
+    "evaluation.subsequent_returns_by_decision.WAIT.mean_log_return": 0.085637,
+    "evaluation.subsequent_returns_by_decision.WAIT.median_log_return": 0.089583,
+    "evaluation.accuracy_by_condition.trending_up.n_directional": 1,
+    "evaluation.accuracy_by_condition.trending_up.accuracy": 1.0,
+    "evaluation.note": "Directional accuracy is NOT profitability: costs, exposure and drawdown are accounted separately (simulated-position metrics).",
+    "accounting.total_return": 0.5164065132,
+    "accounting.final_equity": 15164.065132,
+    "accounting.trade_count": 16,
+    "accounting.benchmark_buy_and_hold_return": 0.5708755778999999,
+    "accounting.max_drawdown": -0.008456792492999687,
+    "accounting.sharpe": 8.840387335605316,
+    "metrics.status": "ok",
+    "metrics.assumptions.risk_free_annual": 0.0,
+    "metrics.assumptions.bars_per_year": 252,
+    "metrics.assumptions.timeframe": "1d",
+    "metrics.assumptions.annualisation": "252 trading days; session lengths per features.BARS_PER_YEAR",
+    "metrics.assumptions.var_method": "historical empirical quantiles of bar returns (\u2265100 required)",
+    "metrics.performance.total_return": 0.5164065132,
+    "metrics.performance.annualised_return": 1.3972473452338368,
+    "metrics.performance.benchmark_total_return": 0.5708755778999999,
+    "metrics.performance.excess_vs_benchmark": -0.0544690646999999,
+    "metrics.performance.trade_count": 16,
+    "metrics.performance.round_trips": 1,
+    "metrics.performance.win_rate": 0.0,
+    "metrics.performance.average_gain": null,
+    "metrics.performance.average_loss": -9483.55159702494,
+    "metrics.performance.profit_factor": 0.0,
+    "metrics.performance.turnover_fraction_of_initial": null,
+    "metrics.risk.max_drawdown": -0.008456792492999687,
+    "metrics.risk.max_drawdown_peak_index": 69,
+    "metrics.risk.max_drawdown_trough_index": 70,
+    "metrics.risk.max_drawdown_duration_bars": 2,
+    "metrics.risk.volatility_bar": 0.006329212429257872,
+    "metrics.risk.volatility_annualised": 0.10047313249629192,
+    "metrics.risk.downside_deviation_annualised": 0.03909623127775359,
+    "metrics.risk.sharpe": 8.840387335605316,
+    "metrics.risk.sortino": 22.718849849709855,
+    "metrics.risk.calmar": 165.2219025582621,
+    "metrics.risk.var_95_bar": 0.0033042228540809287,
+    "metrics.risk.var_99_bar": 0.007260208757267128,
+    "metrics.risk.cvar_95_bar": 0.006719397143681878,
+    "metrics.risk.exposure_bar_fraction": 0.48333333333333334,
+    "metrics.risk.benchmark_return_correlation": 0.6471369904923864,
+    "counts.decisions_created": 0,
+    "counts.decisions_total": 96,
+    "counts.skipped_not_fresh": 24,
+    "label": "SIMULATED replay on stored historical data \u2014 decisions are hypothetical research labels",
+    "n_records": 96
+   },
+   "deterministic_rerun_equal": true
+  },
+  "SCN-0095": {
+   "symbol": "SYNTHF0095",
+   "scalars": {
+    "replay_id": "RPL_987CDE54DDF231E8",
+    "status": "ok",
+    "symbol": "SYNTHF0095",
+    "timeframe": "1d",
+    "horizon": 12,
+    "dataset_hash": "be3a6977c76fc64ba50f70c1e80686a1f0bc765c8642d89c9b6ff71ee7197207",
+    "policy.buy_threshold": 0.45,
+    "policy.sell_threshold": 0.45,
+    "policy.horizon": 12,
+    "policy.observation_only": false,
+    "policy.max_vol_percentile_for_entry": 0.95,
+    "policy.overextension_distance": 0.15,
+    "policy.model_version": "rule-policy-1.6.0",
+    "policy.policy_version": "1.6.0",
+    "config.initial_balance": 10000.0,
+    "config.commission_bps": 5.0,
+    "config.slippage_bps": 5.0,
+    "config.spread_bps": 0.0,
+    "config.min_commission": 0.0,
+    "config.execution_delay_bars": 1,
+    "config.max_exposure": 0.95,
+    "config.rebalance_band_fraction": 0.001,
+    "final_state": "SIMULATED_POSITION_OPEN",
+    "evaluation.horizon": 12,
+    "evaluation.decision_counts.WAIT": 77,
+    "evaluation.decision_counts.BUY": 1,
+    "evaluation.decision_counts.HOLD": 19,
+    "evaluation.total_decisions": 97,
+    "evaluation.directional_n": 1,
+    "evaluation.directional_accuracy": 0.0,
+    "evaluation.buy_precision": 0.0,
+    "evaluation.buy_recall_vs_up_moves": 0.0,
+    "evaluation.scenario_brier_mean": null,
+    "evaluation.subsequent_returns_by_decision.BUY.n": 1,
+    "evaluation.subsequent_returns_by_decision.BUY.mean_log_return": -0.017386,
+    "evaluation.subsequent_returns_by_decision.BUY.median_log_return": -0.017386,
+    "evaluation.subsequent_returns_by_decision.HOLD.n": 9,
+    "evaluation.subsequent_returns_by_decision.HOLD.mean_log_return": 0.017043,
+    "evaluation.subsequent_returns_by_decision.HOLD.median_log_return": 0.022521,
+    "evaluation.subsequent_returns_by_decision.WAIT.n": 36,
+    "evaluation.subsequent_returns_by_decision.WAIT.mean_log_return": 0.018291,
+    "evaluation.subsequent_returns_by_decision.WAIT.median_log_return": 0.01131,
+    "evaluation.accuracy_by_condition.trending_up.n_directional": 1,
+    "evaluation.accuracy_by_condition.trending_up.accuracy": 0.0,
+    "evaluation.note": "Directional accuracy is NOT profitability: costs, exposure and drawdown are accounted separately (simulated-position metrics).",
+    "accounting.total_return": 0.0075261368999999245,
+    "accounting.final_equity": 10075.261369,
+    "accounting.trade_count": 3,
+    "accounting.benchmark_buy_and_hold_return": 0.10470162390000004,
+    "accounting.max_drawdown": -0.037338371399510906,
+    "accounting.sharpe": 0.2743352830894114,
+    "metrics.status": "ok",
+    "metrics.assumptions.risk_free_annual": 0.0,
+    "metrics.assumptions.bars_per_year": 252,
+    "metrics.assumptions.timeframe": "1d",
+    "metrics.assumptions.annualisation": "252 trading days; session lengths per features.BARS_PER_YEAR",
+    "metrics.assumptions.var_method": "historical empirical quantiles of bar returns (\u2265100 required)",
+    "metrics.performance.total_return": 0.0075261368999999245,
+    "metrics.performance.annualised_return": 0.015870326235690735,
+    "metrics.performance.benchmark_total_return": 0.10470162390000004,
+    "metrics.performance.excess_vs_benchmark": -0.09717548700000012,
+    "metrics.performance.trade_count": 3,
+    "metrics.performance.round_trips": 1,
+    "metrics.performance.win_rate": 1.0,
+    "metrics.performance.average_gain": 5.913833079166756,
+    "metrics.performance.average_loss": null,
+    "metrics.performance.profit_factor": null,
+    "metrics.performance.turnover_fraction_of_initial": null,
+    "metrics.risk.max_drawdown": -0.037338371399510906,
+    "metrics.risk.max_drawdown_peak_index": 99,
+    "metrics.risk.max_drawdown_trough_index": 104,
+    "metrics.risk.max_drawdown_duration_bars": 16,
+    "metrics.risk.volatility_bar": 0.004143522759727665,
+    "metrics.risk.volatility_annualised": 0.06577638464385265,
+    "metrics.risk.downside_deviation_annualised": 0.0853728816951114,
+    "metrics.risk.sharpe": 0.2743352830894114,
+    "metrics.risk.sortino": 0.2113643436133725,
+    "metrics.risk.calmar": 0.42504066569702126,
+    "metrics.risk.var_95_bar": 0.006561084730239197,
+    "metrics.risk.var_99_bar": 0.011495417851089896,
+    "metrics.risk.cvar_95_bar": 0.011795934967616791,
+    "metrics.risk.exposure_bar_fraction": 0.19166666666666668,
+    "metrics.risk.benchmark_return_correlation": 0.32962326918825174,
+    "counts.decisions_created": 0,
+    "counts.decisions_total": 97,
+    "counts.skipped_not_fresh": 23,
+    "label": "SIMULATED replay on stored historical data \u2014 decisions are hypothetical research labels",
+    "n_records": 97
+   },
+   "deterministic_rerun_equal": true
+  },
+  "SCN-0189": {
+   "symbol": "SYNTHF0189",
+   "scalars": {
+    "replay_id": "RPL_D7BA9EA795D773FC",
+    "status": "ok",
+    "symbol": "SYNTHF0189",
+    "timeframe": "1d",
+    "horizon": 12,
+    "dataset_hash": "096d54998429da419b97b68895ce123b3fca36d31d988f20e4698fbda6c7fec0",
+    "policy.buy_threshold": 0.45,
+    "policy.sell_threshold": 0.45,
+    "policy.horizon": 12,
+    "policy.observation_only": false,
+    "policy.max_vol_percentile_for_entry": 0.95,
+    "policy.overextension_distance": 0.15,
+    "policy.model_version": "rule-policy-1.6.0",
+    "policy.policy_version": "1.6.0",
+    "config.initial_balance": 10000.0,
+    "config.commission_bps": 5.0,
+    "config.slippage_bps": 5.0,
+    "config.spread_bps": 0.0,
+    "config.min_commission": 0.0,
+    "config.execution_delay_bars": 1,
+    "config.max_exposure": 0.95,
+    "config.rebalance_band_fraction": 0.001,
+    "final_state": "SIMULATED_POSITION_OPEN",
+    "evaluation.horizon": 12,
+    "evaluation.decision_counts.WAIT": 60,
+    "evaluation.decision_counts.BUY": 2,
+    "evaluation.decision_counts.HOLD": 33,
+    "evaluation.decision_counts.SELL": 1,
+    "evaluation.total_decisions": 96,
+    "evaluation.directional_n": 3,
+    "evaluation.directional_accuracy": 0.3333,
+    "evaluation.buy_precision": 0.5,
+    "evaluation.buy_recall_vs_up_moves": 0.04,
+    "evaluation.scenario_brier_mean": null,
+    "evaluation.subsequent_returns_by_decision.BUY.n": 2,
+    "evaluation.subsequent_returns_by_decision.BUY.mean_log_return": -0.01739,
+    "evaluation.subsequent_returns_by_decision.BUY.median_log_return": -0.01739,
+    "evaluation.subsequent_returns_by_decision.SELL.n": 1,
+    "evaluation.subsequent_returns_by_decision.SELL.mean_log_return": 0.054624,
+    "evaluation.subsequent_returns_by_decision.SELL.median_log_return": 0.054624,
+    "evaluation.subsequent_returns_by_decision.HOLD.n": 24,
+    "evaluation.subsequent_returns_by_decision.HOLD.mean_log_return": -0.009239,
+    "evaluation.subsequent_returns_by_decision.HOLD.median_log_return": -0.017927,
+    "evaluation.subsequent_returns_by_decision.WAIT.n": 19,
+    "evaluation.subsequent_returns_by_decision.WAIT.mean_log_return": 0.004604,
+    "evaluation.subsequent_returns_by_decision.WAIT.median_log_return": 0.018845,
+    "evaluation.accuracy_by_condition.mixed.n_directional": 1,
+    "evaluation.accuracy_by_condition.mixed.accuracy": 1.0,
+    "evaluation.accuracy_by_condition.trending_down.n_directional": 1,
+    "evaluation.accuracy_by_condition.trending_down.accuracy": 0.0,
+    "evaluation.accuracy_by_condition.trending_up.n_directional": 1,
+    "evaluation.accuracy_by_condition.trending_up.accuracy": 0.0,
+    "evaluation.note": "Directional accuracy is NOT profitability: costs, exposure and drawdown are accounted separately (simulated-position metrics).",
+    "accounting.total_return": -0.07601493780000002,
+    "accounting.final_equity": 9239.850622,
+    "accounting.trade_count": 10,
+    "accounting.benchmark_buy_and_hold_return": -0.0007220783000000397,
+    "accounting.max_drawdown": -0.1009697208,
+    "accounting.sharpe": -2.0475140891674735,
+    "metrics.status": "ok",
+    "metrics.assumptions.risk_free_annual": 0.0,
+    "metrics.assumptions.bars_per_year": 252,
+    "metrics.assumptions.timeframe": "1d",
+    "metrics.assumptions.annualisation": "252 trading days; session lengths per features.BARS_PER_YEAR",
+    "metrics.assumptions.var_method": "historical empirical quantiles of bar returns (\u2265100 required)",
+    "metrics.performance.total_return": -0.07601493780000002,
+    "metrics.performance.annualised_return": -0.15297467508772722,
+    "metrics.performance.benchmark_total_return": -0.0007220783000000397,
+    "metrics.performance.excess_vs_benchmark": -0.07529285949999998,
+    "metrics.performance.trade_count": 10,
+    "metrics.performance.round_trips": 3,
+    "metrics.performance.win_rate": 0.6666666666666666,
+    "metrics.performance.average_gain": 4394.612752773401,
+    "metrics.performance.average_loss": -8797.446193215677,
+    "metrics.performance.profit_factor": 0.9990655597671952,
+    "metrics.performance.turnover_fraction_of_initial": null,
+    "metrics.risk.max_drawdown": -0.1009697208,
+    "metrics.risk.max_drawdown_peak_index": 0,
+    "metrics.risk.max_drawdown_trough_index": 111,
+    "metrics.risk.max_drawdown_duration_bars": 119,
+    "metrics.risk.volatility_bar": 0.0050500284673429836,
+    "metrics.risk.volatility_annualised": 0.08016671663031723,
+    "metrics.risk.downside_deviation_annualised": 0.07330250557947025,
+    "metrics.risk.sharpe": -2.0475140891674735,
+    "metrics.risk.sortino": -2.2392479013547133,
+    "metrics.risk.calmar": -1.5150549479159026,
+    "metrics.risk.var_95_bar": 0.01019443630492869,
+    "metrics.risk.var_99_bar": 0.015606777501365592,
+    "metrics.risk.cvar_95_bar": 0.014765415194534559,
+    "metrics.risk.exposure_bar_fraction": 0.35833333333333334,
+    "metrics.risk.benchmark_return_correlation": 0.5258520120937908,
+    "counts.decisions_created": 0,
+    "counts.decisions_total": 96,
+    "counts.skipped_not_fresh": 24,
+    "label": "SIMULATED replay on stored historical data \u2014 decisions are hypothetical research labels",
+    "n_records": 96
+   },
+   "deterministic_rerun_equal": true
+  },
+  "TRADING_HALT_5m": {
+   "scenario": "SCN-0184",
+   "symbol": "SYNTHF0184",
+   "input_bars": 191,
+   "scalars": {
+    "replay_id": "RPL_EC513C9EBBE968CE",
+    "status": "ok",
+    "symbol": "SYNTHF0184",
+    "timeframe": "5m",
+    "horizon": 12,
+    "dataset_hash": "f6c2723748ade692648b5998ed1d16ca847c5a657a4887af0eb482f95b5587a3",
+    "policy.buy_threshold": 0.45,
+    "policy.sell_threshold": 0.45,
+    "policy.horizon": 12,
+    "policy.observation_only": false,
+    "policy.max_vol_percentile_for_entry": 0.95,
+    "policy.overextension_distance": 0.15,
+    "policy.model_version": "rule-policy-1.6.0",
+    "policy.policy_version": "1.6.0",
+    "config.initial_balance": 10000.0,
+    "config.commission_bps": 5.0,
+    "config.slippage_bps": 5.0,
+    "config.spread_bps": 0.0,
+    "config.min_commission": 0.0,
+    "config.execution_delay_bars": 1,
+    "config.max_exposure": 0.95,
+    "config.rebalance_band_fraction": 0.001,
+    "final_state": "SIMULATED_POSITION_OPEN",
+    "evaluation.horizon": 12,
+    "evaluation.decision_counts.WAIT": 146,
+    "evaluation.decision_counts.BUY": 1,
+    "evaluation.decision_counts.HOLD": 38,
+    "evaluation.total_decisions": 185,
+    "evaluation.directional_n": 1,
+    "evaluation.directional_accuracy": 0.0,
+    "evaluation.buy_precision": 0.0,
+    "evaluation.buy_recall_vs_up_moves": 0.0,
+    "evaluation.scenario_brier_mean": null,
+    "evaluation.subsequent_returns_by_decision.BUY.n": 1,
+    "evaluation.subsequent_returns_by_decision.BUY.mean_log_return": -0.002284,
+    "evaluation.subsequent_returns_by_decision.BUY.median_log_return": -0.002284,
+    "evaluation.subsequent_returns_by_decision.HOLD.n": 26,
+    "evaluation.subsequent_returns_by_decision.HOLD.mean_log_return": 2.3e-05,
+    "evaluation.subsequent_returns_by_decision.HOLD.median_log_return": 0.000295,
+    "evaluation.subsequent_returns_by_decision.WAIT.n": 96,
+    "evaluation.subsequent_returns_by_decision.WAIT.mean_log_return": -0.001016,
+    "evaluation.subsequent_returns_by_decision.WAIT.median_log_return": -0.000849,
+    "evaluation.accuracy_by_condition.low_volatility.n_directional": 1,
+    "evaluation.accuracy_by_condition.low_volatility.accuracy": 0.0,
+    "evaluation.note": "Directional accuracy is NOT profitability: costs, exposure and drawdown are accounted separately (simulated-position metrics).",
+    "accounting.total_return": -4.1409799999891916e-05,
+    "accounting.final_equity": 9999.585902,
+    "accounting.trade_count": 1,
+    "accounting.benchmark_buy_and_hold_return": -0.015513469800000013,
+    "accounting.max_drawdown": -0.005933364170947808,
+    "accounting.sharpe": -0.03879547018659018,
+    "metrics.status": "ok",
+    "metrics.assumptions.risk_free_annual": 0.0,
+    "metrics.assumptions.bars_per_year": 19656,
+    "metrics.assumptions.timeframe": "5m",
+    "metrics.assumptions.annualisation": "252 trading days; session lengths per features.BARS_PER_YEAR",
+    "metrics.assumptions.var_method": "historical empirical quantiles of bar returns (\u2265100 required)",
+    "metrics.performance.total_return": -4.1409799999891916e-05,
+    "metrics.performance.annualised_return": -0.0042525441653414875,
+    "metrics.performance.benchmark_total_return": -0.015513469800000013,
+    "metrics.performance.excess_vs_benchmark": 0.01547206000000012,
+    "metrics.performance.trade_count": 1,
+    "metrics.performance.round_trips": 0,
+    "metrics.performance.win_rate": null,
+    "metrics.performance.average_gain": null,
+    "metrics.performance.average_loss": null,
+    "metrics.performance.profit_factor": null,
+    "metrics.performance.turnover_fraction_of_initial": null,
+    "metrics.risk.max_drawdown": -0.005933364170947808,
+    "metrics.risk.max_drawdown_peak_index": 154,
+    "metrics.risk.max_drawdown_trough_index": 174,
+    "metrics.risk.max_drawdown_duration_bars": 36,
+    "metrics.risk.volatility_bar": 0.0004391198798686387,
+    "metrics.risk.volatility_annualised": 0.06156454451562833,
+    "metrics.risk.downside_deviation_annualised": 0.09293368627997843,
+    "metrics.risk.sharpe": -0.03879547018659018,
+    "metrics.risk.sortino": -0.025700319732411422,
+    "metrics.risk.calmar": -0.7167172017122585,
+    "metrics.risk.var_95_bar": 0.0004066780961107963,
+    "metrics.risk.var_99_bar": 0.001492507384442109,
+    "metrics.risk.cvar_95_bar": 0.0012594401254648613,
+    "metrics.risk.exposure_bar_fraction": 0.19895287958115182,
+    "metrics.risk.benchmark_return_correlation": 0.30557296649577004,
+    "counts.decisions_created": 0,
+    "counts.decisions_total": 185,
+    "counts.skipped_not_fresh": 6,
+    "label": "SIMULATED replay on stored historical data \u2014 decisions are hypothetical research labels",
+    "n_records": 185
+   }
+  }
+ },
+ "event_processor": {
+  "price_less_events_skipped_by_candle_centric_processor": 0,
+  "note": "MARKET_OPEN/CLOSE/HALT/RESUME rows without last_trade_price cannot be fed as price observations; a consumer adapter must handle session events separately.",
+  "duplicate_events_classified_evaluating": 0,
+  "classifications_default_config_by_type": {
+   "ASK_CHANGES": {
+    "new": 438
+   },
+   "BID_CHANGES": {
+    "new": 438
+   },
+   "DELAYED_OBSERVATIONS": {
+    "new": 438
+   },
+   "DUPLICATE_EVENTS": {
+    "new": 438,
+    "stale": 36
+   },
+   "MISSING_EVENTS": {
+    "new": 401,
+    "unchanged_price": 1
+   },
+   "NEW_TRADE_EVENT": {
+    "new": 438
+   },
+   "OUT_OF_ORDER_EVENTS": {
+    "new": 378,
+    "stale": 30,
+    "missing_observation_gap": 30
+   },
+   "QUOTE_WITHOUT_TRADE": {
+    "new": 498
+   },
+   "SPREAD_CONTRACTION": {
+    "new": 438
+   },
+   "SPREAD_EXPANSION": {
+    "new": 438
+   },
+   "STALE_OBSERVATIONS": {
+    "new": 345,
+    "stale": 3,
+    "missing_observation_gap": 3
+   },
+   "TRADES_SAME_PRICE": {
+    "new": 513
+   }
+  },
+  "classifications_stale30_config_by_type": {
+   "ASK_CHANGES": {
+    "new": 438
+   },
+   "BID_CHANGES": {
+    "new": 438
+   },
+   "DELAYED_OBSERVATIONS": {
+    "new": 393,
+    "stale": 45
+   },
+   "DUPLICATE_EVENTS": {
+    "new": 438,
+    "stale": 36
+   },
+   "MISSING_EVENTS": {
+    "new": 401,
+    "unchanged_price": 1
+   },
+   "NEW_TRADE_EVENT": {
+    "new": 438
+   },
+   "OUT_OF_ORDER_EVENTS": {
+    "new": 378,
+    "stale": 30,
+    "missing_observation_gap": 30
+   },
+   "QUOTE_WITHOUT_TRADE": {
+    "new": 498
+   },
+   "SPREAD_CONTRACTION": {
+    "new": 438
+   },
+   "SPREAD_EXPANSION": {
+    "new": 438
+   },
+   "STALE_OBSERVATIONS": {
+    "new": 345,
+    "stale": 3,
+    "missing_observation_gap": 3
+   },
+   "TRADES_SAME_PRICE": {
+    "new": 513
+   }
+  },
+  "note_stale": "Default stale threshold = 2x5m step = 600s: DELAYED_OBSERVATIONS lags (30-120s) classify as new. stale_after_seconds is consumer-configurable without engine changes."
+ },
+ "instruments_dataset_c": {
+  "repo_registry_size": 203,
+  "find_NVDA_bare": "NVDA",
+  "find_EQ_XNAS_NVDA_datasetc_id": null,
+  "dataset_c_symbols_passing_repo_regex": 23,
+  "dataset_c_instruments": 23,
+  "note": "Repo registry is keyed by internal catalogue ids (SYNTH_*/bare tickers) built from data/assets/catalog.json; Dataset C qualified ids (EQ:XNAS:NVDA) need an adapter mapping (exchange_code,symbol)->internal_id. No such loader exists today; Dataset C fields map cleanly (symbol/exchange/currency verified in audit)."
+ }
+}

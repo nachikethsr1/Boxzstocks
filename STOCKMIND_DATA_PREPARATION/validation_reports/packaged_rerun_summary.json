@@ -1,0 +1,20 @@
+{
+  "note": "Packaged validators rerun 2027-01-02 in a sandbox copy (/tmp/pkgtest) so pristine extracted files were never overwritten. Local numpy 2.4.6; generation manifest pins numpy 2.5.4.",
+  "dataset_b": {
+    "checks_passed": 52, "checks_total": 53,
+    "failed_checks": ["seed_reproducibility_byte_identical"],
+    "failed_files": ["synthetic_5m_ohlcv.csv", "synthetic_daily_ohlcv.csv", "synthetic_data_quality_cases.csv", "synthetic_observation_events.csv"],
+    "regeneration_drift_vs_shipped": {
+      "synthetic_daily_ohlcv.csv": {"rows": "22680/22680 same keys", "open_differing_rows": 0, "close_differing_rows": 0, "high_differing_rows": 2593, "low_differing_rows": 2595, "volume_differing_rows": 2540},
+      "synthetic_5m_ohlcv.csv": {"rows": "40749/40749 same keys", "open_differing_rows": 5266, "close_differing_rows": 5266, "high_differing_rows": 5343, "low_differing_rows": 5341, "volume_differing_rows": 5363},
+      "synthetic_market_regimes.csv": "byte-identical",
+      "synthetic_corporate_events.csv": "byte-identical"
+    },
+    "interpretation": "All 52 substantive checks pass (schema, OHLCV invariants, grids, aggregation identity, event causality/order/labels, 255 criteria, reference classifier, manifest hashes vs shipped files). Only byte-identical regeneration fails: daily open/close reproduce exactly under numpy 2.4.6, but intraday-path fields (high/low/volume, 5m OHLCV) drift on ~11-13% of rows. This is the environment-locked reproducibility limit the package itself documents (KNOWN_LIMITATIONS: byte-identical regen only under numpy 2.5.4 in one environment). It is not a data-integrity defect in the shipped files."
+  },
+  "dataset_c": {"checks_passed": 43, "checks_total": 43, "failed_checks": []},
+  "independent_audit": {
+    "dataset_b": "72/73 (sole failure: repo symbol pattern rejects raw SYN:XSYN:F#### ids by design — adapter mapping required, see repair log R1)",
+    "dataset_c": "52/53 (sole failure: 11 partial-precision source_document_date values flagged/sampled for annotation, preserved verbatim)"
+  }
+}

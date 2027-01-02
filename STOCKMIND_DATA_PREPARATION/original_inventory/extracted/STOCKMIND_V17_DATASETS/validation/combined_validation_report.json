@@ -1,0 +1,41 @@
+{
+ "generated_at": "2027-01-02T07:17:50+00:00",
+ "passed": true,
+ "dataset_b": {
+  "executed_at": "2027-01-02T07:17:50+00:00",
+  "checks_total": 53,
+  "checks_passed": 53,
+  "passed": true
+ },
+ "dataset_c": {
+  "executed_at": "2027-01-02T07:17:50+00:00",
+  "checks_total": 43,
+  "checks_passed": 43,
+  "passed": true,
+  "records_by_status": {
+   "instruments": {
+    "VERIFIED_METADATA": 20,
+    "SOURCE_PENDING": 3
+   },
+   "companies": {
+    "VERIFIED_METADATA": 18,
+    "SOURCE_PENDING": 1
+   },
+   "exchanges": {
+    "VERIFIED_METADATA": 4
+   },
+   "corporate_events": {
+    "VERIFIED_METADATA": 13,
+    "SOURCE_PENDING": 1
+   },
+   "trading_calendars": {
+    "VERIFIED_METADATA": 1095,
+    "SOURCE_PENDING": 365
+   },
+   "data_sources": {
+    "VERIFIED_METADATA": 8,
+    "SOURCE_PENDING": 1
+   }
+  }
+ }
+}

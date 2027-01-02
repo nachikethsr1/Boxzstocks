@@ -1,0 +1,381 @@
+{
+ "dataset": "B",
+ "executed_at": "2027-01-02T07:17:50+00:00",
+ "checks_total": 53,
+ "checks_passed": 53,
+ "passed": true,
+ "scope_note": "Leakage checks are structural (ID opacity, column allow-list, receive>=event). They cannot prove a consumer ignores label columns.",
+ "checks": [
+  {
+   "check": "required_columns:synthetic_daily_ohlcv.csv",
+   "items_checked": 12,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "required_columns:synthetic_5m_ohlcv.csv",
+   "items_checked": 12,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "required_columns:synthetic_observation_events.csv",
+   "items_checked": 13,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "required_columns:synthetic_market_regimes.csv",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "required_columns:synthetic_corporate_events.csv",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "required_columns:synthetic_data_quality_cases.csv",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "synthetic_flag:synthetic_data_quality_cases.csv",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_daily_ohlcv.csv",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_5m_ohlcv.csv",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_observation_events.csv",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_market_regimes.csv",
+   "items_checked": 561,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "instrument_matches_scenario:synthetic_corporate_events.csv",
+   "items_checked": 18,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_ids_resolve:synthetic_data_quality_cases.csv",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "expected_behaviour_covers_all",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "definition_fields",
+   "items_checked": 2457,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timestamps_parse:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "ohlc_valid:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_non_negative:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "no_duplicate_keys:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timeframe_consistent:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "chronological:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "session_grid:1d",
+   "items_checked": 22680,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timestamps_parse:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "ohlc_valid:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "volume_non_negative:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "no_duplicate_keys:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "timeframe_consistent:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "chronological:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "session_grid:5m",
+   "items_checked": 40749,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "five_minute_aggregates_to_daily",
+   "items_checked": 567,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "receive_not_before_event",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "file_in_arrival_order",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "event_id_unique_except_duplicates",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "bid_ask_spread_consistent",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "delay_labels_consistent",
+   "items_checked": 6048,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "scenario_behaviour_criteria",
+   "items_checked": 255,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "quality_cases_match_reference_classifier",
+   "items_checked": 198,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "invalid_cases_isolated",
+   "items_checked": 117,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "manifest_hashes_match",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "manifest_row_counts_match",
+   "items_checked": 6,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "ids_do_not_encode_outcomes",
+   "items_checked": 189,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "label_columns_excluded_from_model_inputs",
+   "items_checked": 17,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  },
+  {
+   "check": "seed_reproducibility_byte_identical",
+   "items_checked": 8,
+   "failures": 0,
+   "passed": true,
+   "examples": []
+  }
+ ]
+}

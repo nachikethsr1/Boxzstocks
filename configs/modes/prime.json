@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "PRIME",
+  "description": "Advanced integrated simulated strategy: technicals + prediction + volatility + regime; bounded self-adaptation within safety limits (see docs/ARCHITECTURE.md).",
+  "min_signal_strength": 0.45,
+  "min_prediction_confidence": 0.45,
+  "max_uncertainty": 0.80,
+  "target_position_fraction": 0.12,
+  "trade_cooldown_ticks": 6,
+  "require_trend_agreement": true,
+  "allow_mean_reversion_trades": true,
+  "max_trades_per_symbol": 120,
+  "prime_adaptation_enabled": true
+}

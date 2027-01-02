@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockMind Tick v1",
+  "description": "One market tick on the Rust -> C++ wire format (JSONL, one object per line). All symbols are fictional in the default feed.",
+  "type": "object",
+  "required": ["seq", "symbol", "ts", "bid", "ask", "last", "volume"],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 0, "description": "Globally increasing sequence number" },
+    "symbol": { "type": "string", "pattern": "^[A-Z0-9][A-Z0-9.\\-]{0,11}$" },
+    "ts": { "type": "integer", "minimum": 0, "description": "Epoch seconds; non-decreasing per symbol" },
+    "bid": { "type": "number", "exclusiveMinimum": 0 },
+    "ask": { "type": "number", "exclusiveMinimum": 0 },
+    "last": { "type": "number", "exclusiveMinimum": 0 },
+    "volume": { "type": "number", "minimum": 0 }
+  },
+  "additionalProperties": false
+}

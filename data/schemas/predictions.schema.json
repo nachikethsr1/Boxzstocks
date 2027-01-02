@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StockMind Prediction Bundle v1",
+  "description": "Python inference output consumed by the C++ engine (IPredictionProvider) and shown in the dashboard. Estimates carry uncertainty; nothing here is a certain forecast.",
+  "type": "object",
+  "required": ["schema_version", "model", "predictions"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "model": {
+      "type": "object",
+      "required": ["name", "parameters", "trained_on"],
+      "properties": {
+        "name": { "type": "string" },
+        "parameters": { "type": "integer" },
+        "trained_on": { "type": "string", "description": "e.g. 'fictional-synthetic-v1 (seed 42)'" },
+        "checkpoint": { "type": "string" }
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["symbol", "expected_returns", "volatility", "regime", "regime_probabilities", "signal", "confidence", "uncertainty"],
+        "properties": {
+          "symbol": { "type": "string" },
+          "horizons_ticks": { "type": "array", "items": { "type": "integer" } },
+          "expected_returns": { "type": "array", "items": { "type": "number" }, "description": "Expected log-return per horizon" },
+          "volatility": { "type": "number", "minimum": 0 },
+          "regime": { "type": "string", "enum": ["TRENDING_UP", "TRENDING_DOWN", "MEAN_REVERTING", "HIGH_VOLATILITY"] },
+          "regime_probabilities": { "type": "array", "items": { "type": "number" } },
+          "signal": { "type": "string", "enum": ["BUY", "SELL", "HOLD"] },
+          "signal_probabilities": { "type": "array", "items": { "type": "number" } },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "uncertainty": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "asset_id": "SYNTH_MSFT",
+  "experiments": [
+    {
+      "experiment_id": "EXP_001",
+      "strategy_name": "persistence_baseline",
+      "hypothesis": "Predict zero future return (flat price).",
+      "dataset_hash": "c1eaa34b573b6c4d24c4d20f7fb02594142c07da9ebcfe781e7ad789b518ae7c",
+      "feature_configuration": "causal trailing log-returns only (<= forecast bar)",
+      "training_period": {
+        "start_ts": 1704117600,
+        "end_ts": 1722352200,
+        "bars": 11793
+      },
+      "validation_period": {
+        "start_ts": 1722352500,
+        "end_ts": 1728409500,
+        "bars": 3931
+      },
+      "test_period": {
+        "start_ts": 1728409800,
+        "end_ts": 1734467100,
+        "bars": 3932
+      },
+      "baseline_comparison": "scored against the other experiments in this profile on the identical test segment",
+      "number_of_observations": 3920,
+      "results": {
+        "per_horizon": {
+          "12": {
+            "mae": 0.008411896994592308,
+            "directional_accuracy": 0.0,
+            "observations": 3920
+          },
+          "48": {
+            "mae": 0.02029213091824911,
+            "directional_accuracy": 0.0,
+            "observations": 3884
+          },
+          "240": {
+            "mae": 0.06524491355105853,
+            "directional_accuracy": 0.0,
+            "observations": 3692
+          }
+        },
+        "mean_mae": 0.031316313821299985
+      },
+      "uncertainty": "point metrics only; standard errors not estimated in V1.3 \u2014 treat small differences as noise",
+      "limitations": [
+        "Measured on synthetic data \u2014 no real-market implication.",
+        "Overlapping horizons across adjacent bars; observations are not independent."
+      ],
+      "experiment_timestamp": "2027-01-01T16:42:08.932604+00:00",
+      "status": "completed_descriptive"
+    },
+    {
+      "experiment_id": "EXP_002",
+      "strategy_name": "moving_average_drift_baseline",
+      "hypothesis": "48-bar mean log-return drift extrapolated over the horizon.",
+      "dataset_hash": "c1eaa34b573b6c4d24c4d20f7fb02594142c07da9ebcfe781e7ad789b518ae7c",
+      "feature_configuration": "causal trailing log-returns only (<= forecast bar)",
+      "training_period": {
+        "start_ts": 1704117600,
+        "end_ts": 1722352200,
+        "bars": 11793
+      },
+      "validation_period": {
+        "start_ts": 1722352500,
+        "end_ts": 1728409500,
+        "bars": 3931
+      },
+      "test_period": {
+        "start_ts": 1728409800,
+        "end_ts": 1734467100,
+        "bars": 3932
+      },
+      "baseline_comparison": "scored against the other experiments in this profile on the identical test segment",
+      "number_of_observations": 3920,
+      "results": {
+        "per_horizon": {
+          "12": {
+            "mae": 0.009051903144546024,
+            "directional_accuracy": 0.5614795918367347,
+            "observations": 3920
+          },
+          "48": {
+            "mae": 0.024579928339436063,
+            "directional_accuracy": 0.6127703398558187,
+            "observations": 3884
+          },
+          "240": {
+            "mae": 0.11389860838050252,
+            "directional_accuracy": 0.557421451787649,
+            "observations": 3692
+          }
+        },
+        "mean_mae": 0.049176813288161536
+      },
+      "uncertainty": "point metrics only; standard errors not estimated in V1.3 \u2014 treat small differences as noise",
+      "limitations": [
+        "Measured on synthetic data \u2014 no real-market implication.",
+        "Overlapping horizons across adjacent bars; observations are not independent."
+      ],
+      "experiment_timestamp": "2027-01-01T16:42:09.000982+00:00",
+      "status": "completed_descriptive"
+    },
+    {
+      "experiment_id": "EXP_003",
+      "strategy_name": "momentum_following_rule",
+      "hypothesis": "45-bar\u2026 48-bar past return, vol-clipped, scaled as the forecast.",
+      "dataset_hash": "c1eaa34b573b6c4d24c4d20f7fb02594142c07da9ebcfe781e7ad789b518ae7c",
+      "feature_configuration": "causal trailing log-returns only (<= forecast bar)",
+      "training_period": {
+        "start_ts": 1704117600,
+        "end_ts": 1722352200,
+        "bars": 11793
+      },
+      "validation_period": {
+        "start_ts": 1722352500,
+        "end_ts": 1728409500,
+        "bars": 3931
+      },
+      "test_period": {
+        "start_ts": 1728409800,
+        "end_ts": 1734467100,
+        "bars": 3932
+      },
+      "baseline_comparison": "scored against the other experiments in this profile on the identical test segment",
+      "number_of_observations": 3920,
+      "results": {
+        "per_horizon": {
+          "12": {
+            "mae": 0.00840408966256605,
+            "directional_accuracy": 0.5614795918367347,
+            "observations": 3920
+          },
+          "48": {
+            "mae": 0.020895649202426935,
+            "directional_accuracy": 0.6135427394438723,
+            "observations": 3884
+          },
+          "240": {
+            "mae": 0.10747215676765305,
+            "directional_accuracy": 0.5585048754062839,
+            "observations": 3692
+          }
+        },
+        "mean_mae": 0.04559063187754867
+      },
+      "uncertainty": "point metrics only; standard errors not estimated in V1.3 \u2014 treat small differences as noise",
+      "limitations": [
+        "Measured on synthetic data \u2014 no real-market implication.",
+        "Overlapping horizons across adjacent bars; observations are not independent."
+      ],
+      "experiment_timestamp": "2027-01-01T16:42:09.191158+00:00",
+      "status": "completed_descriptive"
+    },
+    {
+      "experiment_id": "EXP_004",
+      "strategy_name": "stockmind_transformer_v12_reference",
+      "hypothesis": "The V1.2 Transformer was evaluated under walk-forward protocol on its own fictional universe (see docs/INTELLIGENCE.md); it is not retrained per asset in V1.3.",
+      "dataset_hash": null,
+      "feature_configuration": "FEATURE_SCHEMA_VERSION 1 (12 causal features)",
+      "training_period": null,
+      "validation_period": null,
+      "test_period": null,
+      "baseline_comparison": "V1.2 report: Transformer MAE 0.06769 vs linear 0.06579 / persistence 0.06593 (did not beat baselines)",
+      "number_of_observations": null,
+      "results": {
+        "note": "reference only \u2014 not measured on this asset's synthetic dataset"
+      },
+      "uncertainty": "see V1.2 intelligence report",
+      "limitations": [
+        "Not evaluated on this asset in V1.3; no per-asset Transformer claim is made."
+      ],
+      "experiment_timestamp": "2027-01-01T16:42:09.191178+00:00",
+      "status": "reference_only"
+    }
+  ],
+  "notice": "Historical experiments on synthetic data. Never a guaranteed future result."
+}

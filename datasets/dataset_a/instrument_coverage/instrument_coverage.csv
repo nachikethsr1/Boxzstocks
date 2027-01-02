@@ -1,0 +1,24 @@
+instrument_id,symbol,exchange_code,market,verification_status_dataset_c,us_provider_coverage_claimed,in_provider_coverage_claimed,five_minute_status,notes
+EQ:XNAS:NVDA,NVDA,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,"No data held. Adjustment handling differs per provider (e.g. Massive: no dividend adjustment) - REQUIRES_REVIEW before any acquisition."
+EQ:XNAS:AAPL,AAPL,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNAS:MSFT,MSFT,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNAS:AMD,AMD,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNAS:AMZN,AMZN,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNAS:GOOGL,GOOGL,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNAS:META,META,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note. META ticker history from 2022 rename handled by Dataset C metadata.
+EQ:XNAS:TSLA,TSLA,XNAS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento; Tiingo (IEX)",—,Claimed available at provider-claim level,No data held; see NVDA note.
+EQ:XNYS:BRK.B,BRK.B,XNYS,US,VERIFIED_METADATA,"EODHD; Massive; Alpha Vantage; algoseek; Databento",—,Claimed available at provider-claim level,"No data held. BRK.B dot-symbol mapping per provider REQUIRES_REVIEW (BRK-B/BRK/B variants)."
+EQ:XNSE:RELIANCE,RELIANCE,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,"No data held. NSE series must never be merged with BSE series for the same company."
+EQ:XNSE:TCS,TCS,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:INFY,INFY,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held. BharatStock INFY coverage not explicitly confirmed in fetched docs.
+EQ:XNSE:HDFCBANK,HDFCBANK,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:ICICIBANK,ICICIBANK,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:SBIN,SBIN,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:BHARTIARTL,BHARTIARTL,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:LT,LT,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+EQ:XNSE:WIPRO,WIPRO,XNSE,IN,SOURCE_PENDING,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,"Dataset C status SOURCE_PENDING is preserved: provider coverage claims do NOT clear the pending metadata source. No data held."
+EQ:XNSE:ITC,ITC,XNSE,IN,VERIFIED_METADATA,—,"TrueData; Tick Data; DalalOS (daily only); BharatStock (daily only)",Daily claimed; 5m claimed only by TrueData/Tick Data,No data held.
+IDX:XNSE:NIFTY50,NIFTY50,XNSE,IN,VERIFIED_METADATA,—,"DalalOS and BharatStock claim index values; TrueData/Tick Data index products UNVERIFIED",NOT_DOCUMENTED,"BharatStock terms classify index values as Exchange Data needing buyer's own NSE licence. No data held."
+IDX:XBOM:SENSEX,SENSEX,XBOM,IN,SOURCE_PENDING,—,"Tick Data BSE products claimed; others UNVERIFIED",NOT_DOCUMENTED,"Dataset C SOURCE_PENDING preserved. No data held."
+IDX:SPDJI:SPX,SPX,SPDJI,US,SOURCE_PENDING,"Massive indices plans claimed; EODHD index products claimed",—,NOT_DOCUMENTED,"Dataset C SOURCE_PENDING preserved (SPDJI licence). No data held."
+IDX:XNAS:NDX,NDX,XNAS,US,VERIFIED_METADATA,"Massive indices plans claimed; EODHD index products claimed",—,NOT_DOCUMENTED,"No data held."

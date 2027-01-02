@@ -1,0 +1,32 @@
+{
+  "asset_id": "SYNTH_AAPL",
+  "limitations": [
+    {
+      "category": "synthetic_data",
+      "severity": "fundamental",
+      "description": "All statistics, patterns and experiments in this profile were calculated from SYNTHETIC educational data. They describe the simulation generator, not any real company or index."
+    },
+    {
+      "category": "missing_data",
+      "severity": "info",
+      "description": "Session gaps (overnight/weekends) are absent rows by design; coverage is over generated sessions only (19656 bars). No bars were fabricated."
+    },
+    {
+      "category": "pattern_reliability",
+      "severity": "warning",
+      "description": "Patterns with status insufficient_evidence have too few holdout occurrences; no claim is made for them."
+    },
+    {
+      "category": "model_weakness",
+      "severity": "warning",
+      "description": "The V1.2 Transformer did not beat simple baselines in walk-forward evaluation (docs/INTELLIGENCE.md); per-asset Transformer skill is not claimed."
+    },
+    {
+      "category": "unsupported_horizons",
+      "severity": "info",
+      "description": "Profile statistics cover 5m/15m/1h/1d(session)/1w(session-derived) descriptively; forecasting horizons are defined in trading bars (see event_intelligence)."
+    }
+  ],
+  "insufficient_evidence": false,
+  "notice": "All statistics, patterns and experiments in this profile were calculated from SYNTHETIC educational data. They describe the simulation generator, not any real company or index."
+}

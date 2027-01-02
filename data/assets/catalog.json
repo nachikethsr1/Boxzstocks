@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "assets": [
+    {
+      "asset_id": "SYNTH_NVDA",
+      "display_name": "NVIDIA — Synthetic Demo",
+      "symbol": "NVDA",
+      "asset_type": "equity",
+      "exchange": "NASDAQ",
+      "country": "United States",
+      "currency": "USD",
+      "data_origin": "synthetic"
+    },
+    {
+      "asset_id": "SYNTH_AMD",
+      "display_name": "AMD — Synthetic Demo",
+      "symbol": "AMD",
+      "asset_type": "equity",
+      "exchange": "NASDAQ",
+      "country": "United States",
+      "currency": "USD",
+      "data_origin": "synthetic"
+    },
+    {
+      "asset_id": "SYNTH_AAPL",
+      "display_name": "Apple — Synthetic Demo",
+      "symbol": "AAPL",
+      "asset_type": "equity",
+      "exchange": "NASDAQ",
+      "country": "United States",
+      "currency": "USD",
+      "data_origin": "synthetic"
+    },
+    {
+      "asset_id": "SYNTH_MSFT",
+      "display_name": "Microsoft — Synthetic Demo",
+      "symbol": "MSFT",
+      "asset_type": "equity",
+      "exchange": "NASDAQ",
+      "country": "United States",
+      "currency": "USD",
+      "data_origin": "synthetic"
+    },
+    {
+      "asset_id": "SYNTH_SENSEX",
+      "display_name": "BSE Sensex — Synthetic Demo",
+      "symbol": "SENSEX",
+      "asset_type": "market_index",
+      "exchange": "BSE",
+      "country": "India",
+      "currency": "INR",
+      "data_origin": "synthetic"
+    }
+  ]
+}

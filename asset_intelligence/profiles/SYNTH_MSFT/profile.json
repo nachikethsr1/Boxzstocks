@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "SYNTH_MSFT",
+  "identity": {
+    "display_name": "Microsoft \u2014 Synthetic Demo",
+    "symbol": "MSFT",
+    "asset_type": "equity",
+    "exchange": "NASDAQ",
+    "country": "United States",
+    "currency": "USD"
+  },
+  "provenance": {
+    "data_origin": "synthetic",
+    "data_quality": "simulated",
+    "dataset_id": "SYNTH_MSFT",
+    "dataset_hash": "c1eaa34b573b6c4d24c4d20f7fb02594142c07da9ebcfe781e7ad789b518ae7c",
+    "generated_at": "2027-01-01T16:42:07.393280+00:00",
+    "generator_version": "1.3"
+  },
+  "profile_metadata": {
+    "profile_version": 1,
+    "analysis_version": "1.3",
+    "created_at": "2027-01-01T16:42:07.972364+00:00",
+    "updated_at": "2027-01-01T16:42:07.972364+00:00",
+    "status": "complete"
+  },
+  "historical_range": {
+    "start": 1704117600,
+    "end": 1734467100,
+    "candle_count": 19656,
+    "available_timeframes": [
+      "15m",
+      "1d",
+      "1h",
+      "1w",
+      "5m"
+    ]
+  },
+  "knowledge_summary": {
+    "historical_characteristics": [
+      "5m log-return std 0.00305 across 19656 bars (synthetic).",
+      "Worst peak-to-trough close drawdown -50.21% on the synthetic path.",
+      "Most frequent synthetic-heuristic regime: LOW_VOLATILITY (40.2% of sampled windows)."
+    ],
+    "observed_behaviours": [
+      "Positive-return bars: 51.4% (synthetic generator).",
+      "1-bar return autocorrelation 0.007."
+    ],
+    "detected_regimes": [
+      "HIGH_VOLATILITY",
+      "LOW_VOLATILITY",
+      "MEAN_REVERTING",
+      "TRENDING_DOWN",
+      "TRENDING_UP"
+    ],
+    "research_findings": [
+      "high_volatility_period: status=research_candidate, holdout mean forward return -0.00202 over 1040 occurrences.",
+      "low_volatility_contraction: status=research_candidate, holdout mean forward return -0.00027 over 645 occurrences.",
+      "mean_reversion_after_advance: status=research_candidate, holdout mean forward return 0.00161 over 1796 occurrences.",
+      "mean_reversion_after_decline: status=research_candidate, holdout mean forward return -0.00298 over 1811 occurrences.",
+      "momentum_continuation: status=research_candidate, holdout mean forward return 0.00380 over 331 occurrences.",
+      "range_expansion: status=research_candidate, holdout mean forward return -0.00231 over 830 occurrences.",
+      "trend_persistence: status=research_candidate, holdout mean forward return 0.00171 over 411 occurrences.",
+      "volume_anomaly: status=research_candidate, holdout mean forward return -0.00207 over 72 occurrences."
+    ]
+  },
+  "notice": "All statistics, patterns and experiments in this profile were calculated from SYNTHETIC educational data. They describe the simulation generator, not any real company or index."
+}

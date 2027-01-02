@@ -1,0 +1,284 @@
+{
+  "asset_id": "SYNTH_NVDA",
+  "patterns": [
+    {
+      "pattern_id": "PATTERN_001",
+      "name": "high_volatility_period",
+      "category": "volatility",
+      "description": "Rolling volatility far above its trailing median.",
+      "conditions": {
+        "rolling_vol_gt": "1.8 * trailing_median_vol",
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 1911,
+        "holdout_occurrences": 794,
+        "occurrences": 794
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": -0.0016118920824959553,
+        "holdout_forward_return_mean": -0.002255659740316644,
+        "holdout_hit_rate_positive": 0.4836272040302267,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": -0.002255659740316644,
+          "holdout_hit_rate_positive": 0.4836272040302267
+        },
+        "limitations": [
+          "Holdout mean forward return does not exceed the unconditional baseline magnitude; no edge demonstrated."
+        ]
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_002",
+      "name": "low_volatility_contraction",
+      "category": "volatility",
+      "description": "Rolling volatility far below its trailing median (range contraction).",
+      "conditions": {
+        "rolling_vol_lt": "0.5 * trailing_median_vol",
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 1623,
+        "holdout_occurrences": 692,
+        "occurrences": 692
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": -0.0016471424905968315,
+        "holdout_forward_return_mean": 0.0012652480779031844,
+        "holdout_hit_rate_positive": 0.5491329479768786,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": 0.0012652480779031844,
+          "holdout_hit_rate_positive": 0.5491329479768786
+        },
+        "limitations": [
+          "Holdout mean forward return does not exceed the unconditional baseline magnitude; no edge demonstrated."
+        ]
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_003",
+      "name": "mean_reversion_after_advance",
+      "category": "mean_reversion",
+      "description": "Price extended above its 50-bar average after an advance; test whether pullbacks followed.",
+      "conditions": {
+        "price_z_vs_sma50_gt": 2.0,
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 4902,
+        "holdout_occurrences": 1827,
+        "occurrences": 1827
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": 0.009558265354156704,
+        "holdout_forward_return_mean": 0.005814670077432798,
+        "holdout_hit_rate_positive": 0.6491516146688561,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": 0.005814670077432798,
+          "holdout_hit_rate_positive": 0.6491516146688561
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_004",
+      "name": "mean_reversion_after_decline",
+      "category": "mean_reversion",
+      "description": "Price extended below its 50-bar average after a decline; test whether bounces followed.",
+      "conditions": {
+        "price_z_vs_sma50_lt": -2.0,
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 4331,
+        "holdout_occurrences": 2245,
+        "occurrences": 2245
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": -0.007810881733310649,
+        "holdout_forward_return_mean": -0.01177143010516993,
+        "holdout_hit_rate_positive": 0.266369710467706,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": -0.01177143010516993,
+          "holdout_hit_rate_positive": 0.266369710467706
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_005",
+      "name": "momentum_continuation",
+      "category": "momentum",
+      "description": "Strong trailing 12-bar advance above the 50-bar average; test whether gains continued.",
+      "conditions": {
+        "trailing_12bar_return_gt": "2 * trailing_sigma_12",
+        "above_sma50": true,
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 1188,
+        "holdout_occurrences": 473,
+        "occurrences": 473
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": 0.013068392841470315,
+        "holdout_forward_return_mean": 0.009023484188984571,
+        "holdout_hit_rate_positive": 0.718816067653277,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": 0.009023484188984571,
+          "holdout_hit_rate_positive": 0.718816067653277
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_006",
+      "name": "range_expansion",
+      "category": "volatility",
+      "description": "Candle range at least 2x the trailing median range.",
+      "conditions": {
+        "range_gt": "2 * trailing_median_range_100",
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 1861,
+        "holdout_occurrences": 796,
+        "occurrences": 796
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": -0.0011993557977831718,
+        "holdout_forward_return_mean": -0.0042771500368681045,
+        "holdout_hit_rate_positive": 0.4484924623115578,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": -0.0042771500368681045,
+          "holdout_hit_rate_positive": 0.4484924623115578
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_007",
+      "name": "trend_persistence",
+      "category": "trend_persistence",
+      "description": "At least 8 of the last 10 bars up while above the 50-bar average.",
+      "conditions": {
+        "positive_bars_in_last_10_gte": 8,
+        "above_sma50": true,
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 1171,
+        "holdout_occurrences": 462,
+        "occurrences": 462
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": 0.010708966579719262,
+        "holdout_forward_return_mean": 0.005539093597196318,
+        "holdout_hit_rate_positive": 0.6428571428571429,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": 0.005539093597196318,
+          "holdout_hit_rate_positive": 0.6428571428571429
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    },
+    {
+      "pattern_id": "PATTERN_008",
+      "name": "volume_anomaly",
+      "category": "volume_anomalies",
+      "description": "Volume at least 3x the trailing 100-bar median.",
+      "conditions": {
+        "volume_gt": "3 * trailing_median_volume_100",
+        "forward_horizon_bars": 12
+      },
+      "observations": {
+        "sample_count": 19656,
+        "discovery_occurrences": 166,
+        "holdout_occurrences": 63,
+        "occurrences": 63
+      },
+      "evaluation": {
+        "protocol": "chronological 70% discovery / 30% untouched holdout; conditions causal (bars <= t only)",
+        "out_of_sample_tested": true,
+        "discovery_forward_return_mean": -0.00021605587384413542,
+        "holdout_forward_return_mean": -0.006286008122941008,
+        "holdout_hit_rate_positive": 0.4444444444444444,
+        "unconditional_holdout_baseline": {
+          "mean_forward_return": -0.002803935835208805,
+          "hit_rate_positive": 0.46423109600679696,
+          "sample_count": 5885
+        },
+        "performance_metrics": {
+          "holdout_mean_forward_return": -0.006286008122941008,
+          "holdout_hit_rate_positive": 0.4444444444444444
+        },
+        "limitations": []
+      },
+      "status": "research_candidate"
+    }
+  ],
+  "notice": "Patterns are research candidates tested on a chronological holdout. Appearance in history is not evidence of future reliability."
+}

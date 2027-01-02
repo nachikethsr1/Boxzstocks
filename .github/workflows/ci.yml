@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp-engine:
+    name: C++ engine (make + CMake)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests via Makefile
+        run: make -C core/cpp-engine test
+      - name: Unit tests via CMake/CTest
+        run: |
+          cmake -S core/cpp-engine -B core/cpp-engine/build-cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build core/cpp-engine/build-cmake -j
+          ctest --test-dir core/cpp-engine/build-cmake --output-on-failure
+      - name: Short benchmark smoke
+        run: make -C core/cpp-engine bench
+
+  rust-infrastructure:
+    name: Rust infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: cargo test + build
+        run: |
+          cargo test --manifest-path core/rust-infrastructure/Cargo.toml
+          cargo build --release --manifest-path core/rust-infrastructure/Cargo.toml
+      - name: Feed -> validate smoke
+        run: |
+          BIN=core/rust-infrastructure/target/release/stockmind-infra
+          $BIN generate --ticks 500 --seed 123 > /tmp/ticks.jsonl
+          $BIN check /tmp/ticks.jsonl
+          head -50 /tmp/ticks.jsonl > /tmp/bad.jsonl
+          sed -i 's/"bid":[0-9.]*/"bid":999999/' /tmp/bad.jsonl || true
+          $BIN check /tmp/bad.jsonl && exit 1 || echo "rejection path OK (exit $?)"
+
+  python-intelligence:
+    name: Python intelligence + integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies (CPU torch)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install numpy onnx onnxruntime
+          python3 -m pip install -r mcp_server/requirements.txt
+      - name: Unit tests
+        run: python3 -m unittest discover -s intelligence/tests -t . -v
+      - name: Quick training smoke (fictional data, 2 epochs)
+        run: python3 -m intelligence.training.train --quick --seed 42
+      - name: ONNX export + parity
+        run: >-
+          python3 -m intelligence.inference.export_onnx
+          --checkpoint intelligence/artifacts/stockmind_transformer.pt
+          --out intelligence/artifacts/stockmind_transformer.onnx
+      - name: Held-out evaluation on fictional test split
+        run: >-
+          python3 -m intelligence.evaluation.evaluate
+          --checkpoint intelligence/artifacts/stockmind_transformer.pt
+          --seed 42 --n-bars 1200
+      - name: Data layer tests (store, aggregation, replay determinism, service/MCP/REST)
+        run: python3 -m unittest discover -s tests/data -t . -v
+      - name: V1.3 tests (synthetic generation, asset profiles, events, leakage, MCP/REST)
+        run: python3 -m unittest discover -s tests/v13 -t . -v
+      - name: V1.4 tests (cross-asset correlation, similarity/clustering, market/regime/events, REST/MCP)
+        run: python3 -m unittest discover -s tests/v14 -t . -v
+      - name: V1.5 tests (features/leakage, strategies, backtest accounting, risk/robustness, REST/MCP)
+        run: python3 -m unittest discover -s tests/v15 -t . -v
+      - name: V1.6 tests (observations, snapshots, policy state machine, scenarios, replay/REST/MCP)
+        run: python3 -m unittest discover -s tests/v16 -t . -v
+      - name: V1.8 tests (adapters, mapping, timestamps, corporate actions, provenance/licensing, ingestion, replay)
+        run: python3 -m unittest discover -s tests/v18 -t . -v
+      - name: "V1.9 tests (adversarial validation - raw/adjusted, gaps, conflicts, late data, leakage audit, e2e, reproducibility)"
+        run: python3 -m unittest discover -s tests/v19 -t . -v
+      - name: Seed market-data smoke (60k fictional ticks -> candles -> ladder)
+        run: |
+          python3 scripts/seed_market_data.py --ticks 6000 --seed 7 --db /tmp/market.db --clear > /tmp/seed.json
+          python3 -c "
+          from data.service import MarketDataService
+          svc = MarketDataService('/tmp/market.db')
+          snap = svc.snapshot('ACME', '1m')
+          assert snap['snapshots'][0]['candle'] is not None
+          q = svc.quality_report('ACME', '1m')['reports'][0]
+          assert q['bar_count'] > 0 and q['by_source'].get('fictional'), q
+          print('seed smoke OK:', q['bar_count'], '1m bars, coverage', q['coverage'])
+          "
+      - name: Vertical-slice integration test (builds C++ engine)
+        run: python3 -m unittest tests.integration.test_vertical_slice -v
+
+  dashboard:
+    name: TypeScript dashboard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/dashboard/package-lock.json
+      - name: Install and build
+        working-directory: apps/dashboard
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
